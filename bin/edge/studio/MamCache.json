@@ -1,0 +1,12 @@
+{
+  "CacheVersion": 1,
+  "InstanceId": "28daf6c1-a934-42d6-9e7d-30ca5295d4eb",
+  "Users": [
+    {
+      "CloudEnvironment": "Public",
+      "Identity": "cd59a7df-1a3f-406a-9d6e-9517436d1b23",
+      "Preproduction": false,
+      "TenantId": "ca507be7-78dd-4f83-9b7d-76e4452983c1"
+    }
+  ]
+}

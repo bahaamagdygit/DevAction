@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LexDesk Studio</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font:13px "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.scr{position:absolute;overflow:hidden;display:flex;flex-direction:column}
+.mono{font-family:"Cascadia Code","Cascadia Mono",Consolas,monospace}
+.pressed{filter:brightness(1.25);transform:scale(.97)}
+@keyframes bl{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@keyframes flash{0%{background:#cffafe}100%{background:transparent}}
+.car{display:inline-block;width:2px;height:1.15em;vertical-align:-.2em;background:currentColor;margin-left:1px;animation:bl 1s steps(1) infinite}
+
+/* ---------- cursors ---------- */
+.cur{position:absolute;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}
+.cur svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.tag{position:absolute;left:20px;top:25px;padding:3px 9px 3px 8px;border-radius:3px 11px 11px 11px;font:600 12px "Segoe UI",sans-serif;color:#0b0e14;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;gap:6px;align-items:center}
+.tag em{font-style:normal;font-weight:400;opacity:.78;font-size:11px}
+.ring{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:2.5px solid;border-radius:50%;z-index:59;pointer-events:none;animation:ring .5s ease-out forwards}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.ghost{position:absolute;left:0;top:0;z-index:58;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.45)!important;rotate:2deg;opacity:.96}
+
+/* ---------- BOARDS (dark) ---------- */
+.bd{background:#0f1218;color:#d6dbe6}
+.bd-top{height:48px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:#161b24;border-bottom:1px solid #232a37}
+.logo{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#3b82f6,#06b6d4);color:#fff;font:700 11px/26px "Segoe UI";text-align:center}
+.crumb{color:#7d879b;font-size:13px}.crumb b{color:#e6eaf2;font-weight:600}
+.people{margin-left:auto;display:flex}.people i{width:26px;height:26px;border-radius:50%;border:2px solid #161b24;margin-left:-6px;font:700 9px/22px "Segoe UI";text-align:center;color:#0b0e14;font-style:normal}
+.bd-main{flex:1;display:flex;min-height:0;position:relative}
+.bd-nav{width:52px;background:#131820;border-right:1px solid #232a37;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:16px;flex:none}
+.bd-nav i{width:22px;height:22px;border-radius:6px;background:#252d3b}.bd-nav i.on{background:#3b82f6}
+.bd-content{flex:1;display:flex;flex-direction:column;min-width:0;padding:16px 20px 14px}
+.bd-head{display:flex;align-items:center;gap:26px;margin-bottom:14px;flex:none}
+.bd-head h1{font-size:21px;font-weight:600;margin:0;color:#fff}
+.bd-head .dates{color:#7d879b;font-size:12px;margin-top:2px}
+.tabs2{display:flex;gap:20px;color:#8a94a8;font-size:13px}.tabs2 .on{color:#fff;border-bottom:2px solid #3b82f6;padding-bottom:4px}
+.burn{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:11.5px;color:#8a94a8}
+.burn b{display:block;color:#fff;font-size:16px;font-weight:600}
+.cols{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;min-height:0}
+.col{background:#141922;border:1px solid #222a37;border-radius:8px;display:flex;flex-direction:column;min-height:0}
+.col-h{padding:10px 12px;font-weight:600;font-size:13px;display:flex;justify-content:space-between;color:#c3cad8;border-bottom:1px solid #222a37;flex:none}
+.col-h small{color:#6f7a8f;font-weight:400}
+.col-b{flex:1;padding:10px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.addi{color:#8a94a8;font-size:12.5px;padding:6px 8px;border-radius:5px;border:1px dashed #2e3747;flex:none}
+.wi{display:flex;background:#1b212d;border:1px solid #2a3343;border-radius:7px;overflow:hidden;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:outline-color .3s}
+.wi.landed{animation:pop .35s ease-out}
+.wi.ghosted{opacity:.22}
+.wi.sel{outline:2px solid #3b82f6}
+.wi-bar{width:4px;flex:none}
+.wi-b{flex:1;padding:9px 10px;min-width:0}
+.wi-top{display:flex;gap:7px;align-items:center;font-size:11.5px;color:#8a94a8}
+.wi-top b{color:#c3cad8;font-weight:600}
+.wi-pts{margin-left:auto;background:#262e3d;border-radius:10px;padding:0 7px;font-size:11px;color:#c3cad8}
+.wi-t{margin:5px 0 8px;font-size:13.5px;color:#eef1f7;line-height:1.3;min-height:18px}
+.wi-f{display:flex;gap:6px;align-items:center}
+.tagm{font-size:10.5px;padding:1px 7px;border-radius:9px;background:#22304a;color:#9cc0ff}
+.tagr{font-size:10.5px;padding:1px 7px;border-radius:9px;background:#153a2a;color:#6ee7b7}
+.avs{margin-left:auto;display:flex}.avs i{width:22px;height:22px;border-radius:50%;font:700 9px/22px "Segoe UI";text-align:center;color:#0b0e14;font-style:normal;margin-left:-5px;border:2px solid #1b212d}
+.bd-detail{position:absolute;right:0;top:0;bottom:0;width:430px;background:#161b24;border-left:1px solid #2a3343;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-12px 0 30px rgba(0,0,0,.45);padding:18px 20px;display:flex;flex-direction:column;gap:13px;z-index:5}
+.bd-detail.open{transform:none}
+.dt-h{display:flex;align-items:center;gap:8px;color:#8a94a8;font-size:12px}.dt-h .x{margin-left:auto;width:26px;height:26px;border-radius:5px;text-align:center;line-height:24px;color:#c3cad8;font-size:16px}
+.dt-t{font-size:18px;font-weight:600;color:#fff}
+.fld label{font-size:11px;color:#7d879b;display:block;margin-bottom:4px;letter-spacing:.02em}
+.fld .in{background:#0f1218;border:1px solid #2a3343;border-radius:5px;padding:7px 9px;min-height:33px;color:#e6eaf2}
+.fld .in.focus{border-color:#3b82f6;box-shadow:0 0 0 2px rgba(59,130,246,.25)}
+.fld .in.area{min-height:70px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-block;padding:7px 16px;border-radius:5px;background:#2a3343;color:#e6eaf2;font-weight:600;font-size:12.5px}
+.btn.pri{background:#3b82f6;color:#fff}
+
+/* ---------- IDE (dark+) ---------- */
+.ide{background:#1e1e1e;color:#ccc}
+.ide-title{height:32px;flex:none;background:#181818;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9d9d9d}
+.ide-body{flex:1;display:flex;min-height:0}
+.act{width:48px;flex:none;background:#181818;border-right:1px solid #2b2b2b;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:14px}
+.act i{width:24px;height:24px;border:2px solid #6b6b6b;border-radius:5px;position:relative;font-style:normal}
+.act i.on{border-color:#e7e7e7}
+.act i b{position:absolute;right:-9px;bottom:-7px;background:#0078d4;color:#fff;font:700 9px/15px "Segoe UI";min-width:15px;border-radius:8px;text-align:center;display:none}
+.act i b.show{display:block}
+.side{width:280px;flex:none;background:#181818;border-right:1px solid #2b2b2b;display:flex;flex-direction:column;min-height:0}
+.side-h{height:35px;flex:none;display:flex;align-items:center;padding:0 12px 0 20px;font-size:11px;letter-spacing:.06em;color:#bbb}
+.side-h .ic{margin-left:auto;display:flex;gap:10px}.side-h .ic i{width:16px;height:16px;border-radius:3px;border:1.5px solid #8b8b8b;font:700 11px/12px Consolas;color:#bbb;text-align:center;font-style:normal}
+.tree{flex:1;overflow:hidden;font-size:13px}
+.tn{height:22px;display:flex;align-items:center;white-space:nowrap;color:#ccc;padding-right:10px}
+.tn.root{font-weight:700;font-size:11px;letter-spacing:.04em}
+.tn .ar{width:16px;flex:none;color:#8b8b8b;font-size:9px;text-align:center}
+.tn .fi{width:18px;flex:none;margin-right:5px;font:700 8.5px/12px Consolas;text-align:center;border-radius:2px}
+.tn.sel{background:#04395e;box-shadow:inset 0 0 0 1px #0078d4}
+.tn .nm{overflow:hidden;text-overflow:ellipsis}
+.tn .nm.edit{background:#313131;box-shadow:0 0 0 1px #0078d4;padding:0 4px;min-width:150px;color:#fff}
+.tn .st{margin-left:auto;font-size:11px;font-weight:700;padding-left:8px}.st.A{color:#73c991}.st.M{color:#e2c08d}
+.tn.A .nm{color:#73c991}.tn.M .nm{color:#e2c08d}
+.scm{display:none;flex-direction:column;padding:6px 12px;gap:8px}.scm.on{display:flex}
+.msg{background:#313131;border:1px solid #3c3c3c;min-height:32px;padding:6px 8px;color:#ccc;font-size:13px;border-radius:2px}
+.msg.focus{border-color:#0078d4}
+.msg.ph{color:#8b8b8b}
+.commit{background:#0078d4;color:#fff;text-align:center;padding:6px;border-radius:2px;font-size:13px}
+.chg-h{font-size:11px;color:#bbb;font-weight:700;letter-spacing:.04em;margin-top:4px}
+.chg{display:flex;gap:6px;font-size:13px;color:#ccc;align-items:center;height:22px;white-space:nowrap}.chg em{color:#8b8b8b;font-style:normal;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.ed{display:flex;flex-direction:column;min-height:0;border-bottom:1px solid #2b2b2b;position:relative}
+.ed.top{flex:39}.ed.bot{flex:33}
+.panel{flex:28;display:flex;flex-direction:column;min-height:0;background:#181818}
+.tabs{height:35px;display:flex;background:#181818;flex:none;overflow:hidden}
+.tab{padding:0 14px;display:flex;align-items:center;gap:8px;color:#8b8b8b;border-right:1px solid #2b2b2b;font-size:13px;white-space:nowrap}
+.tab.on{background:#1e1e1e;color:#fff;box-shadow:inset 0 1px 0 #0078d4}
+.tab .fi{font:700 8.5px Consolas}
+.tab .dot{width:8px;height:8px;border-radius:50%}.tab.dirty .dot{background:#ccc}
+.crumbs{height:22px;font-size:12px;color:#9d9d9d;padding:0 16px;display:flex;align-items:center;flex:none;white-space:nowrap;overflow:hidden}
+.code{flex:1;overflow:hidden;font:13px/19px "Cascadia Code","Cascadia Mono",Consolas,monospace;position:relative}
+.ln{display:flex;white-space:pre}.ln.cur{background:rgba(255,255,255,.045)}
+.ln .no{width:52px;flex:none;text-align:right;padding-right:20px;color:#6e7681}.ln.cur .no{color:#ccc}
+.ln .tx{color:#d4d4d4}
+.ide .car{background:#aeafad}
+.sug{position:absolute;background:#252526;border:1px solid #454545;box-shadow:0 4px 14px rgba(0,0,0,.5);font:13px Consolas;z-index:3;min-width:250px;display:none}
+.sug div{padding:2px 8px;display:flex;gap:8px;color:#ccc}.sug div:first-child{background:#04395e;color:#fff}.sug b{color:#b180d7;font-weight:400;width:14px}
+.ph{display:flex;gap:22px;padding:8px 16px;font-size:11px;color:#8b8b8b;flex:none}.ph .on{color:#fff;border-bottom:1px solid #fff;padding-bottom:3px}
+.term{flex:1;overflow:hidden;font:12.5px/18px "Cascadia Code",Consolas,monospace;padding:0 16px;color:#ccc}
+.term .ln{white-space:pre}
+.t-p{color:#3b8eea}.t-ok{color:#23d18b}.t-d{color:#8b8b8b}.t-y{color:#e5e510}.t-c{color:#29b8db}
+.status{height:24px;flex:none;background:#007acc;color:#fff;display:flex;align-items:center;gap:18px;padding:0 10px;font-size:12px}
+.status .r{margin-left:auto;display:flex;gap:18px}
+/* syntax (dark) */
+.k{color:#569cd6}.k2{color:#c586c0}.ty{color:#4ec9b0}.s{color:#ce9178}.cm{color:#6a9955}.n{color:#b5cea8}.fn{color:#dcdcaa}.at{color:#dcdcaa}.p{color:#d4d4d4}.v{color:#9cdcfe}
+
+/* ---------- OPS (light browser windows) ---------- */
+.ops{background:#cfd5dd;padding:8px;gap:8px;display:grid;grid-template-columns:52fr 48fr;grid-template-rows:57fr 43fr}
+.frame{background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.18);min-height:0;min-width:0;position:relative;color:#1f2328}
+.frame.prf{grid-row:1/3}
+.bar{height:36px;background:#eceff3;display:flex;align-items:center;gap:10px;padding:0 12px;flex:none;border-bottom:1px solid #dde1e7}
+.bar .dots{display:flex;gap:6px}.bar .dots i{width:11px;height:11px;border-radius:50%;background:#c9ced6}
+.url{flex:1;background:#fff;border-radius:14px;height:24px;font-size:12px;color:#444;display:flex;align-items:center;padding:0 12px;gap:6px;white-space:nowrap;overflow:hidden}
+.url .lk{color:#16a34a;font-size:11px}
+.dv{flex:1;display:flex;min-height:0;font-size:13px}
+.dv-nav{width:46px;background:#f3f4f6;border-right:1px solid #e5e7eb;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:14px;flex:none}
+.dv-nav i{width:20px;height:20px;border-radius:5px;background:#d1d5db}.dv-nav i.on{background:#0969da}
+.dv-main{flex:1;padding:14px 18px;overflow:hidden;min-width:0;display:flex;flex-direction:column;position:relative}
+.L .k{color:#cf222e}.L .k2{color:#cf222e}.L .ty{color:#953800}.L .s{color:#0a3069}.L .cm{color:#6e7781}.L .n{color:#0550ae}.L .fn{color:#8250df}.L .at{color:#116329}.L .p{color:#24292f}.L .v{color:#0550ae}
+.L .car{background:#111}
+.pr-crumb{font-size:12px;color:#57606a}
+.pr-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.pr-title{font-size:19px;font-weight:600;color:#1f2328}
+.badge{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:10px;background:#dafbe1;color:#1a7f37}
+.badge.done{background:#fbefff;color:#8250df}
+.br{font:12px Consolas;background:#ddf4ff;color:#0969da;border-radius:4px;padding:1px 6px}
+.b2{padding:6px 14px;border-radius:5px;background:#f6f8fa;border:1px solid #d0d7de;font-weight:600;font-size:12.5px;color:#24292f;white-space:nowrap}
+.b2.pri{background:#0969da;color:#fff;border-color:#0969da}
+.b2.ok{background:#1a7f37;color:#fff;border-color:#1a7f37}
+.b2.dis{opacity:.45}
+.pr-act{margin-left:auto;display:flex;gap:8px}
+.pr-meta{display:flex;gap:26px;margin:12px 0 4px;font-size:12.5px;color:#57606a;align-items:flex-start}
+.rvw{display:flex;flex-direction:column;gap:5px}
+.rv{display:flex;align-items:center;gap:7px;color:#1f2328}.rv i{width:20px;height:20px;border-radius:50%;font:700 8px/20px "Segoe UI";text-align:center;font-style:normal;color:#0b0e14}
+.rv s{text-decoration:none;color:#57606a;font-size:11.5px}.rv s.ok{color:#1a7f37;font-weight:600}
+.pol{display:flex;flex-direction:column;gap:5px}.pol div{display:flex;gap:7px;align-items:center}
+.sp{width:12px;height:12px;border:2px solid #0969da;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+.okc{color:#1a7f37;font-weight:700}
+.pr-tabs{display:flex;gap:22px;border-bottom:1px solid #d0d7de;margin-top:10px;font-size:13px;color:#57606a;flex:none}
+.pr-tabs span{padding:8px 0}.pr-tabs .on{color:#1f2328;font-weight:600;border-bottom:2px solid #fd8c73}
+.banner{margin-top:10px;padding:9px 12px;border-radius:6px;background:#fbefff;color:#8250df;font-weight:600;display:none}
+.diff{flex:1;overflow:hidden;margin-top:10px}
+.df{border:1px solid #d0d7de;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.df-h{background:#f6f8fa;padding:7px 10px;font:12px Consolas;border-bottom:1px solid #d0d7de;display:flex;gap:8px;color:#1f2328}.df-h .ad{color:#1a7f37;margin-left:auto}
+.dl{display:flex;font:12.5px/19px "Cascadia Code",Consolas,monospace;white-space:pre;background:#e6ffec}
+.dl .n{width:44px;flex:none;text-align:right;padding-right:8px;color:#57606a;background:#ccffd8}
+.dl .pm{width:18px;flex:none;color:#1a7f37;padding-left:5px}
+.dl.read{background:#fff8c5}.dl.read .n{background:#fae17d}
+.th{margin:6px 12px 8px 62px;border:1px solid #d0d7de;border-radius:6px;background:#fff;font-family:"Segoe UI";white-space:normal;font-size:13px;animation:pop .3s}
+.cm1{display:flex;gap:9px;padding:9px 11px;border-bottom:1px solid #eaeef2}
+.cm1 i{width:22px;height:22px;border-radius:50%;font:700 8px/22px "Segoe UI";text-align:center;flex:none;font-style:normal;color:#0b0e14}
+.cm1 b{display:block;font-size:12px}.cm1 .tx{color:#1f2328;margin-top:2px}
+.th .bx{display:flex;gap:8px;padding:8px 11px;align-items:center}
+.th .in2{flex:1;border:1px solid #d0d7de;border-radius:5px;padding:6px 8px;min-height:30px;color:#1f2328}
+.th .in2.focus{border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,.15)}
+.th .rs{font-size:12px;color:#57606a}
+.resolved{font-size:11px;font-weight:600;color:#1a7f37;background:#dafbe1;padding:1px 8px;border-radius:9px}
+.modal{position:absolute;inset:0;background:rgba(31,35,40,.38);display:none;align-items:center;justify-content:center;z-index:4}
+.modal.on{display:flex}
+.dlg{background:#fff;border-radius:10px;padding:18px 20px;width:440px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .25s}
+.dlg h3{margin:0 0 12px;font-size:16px}
+.dlg .row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.chk{width:16px;height:16px;border-radius:3px;border:1.5px solid #8c959f;display:inline-block;text-align:center;font:700 11px/13px "Segoe UI";color:#fff}
+.chk.on{background:#0969da;border-color:#0969da}
+.sel{border:1px solid #d0d7de;border-radius:5px;padding:6px 9px;flex:1}
+/* pipelines */
+.pl{flex:1;display:flex;min-height:0}
+.pl-l{flex:1;display:flex;flex-direction:column;padding:12px 14px;min-width:0}
+.pl-h{display:flex;align-items:baseline;gap:12px}.pl-h b{font-size:15px}.pl-h span{color:#57606a;font-size:12px}
+.runs{margin-top:8px;flex:none}
+.run{display:grid;grid-template-columns:20px 1fr auto 52px;align-items:center;padding:7px 4px;border-bottom:1px solid #eaeef2;gap:10px;font-size:12.5px;animation:pop .3s}
+.run .tt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.run .tt small{display:block;color:#57606a;font-size:11.5px}
+.run .dur{color:#57606a;font-size:11.5px;text-align:right}
+.ico{width:16px;height:16px;border-radius:50%;display:inline-block;text-align:center;font:700 10px/16px "Segoe UI";color:#fff}
+.ico.ok{background:#1a7f37}.ico.wait{background:#bf8700}.ico.run{border:2px solid #0969da;border-top-color:transparent;animation:spin .8s linear infinite;width:14px;height:14px}
+.stg{display:flex;gap:6px;align-items:center}
+.stg i{width:15px;height:15px;border-radius:50%;background:#d0d7de;display:inline-block;font-style:normal}
+.stg i.ok{background:#1a7f37}.stg i.wait{background:#bf8700;box-shadow:0 0 0 3px rgba(191,135,0,.2)}
+.stg i.run{border:2.5px solid #0969da;border-top-color:transparent;background:none;animation:spin .8s linear infinite;width:13px;height:13px}
+.stg em{width:10px;height:2px;background:#d0d7de;display:inline-block}
+.logh{margin-top:10px;font-size:12px;color:#57606a;display:flex;gap:8px;align-items:center;flex:none}
+.logs{background:#0d1117;color:#c9d1d9;font:12px/17px "Cascadia Code",Consolas,monospace;padding:8px 10px;border-radius:6px;flex:1;overflow:hidden;margin-top:6px;min-height:0}
+.logs div{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.lg-ok{color:#3fb950}.lg-d{color:#8b949e}.lg-c{color:#58a6ff}
+.rel{width:250px;flex:none;border-left:1px solid #eaeef2;padding:12px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.rel h4{margin:0;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.rel .b2{font-size:11.5px;padding:4px 9px}
+.note{border:1px solid #d0d7de;border-radius:6px;padding:8px 9px;font-size:12px;animation:pop .3s;flex:none}
+.note b{display:flex;justify-content:space-between;font-size:12.5px}
+.note .ln2{color:#57606a;margin-top:3px;min-height:16px}
+.pub{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:9px;background:#fff8c5;color:#9a6700}
+.pub.ok{background:#dafbe1;color:#1a7f37}
+.appr{position:absolute;width:330px;background:#fff;border:1px solid #d0d7de;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px;display:none;z-index:4;animation:pop .2s}
+.appr.on{display:block}
+.appr h5{margin:0 0 4px;font-size:14px}.appr p{margin:0 0 10px;color:#57606a;font-size:12px}
+.appr .in2{border:1px solid #d0d7de;border-radius:5px;padding:6px 8px;min-height:46px;margin-bottom:10px}
+.appr .in2.focus{border-color:#0969da}
+/* staging app */
+.app{flex:1;display:flex;min-height:0;font-size:13px;color:#1e293b;position:relative}
+.ap-nav{width:178px;flex:none;background:#0f2a43;color:#b9c7d6;padding:12px 0}
+.ap-nav .lg{color:#fff;font-weight:700;padding:2px 16px 14px;font-size:15px;display:flex;align-items:center;gap:8px}
+.ap-nav .lg i{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#38bdf8,#0e7490)}
+.ap-nav .it{padding:6px 16px;font-size:12.5px;white-space:nowrap}
+.ap-nav .it.on{background:#1d4268;color:#fff;box-shadow:inset 3px 0 0 #38bdf8}
+.ap-main{flex:1;display:flex;flex-direction:column;min-width:0;background:#f5f7fa}
+.ap-top{height:40px;flex:none;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:12px;color:#64748b}
+.env{background:#fef3c7;color:#92400e;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+.ap-top .u{margin-left:auto;width:24px;height:24px;border-radius:50%;background:#0e7490;color:#fff;font:700 9px/24px "Segoe UI";text-align:center}
+.ap-body{flex:1;padding:12px 16px;overflow:hidden;display:flex;flex-direction:column}
+.ap-h{display:flex;align-items:center;margin-bottom:10px;flex:none}.ap-h h2{font-size:16px;margin:0}.ap-h small{color:#64748b;margin-left:8px}
+.ap-add{margin-left:auto;background:#0e7490;color:#fff;padding:6px 14px;border-radius:6px;font-weight:600;font-size:12.5px}
+.tb{background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;flex:none}
+.tr{display:grid;grid-template-columns:var(--cols);padding:8px 12px;border-bottom:1px solid #eef2f6;font-size:12.5px;gap:10px;align-items:center}
+.tr>*{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tr.h{background:#f8fafc;font-weight:600;color:#64748b;font-size:11.5px}
+.tr.new{animation:flash 2.6s ease-out}
+.pill{padding:1px 8px;border-radius:9px;font-size:11px;font-weight:600;justify-self:start}
+.pill.g{background:#dcfce7;color:#166534}.pill.b{background:#dbeafe;color:#1e40af}.pill.y{background:#fef9c3;color:#854d0e}.pill.s{background:#f1f5f9;color:#475569}
+.amodal{position:absolute;inset:0;background:rgba(15,23,42,.42);display:none;align-items:center;justify-content:center;z-index:3}
+.amodal.on{display:flex}
+.adlg{background:#fff;border-radius:10px;width:min(460px,82%);padding:16px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .25s}
+.adlg h3{margin:0 0 12px;font-size:15px}
+.af{margin-bottom:9px}.af label{display:block;font-size:11.5px;color:#64748b;margin-bottom:3px}
+.af .in{border:1px solid #cbd5e1;border-radius:6px;padding:6px 9px;min-height:31px;font-size:13px;color:#0f172a}
+.af .in.focus{border-color:#0e7490;box-shadow:0 0 0 3px #cffafe}
+.tg{display:flex;align-items:center;gap:9px;margin:4px 0 12px;font-size:12.5px}
+.sw{width:36px;height:20px;border-radius:10px;background:#cbd5e1;position:relative;transition:.2s;flex:none}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#0e7490}.sw.on:after{left:18px}
+.af-b{display:flex;justify-content:flex-end;gap:8px}.af-b span{padding:6px 14px;border-radius:6px;font-weight:600;font-size:12.5px;background:#f1f5f9}.af-b .save{background:#0e7490;color:#fff}
+.toast{position:absolute;right:16px;bottom:16px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:translateY(20px);opacity:0;transition:.3s;z-index:4}
+.toast.on{transform:none;opacity:1}.toast i{color:#4ade80;font-style:normal;font-weight:700}
+</style></head>
+<body>
+<div id="world"></div>
+
+<!-- ===================== feature code (fictional LexDesk platform) ===================== -->
+<script type="text/plain" id="be-LIT">public class HearingReminderJob : AsyncBackgroundJob<HearingReminderArgs>, ITransientDependency
+{
+    private readonly IRepository<Hearing, Guid> _hearings;
+    private readonly IWhatsAppSender _whatsApp;
+    private readonly IClock _clock;
+
+    public override async Task ExecuteAsync(HearingReminderArgs args)
+    {
+        var hearing = await _hearings.GetAsync(args.HearingId);
+        if (hearing.StartsAt <= _clock.Now) return;
+
+        await _whatsApp.SendTemplateAsync(hearing.Client.Phone, "hearing_reminder_24h", new
+        {
+            caseNo = hearing.Case.Number,
+            court = hearing.CourtName,
+            time = hearing.StartsAt.ToString("dd MMM, HH:mm")
+        });
+    }
+}</script>
+<script type="text/plain" id="fe-LIT">@Component({
+  selector: 'lex-hearing-reminder-toggle',
+  standalone: true,
+  imports: [LocalizationPipe],
+  templateUrl: './hearing-reminder-toggle.component.html'
+})
+export class HearingReminderToggleComponent {
+  private readonly hearings = inject(HearingService);
+  hearingId = input.required<string>();
+  enabled = signal(false);
+
+  toggle() {
+    this.enabled.update(v => !v);
+    this.hearings.setReminder(this.hearingId(), this.enabled()).subscribe();
+  }
+}</script>
+<script type="text/plain" id="be-CRM">[Authorize(CrmPermissions.Campaigns.Manage)]
+public class CampaignAudienceAppService : CrmAppService, ICampaignAudienceAppService
+{
+    private readonly IRepository<Client, Guid> _clients;
+
+    public async Task<AudiencePreviewDto> PreviewAsync(AudienceFilterDto filter)
+    {
+        var query = (await _clients.GetQueryableAsync())
+            .WhereIf(filter.Segment.HasValue, c => c.Segment == filter.Segment)
+            .WhereIf(filter.HasOpenCases, c => c.Cases.Any(x => x.Status == CaseStatus.Open))
+            .WhereIf(!filter.City.IsNullOrWhiteSpace(), c => c.City == filter.City);
+
+        var total = await AsyncExecuter.CountAsync(query);
+        var sample = await AsyncExecuter.ToListAsync(query.OrderBy(c => c.Name).Take(5));
+        return new AudiencePreviewDto(total, ObjectMapper.Map<List<Client>, List<ClientLookupDto>>(sample));
+    }
+}</script>
+<script type="text/plain" id="fe-CRM">@Component({
+  selector: 'lex-audience-filter',
+  standalone: true,
+  imports: [ReactiveFormsModule, NgSelectModule],
+  templateUrl: './audience-filter.component.html'
+})
+export class AudienceFilterComponent {
+  private readonly audience = inject(CampaignAudienceService);
+  readonly form = inject(FormBuilder).nonNullable.group({
+    segment: [null as ClientSegment | null],
+    hasOpenCases: [false],
+    city: ['']
+  });
+
+  readonly preview = toSignal(
+    this.form.valueChanges.pipe(debounceTime(300), switchMap(f => this.audience.preview(f)))
+  );
+}</script>
+<script type="text/plain" id="be-POA">public class PoaApprovalHandler : ILocalEventHandler<WorkflowStepCompletedEto>, ITransientDependency
+{
+    private readonly IRepository<PowerOfAttorney, Guid> _poas;
+    private readonly INotificationPublisher _notifications;
+
+    [UnitOfWork]
+    public virtual async Task HandleEventAsync(WorkflowStepCompletedEto e)
+    {
+        if (e.StepCode != PoaSteps.HeadOfLegalApproval) return;
+
+        var poa = await _poas.GetAsync(e.EntityId);
+        poa.SetStatus(e.Approved ? PoaStatus.Approved : PoaStatus.Rejected, e.Comment);
+
+        await _notifications.PublishAsync("Poa.ApprovalDecided", poa.CreatorId, new { poa.Number, e.Approved });
+    }
+}</script>
+<script type="text/plain" id="fe-POA">@Component({
+  selector: 'lex-poa-approval-panel',
+  standalone: true,
+  imports: [CommonModule, LocalizationPipe],
+  templateUrl: './poa-approval-panel.component.html'
+})
+export class PoaApprovalPanelComponent {
+  private readonly workflow = inject(WorkflowService);
+  private readonly toaster = inject(ToasterService);
+  poa = input.required<PowerOfAttorneyDto>();
+  comment = signal('');
+  busy = signal(false);
+
+  decide(approved: boolean) {
+    this.busy.set(true);
+    this.workflow.completeStep(this.poa().workflowId, { approved, comment: this.comment() })
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe(() => this.toaster.success('::Poa:DecisionSaved'));
+  }
+}</script>
+<script type="text/plain" id="be-ACC">public class InvoicePdfExporter : IInvoicePdfExporter, ITransientDependency
+{
+    private readonly ITemplateRenderer _templates;
+    private readonly IHtmlToPdfConverter _pdf;
+
+    public async Task<IRemoteStreamContent> ExportAsync(Invoice invoice, string culture)
+    {
+        var html = await _templates.RenderAsync(
+            AccountingTemplates.Invoice,
+            new { invoice, totals = invoice.CalculateTotals() },
+            cultureName: culture);
+
+        var bytes = await _pdf.ConvertAsync(html, new PdfOptions { RightToLeft = culture == "ar" });
+        return new RemoteStreamContent(new MemoryStream(bytes), $"{invoice.Number}.pdf", "application/pdf");
+    }
+}</script>
+<script type="text/plain" id="fe-ACC">@Component({
+  selector: 'lex-invoice-actions',
+  standalone: true,
+  imports: [NgbDropdownModule, LocalizationPipe],
+  templateUrl: './invoice-actions.component.html'
+})
+export class InvoiceActionsComponent {
+  private readonly invoices = inject(InvoiceService);
+  invoice = input.required<InvoiceDto>();
+
+  download(culture: 'ar' | 'en') {
+    this.invoices.exportPdf(this.invoice().id, culture).subscribe(blob =>
+      saveAs(blob, `${this.invoice().number}.pdf`)
+    );
+  }
+}</script>
+<script type="text/plain" id="be-CAL">public class OutlookCalendarSync : IOutlookCalendarSync, ITransientDependency
+{
+    private readonly GraphServiceClient _graph;
+    private readonly IRepository<CalendarEvent, Guid> _events;
+
+    public async Task<int> PushAsync(Guid userId, DateTime from, DateTime to)
+    {
+        var pending = await _events.GetListAsync(e =>
+            e.OwnerId == userId && e.StartsAt >= from && e.StartsAt < to && e.ExternalId == null);
+
+        foreach (var ev in pending)
+        {
+            var created = await _graph.Me.Events.PostAsync(ev.ToGraphEvent());
+            ev.LinkExternal(created!.Id!);
+        }
+        return pending.Count;
+    }
+}</script>
+<script type="text/plain" id="fe-CAL">@Component({
+  selector: 'lex-calendar-sync-settings',
+  standalone: true,
+  imports: [ReactiveFormsModule, LocalizationPipe],
+  templateUrl: './calendar-sync-settings.component.html'
+})
+export class CalendarSyncSettingsComponent {
+  private readonly sync = inject(CalendarSyncService);
+  connected = signal(false);
+  lastSync = signal<Date | null>(null);
+
+  connect() {
+    this.sync.connectOutlook().subscribe(() => this.connected.set(true));
+  }
+
+  syncNow() {
+    this.sync.push().subscribe(r => this.lastSync.set(new Date(r.syncedAt)));
+  }
+}</script>
+<script type="text/plain" id="be-BUG">public class HearingDtoMapper : IObjectMapper<Hearing, HearingDto>, ITransientDependency
+{
+    private readonly ITimezoneProvider _timezone;
+
+    public HearingDto Map(Hearing source) => new()
+    {
+        Id = source.Id,
+        CaseNumber = source.Case.Number,
+        // a hearing day is a calendar date: never shift it through UTC
+        HearingDate = DateOnly.FromDateTime(source.StartsAt),
+        StartsAtLocal = _timezone.ToLocal(source.StartsAt),
+        Court = source.CourtName
+    };
+
+    public HearingDto Map(Hearing source, HearingDto destination) => Map(source);
+}</script>
+<script type="text/plain" id="fe-BUG">@Pipe({ name: 'hearingDate', standalone: true })
+export class HearingDatePipe implements PipeTransform {
+  private readonly locale = inject(LOCALE_ID);
+
+  transform(value: string | null): string {
+    if (!value) return '—';
+    // 'yyyy-MM-dd' is a calendar date; new Date(value) would parse it as UTC midnight
+    const [y, m, d] = value.split('-').map(Number);
+    return formatDate(new Date(y, m - 1, d), 'dd MMM yyyy', this.locale);
+  }
+}</script>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const R = (a, b) => a + Math.random() * (b - a), RI = (a, b) => Math.floor(R(a, b)), pick = a => a[RI(0, a.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+class Lock { constructor() { this.p = Promise.resolve(); } run(fn) { const r = this.p.then(fn, fn); this.p = r.catch(() => {}); return r; } }
+const termLock = new Lock(), sideLock = new Lock(), appLock = new Lock();
+
+// ======================= layout: one window spanning every monitor =======================
+const world = $('#world');
+function parseLayout() {
+  const h = new URLSearchParams(location.hash.slice(1)), L = {};
+  for (const k of ['boards', 'ide', 'ops']) { const v = h.get(k); if (v) { const [x, y, w, hh] = v.split(',').map(Number); L[k] = { x, y, w, h: hh }; } }
+  if (!L.boards || !L.ide || !L.ops) { L.boards = { x: 0, y: 420, w: 1920, h: 1032 }; L.ide = { x: 1930, y: 0, w: 1080, h: 1872 }; L.ops = { x: 3020, y: 420, w: 1920, h: 1032 }; L.preview = true; return L; }
+  // the launcher passes absolute screen rects (one window spans every monitor): make them relative to their top-left
+  L.minX = Math.min(L.boards.x, L.ide.x, L.ops.x); L.minY = Math.min(L.boards.y, L.ide.y, L.ops.y);
+  for (const k of ['boards', 'ide', 'ops']) { L[k].x -= L.minX; L[k].y -= L.minY; }
+  return L;
+}
+const LAY = parseLayout();
+const WW = Math.max(...['boards', 'ide', 'ops'].map(k => LAY[k].x + LAY[k].w)), WH = Math.max(...['boards', 'ide', 'ops'].map(k => LAY[k].y + LAY[k].h));
+world.style.width = WW + 'px'; world.style.height = WH + 'px';
+let SCALE = 1;
+function fitPreview() {
+  if (LAY.preview) { SCALE = Math.min(innerWidth / WW, innerHeight / WH); world.style.transform = `scale(${SCALE})`; return; }
+  // where the page's content area sits on the desktop
+  const bw = Math.max(0, (outerWidth - innerWidth) / 2), ox = screenX + bw, oy = screenY + Math.max(0, outerHeight - innerHeight - bw);
+  world.style.left = (LAY.minX - ox) + 'px'; world.style.top = (LAY.minY - oy) + 'px';
+}
+fitPreview(); addEventListener('resize', fitPreview); setInterval(fitPreview, 500);
+function place(el, r) { el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; }
+function rel(el) { const r = el.getBoundingClientRect(), w = world.getBoundingClientRect(); return { x: (r.left - w.left) / SCALE, y: (r.top - w.top) / SCALE, w: r.width / SCALE, h: r.height / SCALE }; }
+
+// ======================= agents (cursors) =======================
+const AG = [
+  { id: 'pm', name: 'pm-agent', c: '#a78bfa', home: 'boards' }, { id: 'lead', name: 'lead-agent', c: '#f59e0b', home: 'boards' },
+  { id: 'be', name: 'backend-agent', c: '#22d3ee', home: 'ide' }, { id: 'fe', name: 'frontend-agent', c: '#f472b6', home: 'ide' },
+  { id: 'db', name: 'db-agent', c: '#facc15', home: 'ide' }, { id: 'rv', name: 'reviewer-agent', c: '#f87171', home: 'ops' },
+  { id: 'qa', name: 'qa-agent', c: '#34d399', home: 'ops' }, { id: 'ops', name: 'devops-agent', c: '#fb923c', home: 'ops' },
+  { id: 'doc', name: 'docs-agent', c: '#60a5fa', home: 'ops' }
+];
+const A = {};
+const ini = a => a.name.split('-')[0].slice(0, 2).toUpperCase();
+function initAgents() {
+  for (const a of AG) {
+    A[a.id] = a; const s = LAY[a.home];
+    a.x = a.tx = s.x + R(.25, .75) * s.w; a.y = a.ty = s.y + R(.3, .7) * s.h; a.vx = a.vy = 0; a.k = .1;
+    const el = document.createElement('div'); el.className = 'cur';
+    el.innerHTML = `<svg width="24" height="31" viewBox="0 0 18 23"><path d="M1.5 1.5 L1.5 17.5 L5.7 13.8 L8.6 20.4 L11.5 19.2 L8.6 12.8 L14.2 12.8 Z" fill="${a.c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="tag" style="background:${a.c}">${a.name}<em></em></span>`;
+    world.appendChild(el); a.el = el; a.sub = el.querySelector('em');
+  }
+}
+function say(a, s) { a.sub.textContent = s ? '· ' + s : ''; }
+function moveTo(a, x, y, fast) {
+  a.tx = Math.max(2, Math.min(WW - 30, x)); a.ty = Math.max(2, Math.min(WH - 30, y)); a.k = fast ? .16 : .1;
+  return new Promise(res => { a.arrive = res; a.deadline = performance.now() + 3200; });
+}
+function frame(t) {
+  for (const a of AG) {
+    a.vx = a.vx * .72 + (a.tx - a.x) * a.k; a.vy = a.vy * .72 + (a.ty - a.y) * a.k;
+    a.x += a.vx; a.y += a.vy;
+    a.el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`;
+    if (a.carry) a.carry.style.transform = `translate(${(a.x - a.ox).toFixed(1)}px,${(a.y - a.oy).toFixed(1)}px)`;
+    if (a.arrive && ((Math.abs(a.tx - a.x) < 1.5 && Math.abs(a.ty - a.y) < 1.5 && Math.abs(a.vx) + Math.abs(a.vy) < .5) || t > a.deadline)) { const f = a.arrive; a.arrive = null; f(); }
+  }
+  requestAnimationFrame(frame);
+}
+async function go(a, el, fx = .5, fy = .5, fast = true) { const r = rel(el); await moveTo(a, r.x + r.w * fx, r.y + r.h * fy, fast); }
+function ring(a) { const r = document.createElement('div'); r.className = 'ring'; r.style.cssText = `left:${a.x + 2}px;top:${a.y + 2}px;border-color:${a.c}`; world.appendChild(r); setTimeout(() => r.remove(), 520); }
+async function press(a, el) { ring(a); if (el) { el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 170); } await sleep(RI(140, 260)); }
+async function clickOn(a, el, fx = .5, fy = .5) { await go(a, el, fx, fy); await sleep(RI(60, 160)); await press(a, el); }
+// type into a field: the cursor rides the caret
+async function typeIn(a, el, text, speed = [45, 95]) {
+  el.classList.add('focus'); el.classList.remove('ph'); el.textContent = '';
+  const t = document.createElement('span'), c = document.createElement('i'); c.className = 'car'; el.append(t, c);
+  for (let i = 0; i < text.length;) {
+    const n = Math.min(RI(1, 3), text.length - i); t.textContent += text.substr(i, n); i += n;
+    const r = rel(c); moveTo(a, r.x + 4, r.y + r.h - 1, true);
+    await sleep(RI(speed[0], speed[1]));
+  }
+  await sleep(200); c.remove(); el.classList.remove('focus');
+}
+async function drag(a, el, target, put) {
+  const r = rel(el); await moveTo(a, r.x + r.w * .5, r.y + r.h * .45, true); await sleep(120); ring(a);
+  const g = el.cloneNode(true); g.classList.add('ghost'); g.style.width = r.w + 'px'; world.appendChild(g);
+  a.ox = a.x - r.x; a.oy = a.y - r.y; a.carry = g; g.style.transform = `translate(${r.x}px,${r.y}px)`; el.classList.add('ghosted');
+  const d = target(); await moveTo(a, d.x, d.y, false); await sleep(90);
+  a.carry = null; g.remove(); el.classList.remove('ghosted'); put(el); el.classList.remove('landed'); void el.offsetWidth; el.classList.add('landed'); ring(a);
+}
+function screenOf(a) { for (const k of ['boards', 'ide', 'ops']) { const s = LAY[k]; if (a.x >= s.x && a.x <= s.x + s.w && a.y >= s.y && a.y <= s.y + s.h) return s; } return LAY[a.home]; }
+async function idle(a, ms = RI(900, 1800)) {
+  const s = screenOf(a);
+  moveTo(a, Math.max(s.x + 40, Math.min(s.x + s.w - 160, a.x + R(-70, 70))), Math.max(s.y + 40, Math.min(s.y + s.h - 60, a.y + R(-45, 45))));
+  a.k = .05; await sleep(ms);
+}
+async function waitFor(a, cond, label) { if (cond()) return; if (label) say(a, label); while (!cond()) await idle(a, RI(700, 1300)); }
+
+// ======================= syntax highlight =======================
+const KW = new Set('public private protected internal static readonly async await return class interface record new var const let import export from if else for foreach while switch case break try catch throw using namespace void this true false null function extends implements default typeof in of is as where select partial get set init required sealed override virtual string int bool Guid Task DateTime DateOnly'.split(' '));
+function hl(s) {
+  let out = '', m; const re = /(\/\/.*$|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?|`[^`]*`?|\d[\w.]*|@?[A-Za-z_]\w*|\s+|[^\w\s]|.)/g;
+  while ((m = re.exec(s))) {
+    const t = m[0], e = esc(t); let c = '';
+    if (t.startsWith('//')) c = 'cm'; else if (/^["'`]/.test(t)) c = 's'; else if (/^\d/.test(t)) c = 'n'; else if (t[0] === '@') c = 'at';
+    else if (KW.has(t)) c = (t === 'return' || t === 'await' || t === 'if' || t === 'foreach' || t === 'import' || t === 'export' || t === 'from') ? 'k2' : 'k';
+    else if (/^[A-Z]\w*$/.test(t)) c = 'ty'; else if (/^\w+$/.test(t) && s[m.index + t.length] === '(') c = 'fn';
+    else if (/^_?[a-z]\w*$/.test(t)) c = 'v';
+    out += c ? `<span class="${c}">${e}</span>` : e;
+  }
+  return out;
+}
+const CODE = id => $('#' + id).textContent.replace(/\r/g, '');
+
+// ======================= features (fictional LexDesk work items) =======================
+const MODULE_PATH = { Litigations: 'Lex.Litigations', CRM: 'Lex.Crm', 'Power of Attorney': 'Lex.PowerOfAttorneys', Accounting: 'Lex.Accounting', Calendar: 'Lex.Calendar' };
+const TEMPLATES = [
+  { key: 'LIT', pre: 'LIT', no: 412, type: 'story', title: 'Hearing reminders via WhatsApp', module: 'Litigations', pts: 5,
+    be: 'modules/Lex.Litigations/src/Lex.Litigations.Application/Hearings/HearingReminderJob.cs', fe: 'angular/src/app/litigations/hearings/hearing-reminder-toggle.component.ts',
+    db: 'AddHearingReminders', desc: 'Send a WhatsApp reminder to the client 24h before each hearing. Template approved by Meta.',
+    rvLine: 9, rv: 'Guard looks right — can we also skip cancelled hearings?', reply: 'Good catch — added Status != Cancelled in the guard (7c1e9a2).',
+    qa: { nav: 'Hearings', dlg: 'Schedule hearing', fields: [['Case', '2024/1187 · El-Nour Trading'], ['Date & time', '12 Jan 2027 · 10:30'], ['Court', 'Cairo Economic Court · Hall 4']], toggle: 'WhatsApp reminder 24h before',
+      row: ['2024/1187 · El-Nour Trading', '12 Jan 2027 10:30', 'Economic · Hall 4', ['WhatsApp 24h', 'b'], ['Scheduled', 'g']], toast: 'Hearing scheduled · reminder queued for 11 Jan 10:30' } },
+  { key: 'CRM', pre: 'CRM', no: 233, type: 'story', title: 'Campaign audience filters by client segment', module: 'CRM', pts: 8,
+    be: 'modules/Lex.Crm/src/Lex.Crm.Application/Campaigns/CampaignAudienceAppService.cs', fe: 'angular/src/app/crm/campaigns/audience-filter.component.ts',
+    db: null, desc: 'Marketing can target campaigns by segment, city and clients with open cases, with a live recipient count.',
+    rvLine: 9, rv: 'This hits Cases per client — do we have an index on (ClientId, Status)?', reply: 'Yes, IX_Cases_ClientId_Status came with LIT-398.',
+    qa: { nav: 'CRM Campaigns', dlg: 'New campaign', fields: [['Name', 'Q1 Corporate Renewals'], ['Segment', 'Corporate clients'], ['Channel', 'WhatsApp + Email']], toggle: 'Only clients with open cases',
+      row: ['Q1 Corporate Renewals', 'Corporate', 'WhatsApp + Email', '1,284', ['Draft', 's']], toast: 'Campaign created · 1,284 recipients' } },
+  { key: 'POA', pre: 'POA', no: 118, type: 'story', title: 'Approval step for Power of Attorney issuance', module: 'Power of Attorney', pts: 5,
+    be: 'modules/Lex.PowerOfAttorneys/src/Lex.PowerOfAttorneys.Application/Approvals/PoaApprovalHandler.cs', fe: 'angular/src/app/power-of-attorneys/approval/poa-approval-panel.component.ts',
+    db: 'AddPoaApprovalStatus', desc: 'New POAs go through Head of Legal approval in the workflow engine before they can be printed.',
+    rvLine: 11, rv: 'Should a rejection require a comment? The domain could enforce it.', reply: 'Agreed — SetStatus now requires a comment for Rejected.',
+    qa: { nav: 'Power of Attorney', dlg: 'New power of attorney', fields: [['Client', 'Hassan & Partners LLC'], ['Type', 'General · Litigation'], ['Approver', 'Head of Legal']], toggle: 'Notify client when approved',
+      row: ['POA-2027-0311', 'Hassan & Partners LLC', 'General · Litigation', 'Head of Legal', ['Pending approval', 'y']], toast: 'Sent to Head of Legal for approval' } },
+  { key: 'ACC', pre: 'ACC', no: 77, type: 'story', title: 'Export invoices to PDF (Arabic + English)', module: 'Accounting', pts: 3,
+    be: 'modules/Lex.Accounting/src/Lex.Accounting.Application/Invoices/InvoicePdfExporter.cs', fe: 'angular/src/app/accounting/invoices/invoice-actions.component.ts',
+    db: null, desc: 'One-click PDF export of invoices in Arabic (RTL) or English using the invoice text template.',
+    rvLine: 13, rv: 'Use CultureInfo(culture).TextInfo.IsRightToLeft so other RTL cultures work too.', reply: 'Updated, thanks 👍',
+    qa: { nav: 'Invoices', dlg: 'Generate invoice', fields: [['Client', 'Delta Real Estate'], ['Amount', 'EGP 45,000'], ['Terms', 'Net 30']], toggle: 'Attach PDF (Arabic)',
+      row: ['INV-2027-0042', 'Delta Real Estate', 'EGP 45,000', 'Net 30', ['Issued', 'b']], toast: 'INV-2027-0042.pdf generated' } },
+  { key: 'CAL', pre: 'CAL', no: 90, type: 'story', title: 'Sync hearings to Outlook calendar', module: 'Calendar', pts: 8,
+    be: 'modules/Lex.Calendar/src/Lex.Calendar.Application/Sync/OutlookCalendarSync.cs', fe: 'angular/src/app/calendar/settings/calendar-sync-settings.component.ts',
+    db: 'AddCalendarExternalId', desc: 'Push hearings and deadlines to the lawyer’s Outlook calendar and keep them linked.',
+    rvLine: 12, rv: 'One Graph call per event — consider $batch (20 per request) for big calendars.', reply: 'Tracked as CAL-96; fine for MVP volumes.',
+    qa: { nav: 'Calendar', dlg: 'Connect calendar', fields: [['Account', 'legal@lexdesk-demo.com'], ['Sync', 'Hearings + deadlines'], ['Range', 'Next 90 days']], toggle: 'Two-way sync',
+      row: ['legal@lexdesk-demo.com', 'Hearings + deadlines', 'Next 90 days', '37', ['Connected', 'g']], toast: 'Outlook connected · 37 events synced' } },
+  { key: 'BUG', pre: 'LIT', no: 431, type: 'bug', title: 'Hearing date shows one day early in the list', module: 'Litigations', pts: 2,
+    be: 'modules/Lex.Litigations/src/Lex.Litigations.Application/Hearings/HearingDtoMapper.cs', fe: 'angular/src/app/litigations/hearings/hearing-date.pipe.ts',
+    db: null, desc: 'Users in UTC+2 see hearings a day early: the calendar date is shifted through UTC.',
+    rvLine: 8, rv: 'Nice. Is there a test for a UTC+2 user at 00:30?', reply: 'Added HearingDtoMapper_KeepsCalendarDay (Cairo, 00:30).',
+    qa: { nav: 'Hearings', dlg: 'Edit hearing', fields: [['Case', '2024/0961 · Misr Logistics'], ['Date & time', '03 Feb 2027 · 00:30'], ['Court', 'Giza Court · Hall 2']], toggle: 'WhatsApp reminder 24h before',
+      row: ['2024/0961 · Misr Logistics', '03 Feb 2027 00:30', 'Giza · Hall 2', ['WhatsApp 24h', 'b'], ['Scheduled', 'g']], toast: 'Saved · list shows 03 Feb 2027 ✓' } }
+];
+let tplIdx = 0, cycle = 0, prNo = 482, runNo = 3, version = [2, 14, 0];
+const features = [];
+function nextFeature() {
+  const t = TEMPLATES[tplIdx % TEMPLATES.length]; if (tplIdx && tplIdx % TEMPLATES.length === 0) cycle++; tplIdx++;
+  const no = t.no + cycle * 41, id = `${t.pre}-${no}`;
+  const slug = t.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 3).join('-');
+  const f = Object.assign({}, t, { id, branch: `${t.type === 'bug' ? 'bugfix' : 'feature'}/${id}-${slug}`, beCode: CODE('be-' + t.key), feCode: CODE('fe-' + t.key), stage: 'new' });
+  f.commit = `${t.type === 'bug' ? 'fix' : 'feat'}(${t.module.toLowerCase().replace(/ /g, '-')}): ${id} ${t.title.charAt(0).toLowerCase() + t.title.slice(1)}`;
+  features.push(f); return f;
+}
+const has = (st) => features.filter(f => f.stage === st);
+
+// ======================= SCREEN 1: Sprint board =======================
+const COLS = ['New', 'Active', 'Code Review', 'Testing', 'Done'], STAGE_COL = { new: 0, active: 1, review: 2, testing: 3, done: 4 };
+const TYPE_C = { story: '#009ccc', bug: '#cc293d', task: '#f2cb1d' };
+let boardEl, detail, burnPts = 64;
+function buildBoards() {
+  boardEl = document.createElement('section'); boardEl.className = 'scr bd'; place(boardEl, LAY.boards);
+  boardEl.innerHTML = `<div class="bd-top"><div class="logo">LD</div><div class="crumb">lexdesk &nbsp;/&nbsp; LexDesk Platform &nbsp;/&nbsp; Boards &nbsp;/&nbsp; <b>Sprints</b></div>
+    <div class="people">${AG.map(a => `<i style="background:${a.c}">${ini(a)}</i>`).join('')}</div></div>
+    <div class="bd-main"><div class="bd-nav"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="bd-content"><div class="bd-head"><div><h1>Sprint 14</h1><div class="dates">8 Dec – 21 Dec · 9 working days left</div></div>
+      <div class="tabs2"><span class="on">Taskboard</span><span>Backlog</span><span>Capacity</span><span>Analytics</span></div>
+      <div class="burn"><div>Remaining<b id="bRem">64 pts</b></div><div>Completed<b id="bDone">23 pts</b></div>
+      <svg width="200" height="46" viewBox="0 0 200 46"><polyline points="0,6 200,42" stroke="#3a4558" stroke-dasharray="4 4" fill="none"/><polyline id="burnL" points="0,6 30,10 60,13 90,19" stroke="#3b82f6" stroke-width="2" fill="none"/></svg></div></div>
+      <div class="cols">${COLS.map((c, i) => `<div class="col"><div class="col-h">${c}<small></small></div><div class="col-b">${i === 0 ? '<div class="addi">＋ New item</div>' : ''}</div></div>`).join('')}</div></div>
+    <aside class="bd-detail"><div class="dt-h"><span class="dt-id"></span><span>· User Story</span><span class="x">✕</span></div><div class="dt-t"></div>
+      <div class="grid2"><div class="fld"><label>STATE</label><div class="in">New</div></div><div class="fld"><label>AREA</label><div class="in dt-area"></div></div>
+      <div class="fld"><label>ASSIGNED TO</label><div class="in dt-as"></div></div><div class="fld"><label>STORY POINTS</label><div class="in dt-pts"></div></div></div>
+      <div class="fld"><label>ITERATION</label><div class="in">LexDesk Platform\\Sprint 14</div></div>
+      <div class="fld"><label>DESCRIPTION</label><div class="in area dt-desc"></div></div>
+      <div><span class="btn pri dt-save">Save &amp; Close</span></div></aside></div>`;
+  world.appendChild(boardEl); detail = $('.bd-detail', boardEl);
+}
+const colBody = i => $$('.col-b', boardEl)[i];
+function counts() { $$('.col', boardEl).forEach(c => c.querySelector('small').textContent = c.querySelectorAll('.wi').length); }
+function cardHtml(f) {
+  const av = f.assigned ? `<i style="background:${A.be.c}">BA</i><i style="background:${A.fe.c}">FR</i>` : `<i style="background:#3a4558;color:#c3cad8">?</i>`;
+  return `<div class="wi-bar" style="background:${TYPE_C[f.type]}"></div><div class="wi-b"><div class="wi-top"><span style="color:${TYPE_C[f.type]}">${f.type === 'bug' ? '●' : '▣'}</span><b>${f.id}</b>${f.assigned ? `<span class="wi-pts">${f.pts}</span>` : ''}</div>
+    <div class="wi-t">${esc(f.title)}</div><div class="wi-f"><span class="tagm">${f.module}</span>${f.rel ? `<span class="tagr">${f.rel}</span>` : ''}<span class="avs">${av}</span></div></div>`;
+}
+function renderCard(f) { if (!f.card) { f.card = document.createElement('div'); f.card.className = 'wi'; } f.card.innerHTML = cardHtml(f); }
+function putCard(f, col) { renderCard(f); const b = colBody(col); if (col === 0) b.insertBefore(f.card, b.querySelector('.addi')); else b.appendChild(f.card); counts(); }
+function staticCard(id, type, title, module, pts, col, rel) { const f = { id, type, title, module, pts, assigned: true, rel }; putCard(f, col); return f; }
+async function moveCard(a, f, toStage) {
+  const to = STAGE_COL[toStage], body = colBody(to);
+  say(a, `${f.id} → ${COLS[to]}`);
+  await drag(a, f.card, () => { const last = [...body.children].filter(c => c.classList.contains('wi')).pop(); const br = rel(body); const y = last ? rel(last).y + rel(last).h + 34 : br.y + 40; return { x: br.x + br.w * .5, y: Math.min(y, br.y + br.h - 40) }; },
+    el => { if (to === 0) body.insertBefore(el, body.querySelector('.addi')); else body.appendChild(el); });
+  f.stage = toStage; counts();
+  if (to === 4) { const done = $$('.wi', body); while (done.length > 5) done.shift().remove(); burn(f.pts); }
+}
+function burn(p) {
+  burnPts = Math.max(4, burnPts - p); $('#bRem').textContent = burnPts + ' pts'; $('#bDone').textContent = (87 - burnPts) + ' pts';
+  const pl = $('#burnL'), pts = pl.getAttribute('points').split(' '); const lx = +pts[pts.length - 1].split(',')[0];
+  pl.setAttribute('points', pts.join(' ') + ` ${Math.min(200, lx + 14)},${(6 + (64 - burnPts) * .55).toFixed(1)}`);
+}
+
+// ======================= SCREEN 2: IDE =======================
+let ideEl, edTop, edBot, term, treeEl;
+const TREE = { name: 'LEXDESK-PLATFORM', dir: true, open: true, kids: [] };
+function fileIcon(n) {
+  if (n.endsWith('.cs')) return ['C#', '#a074c4']; if (n.endsWith('.ts')) return ['TS', '#3178c6']; if (n.endsWith('.html')) return ['<>', '#e44d26'];
+  if (n.endsWith('.json')) return ['{}', '#cbcb41']; if (n.endsWith('.yml')) return ['!', '#cb3837']; if (n.endsWith('.sln')) return ['▣', '#854cc7']; if (n.endsWith('.md')) return ['M↓', '#519aba']; return ['·', '#999'];
+}
+function addPath(path, open, st) {
+  const parts = path.split('/'); let n = TREE;
+  parts.forEach((p, i) => {
+    let k = n.kids.find(x => x.name === p);
+    if (!k) { k = { name: p, dir: i < parts.length - 1, open: false, kids: [] }; n.kids.push(k); n.kids.sort((a, b) => (b.dir - a.dir) || a.name.localeCompare(b.name)); }
+    if (open && k.dir) k.open = true; n = k;
+  });
+  if (st) n.st = st; return n;
+}
+function findNode(path) { let n = TREE; for (const p of path.split('/')) { n = n.kids.find(x => x.name === p); if (!n) return null; } return n; }
+function renderTree() {
+  treeEl.innerHTML = '';
+  const row = (n, d) => {
+    const el = document.createElement('div'); el.className = 'tn' + (n.sel ? ' sel' : '') + (n.st ? ' ' + n.st : ''); n.el = el;
+    const pad = `<span style="width:${8 + d * 12}px;flex:none"></span>`;
+    if (n.dir) el.innerHTML = `${pad}<span class="ar">${n.open ? '▼' : '▶'}</span><span class="nm">${esc(n.name)}</span>`;
+    else { const [t, c] = fileIcon(n.name); el.innerHTML = `${pad}<span class="ar"></span><span class="fi" style="color:${c}">${t}</span><span class="nm${n.edit ? ' edit' : ''}">${esc(n.name)}</span>${n.st ? `<span class="st ${n.st}">${n.st}</span>` : ''}`; }
+    treeEl.appendChild(el);
+    if (n.dir && n.open) for (const k of n.kids) row(k, d + 1);
+  };
+  const r = document.createElement('div'); r.className = 'tn root'; r.innerHTML = '<span class="ar">▼</span>LEXDESK-PLATFORM'; treeEl.appendChild(r);
+  for (const k of TREE.kids) row(k, 0);
+  const n = countChanges(); const b = $('.act .scmi b', ideEl); b.textContent = n; b.classList.toggle('show', n > 0);
+}
+function countChanges() { let c = 0; const w = n => { if (!n.dir && n.st) c++; n.kids.forEach(w); }; w(TREE); return c; }
+function clearSel() { const w = n => { n.sel = false; n.kids.forEach(w); }; w(TREE); }
+function collapseAllBut(paths) {
+  const keep = new Set(); for (const p of paths) { const parts = p.split('/'); for (let i = 1; i < parts.length; i++) keep.add(parts.slice(0, i).join('/')); }
+  const w = (n, pre) => { for (const k of n.kids) { const p = pre ? pre + '/' + k.name : k.name; if (k.dir) { k.open = keep.has(p) || p === 'modules' || p === 'angular' || p === 'angular/src' || p === 'angular/src/app'; w(k, p); } } }; w(TREE, '');
+}
+const SEED_FILES = ['.azure-pipelines/ci-cd.yml', '.azure-pipelines/pr-validation.yml', 'LexDesk.sln', 'README.md', 'angular/package.json', 'angular/angular.json',
+  'angular/src/app/app.routes.ts', 'angular/src/app/shared/ui/data-table.component.ts', 'angular/src/app/crm/campaigns/campaign-list.component.ts', 'angular/src/app/litigations/hearings/hearing-list.component.ts',
+  'angular/src/app/litigations/cases/case-detail.component.ts', 'angular/src/app/accounting/invoices/invoice-list.component.ts', 'angular/src/app/calendar/calendar.component.ts', 'angular/src/app/power-of-attorneys/poa-list.component.ts',
+  'host/Lex.HttpApi.Host/Program.cs', 'modules/Lex.Accounting/src/Lex.Accounting.Application/Invoices/InvoiceAppService.cs', 'modules/Lex.Accounting/src/Lex.Accounting.Domain/Invoices/Invoice.cs',
+  'modules/Lex.Calendar/src/Lex.Calendar.Application/Events/CalendarEventAppService.cs', 'modules/Lex.Crm/src/Lex.Crm.Application/Campaigns/CampaignAppService.cs', 'modules/Lex.Crm/src/Lex.Crm.Domain/Campaigns/Campaign.cs',
+  'modules/Lex.Litigations/src/Lex.Litigations.Application/Hearings/HearingAppService.cs', 'modules/Lex.Litigations/src/Lex.Litigations.Domain/Hearings/Hearing.cs', 'modules/Lex.Litigations/src/Lex.Litigations.EntityFrameworkCore/LitigationsDbContext.cs',
+  'modules/Lex.PowerOfAttorneys/src/Lex.PowerOfAttorneys.Application/PowerOfAttorneyAppService.cs', 'modules/Lex.PowerOfAttorneys/src/Lex.PowerOfAttorneys.Domain/PowerOfAttorney.cs', 'modules/Lex.WorkflowEngine/src/Lex.WorkflowEngine.Domain/Steps/WorkflowStep.cs'];
+
+class Editor {
+  constructor(root) { this.root = root; this.tabs = $('.tabs', root); this.crumbs = $('.crumbs', root); this.code = $('.code', root); this.sug = $('.sug', root); this.cur = null; }
+  open(path, content) {
+    const name = path.split('/').pop(), [ic, c] = fileIcon(name);
+    $$('.tab', this.tabs).forEach(t => t.classList.remove('on'));
+    let tab = $$('.tab', this.tabs).find(t => t.dataset.p === path);
+    if (!tab) { tab = document.createElement('div'); tab.className = 'tab'; tab.dataset.p = path; tab.innerHTML = `<span class="fi" style="color:${c}">${ic}</span>${esc(name)}<span class="dot"></span>`; this.tabs.prepend(tab); while (this.tabs.children.length > 3) this.tabs.lastChild.remove(); }
+    tab.classList.add('on'); this.tab = tab;
+    this.crumbs.textContent = path.split('/').join(' › ');
+    this.code.innerHTML = ''; this.n = 0; this.cur = null;
+    if (content) for (const l of content.split('\n')) { this.newLine(); this.txt = l; this.paint(false); }
+    else this.newLine();
+    $('#stLang').textContent = name.endsWith('.cs') ? 'C#' : 'TypeScript';
+  }
+  lh() { return 19; }
+  newLine() {
+    if (this.cur) { this.cur.classList.remove('cur'); this.paint(false); }
+    const cap = Math.max(4, Math.floor((this.code.clientHeight - 6) / this.lh()));
+    while (this.code.children.length >= cap) this.code.firstChild.remove();
+    const d = document.createElement('div'); d.className = 'ln cur'; d.innerHTML = `<span class="no">${++this.n}</span><span class="tx"></span>`;
+    this.code.appendChild(d); this.cur = d; this.tx = d.lastChild; this.txt = '';
+  }
+  paint(caret) { this.tx.innerHTML = hl(this.txt) + (caret ? '<i class="car"></i>' : ''); }
+  caretPt() { const c = this.tx.querySelector('.car') || this.tx; const r = rel(c); return { x: r.x + r.w + 2, y: r.y + r.h - 2 }; }
+  async type(a, code) {
+    this.tab.classList.add('dirty');
+    const words = [...new Set(code.match(/[A-Za-z_]\w{6,}/g) || [])];
+    const lines = code.split('\n');
+    for (let li = 0; li < lines.length; li++) {
+      if (li) this.newLine();
+      const line = lines[li], ind = line.match(/^\s*/)[0]; this.txt = ind; let i = ind.length;
+      while (i < line.length) {
+        const w = /^[A-Za-z_]\w*/.exec(line.slice(i)), prevWord = i > 0 && /\w/.test(line[i - 1]);
+        if (w && !prevWord && w[0].length >= 9 && Math.random() < .35) {
+          // IntelliSense: type a few letters, the completion list pops up, accept with Tab
+          const word = w[0], head = word.slice(0, RI(2, 4));
+          this.txt += head; this.paint(true); await this.follow(a, 70);
+          await this.suggest(word, words); this.txt += word.slice(head.length); i += word.length;
+          this.paint(true); await this.follow(a, RI(60, 120)); continue;
+        }
+        const n = Math.min(line.length - i, RI(1, 3)); this.txt += line.substr(i, n); i += n;
+        this.paint(true); await this.follow(a, RI(28, 70));
+      }
+      $('#stPos').textContent = `Ln ${this.n}, Col ${line.length + 1}`;
+      await sleep(RI(90, 260));
+    }
+    this.paint(false); await sleep(300); this.tab.classList.remove('dirty');
+  }
+  async follow(a, ms) { const p = this.caretPt(); moveTo(a, p.x + 3, p.y, true); await sleep(ms); }
+  async suggest(word, words) {
+    const decoys = words.filter(x => x !== word && x[0] === word[0]).slice(0, 2).concat(['ToString', 'GetHashCode', 'Equals']).slice(0, 3);
+    const p = this.caretPt(), r = rel(this.root);
+    this.sug.innerHTML = [word, ...decoys].map(x => `<div><b>◇</b>${esc(x)}</div>`).join('');
+    this.sug.style.left = (p.x - r.x - 20) + 'px'; this.sug.style.top = (p.y - r.y + 6) + 'px'; this.sug.style.display = 'block';
+    await sleep(RI(320, 520)); this.sug.style.display = 'none';
+  }
+}
+class Term {
+  constructor(el) { this.el = el; this.cur = null; }
+  line(html) { const cap = Math.max(4, Math.floor((this.el.clientHeight - 4) / 18)); while (this.el.children.length >= cap) this.el.firstChild.remove(); const d = document.createElement('div'); d.className = 'ln'; d.innerHTML = html; this.el.appendChild(d); return d; }
+  async run(a, cmd, out) {
+    const pr = `<span class="t-p">PS</span> D:\\src\\lexdesk-platform&gt; `;
+    const d = this.line(pr); let s = '';
+    for (let i = 0; i < cmd.length;) { const n = Math.min(RI(1, 4), cmd.length - i); s += cmd.substr(i, n); i += n; d.innerHTML = pr + esc(s) + '<i class="car"></i>'; const c = d.querySelector('.car'); const r = rel(c); moveTo(a, r.x + 4, r.y + r.h - 1, true); await sleep(RI(30, 70)); }
+    d.innerHTML = pr + esc(cmd); await sleep(150); ring(a);
+    for (const [h, ms] of out) { await sleep(ms == null ? RI(60, 200) : ms); this.line(h); }
+    this.line('');
+  }
+}
+function buildIde() {
+  ideEl = document.createElement('section'); ideEl.className = 'scr ide'; place(ideEl, LAY.ide);
+  const ed = cls => `<div class="ed ${cls}"><div class="tabs"></div><div class="crumbs"></div><div class="code"></div><div class="sug"></div></div>`;
+  ideEl.innerHTML = `<div class="ide-title">lexdesk-platform — Code</div><div class="ide-body">
+    <div class="act"><i class="on expi"></i><i></i><i class="scmi"><b>0</b></i><i></i><i></i></div>
+    <div class="side"><div class="side-h"><span class="sh-t">EXPLORER</span><span class="ic"><i class="nf">+</i><i>⊞</i><i>⟳</i><i>⊟</i></span></div><div class="tree"></div>
+      <div class="scm"><div class="msg ph">Message (Ctrl+Enter to commit on "develop")</div><div class="commit">✓ Commit</div><div class="chg-h">CHANGES</div><div class="chgs"></div></div></div>
+    <div class="main">${ed('top')}${ed('bot')}<div class="panel"><div class="ph"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span>PORTS</span></div><div class="term"></div></div></div></div>
+    <div class="status"><span id="stBr">⎇ develop</span><span id="stSync">⟳ 0↓ 0↑</span><span>⊗ 0  ⚠ 0</span><div class="r"><span id="stPos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span id="stLang">C#</span></div></div>`;
+  world.appendChild(ideEl);
+  treeEl = $('.tree', ideEl); edTop = new Editor($('.ed.top', ideEl)); edBot = new Editor($('.ed.bot', ideEl)); term = new Term($('.term', ideEl));
+  for (const p of SEED_FILES) addPath(p, false);
+  collapseAllBut([]); renderTree();
+  edTop.open('modules/Lex.Litigations/src/Lex.Litigations.Application/Hearings/HearingAppService.cs', `[Authorize(LitigationsPermissions.Hearings.Default)]\npublic class HearingAppService : LitigationsAppService, IHearingAppService\n{\n    private readonly IRepository<Hearing, Guid> _hearings;\n\n    public async Task<PagedResultDto<HearingDto>> GetListAsync(GetHearingsInput input)\n    {\n        var query = await _hearings.GetQueryableAsync();`);
+  edBot.open('angular/src/app/litigations/hearings/hearing-list.component.ts', `@Component({\n  selector: 'lex-hearing-list',\n  standalone: true,\n  templateUrl: './hearing-list.component.html'\n})\nexport class HearingListComponent {\n  private readonly hearings = inject(HearingService);`);
+  term.line('<span class="t-d">PowerShell 7.5.4</span>'); term.line('');
+}
+function setBranch(b) { $('#stBr').textContent = '⎇ ' + b; }
+async function newFile(a, path, editor, slow) {
+  await sideLock.run(async () => {
+    showExplorer();
+    const dir = path.split('/').slice(0, -1).join('/'), name = path.split('/').pop();
+    addPath(dir + '/__tmp', true); const tmpDir = findNode(dir); tmpDir.kids = tmpDir.kids.filter(k => k.name !== '__tmp');
+    collapseAllBut([path]); renderTree();
+    say(a, 'new file'); await clickOn(a, findNode(dir).el, .35);
+    await clickOn(a, $('.nf', ideEl));
+    const node = { name: '', dir: false, kids: [], edit: true }; tmpDir.kids.push(node); tmpDir.kids.sort((x, y) => (y.dir - x.dir) || (x.name ? x.name.localeCompare(y.name) : 1));
+    renderTree(); await typeIn(a, $('.nm.edit', treeEl), name, [40, 80]); ring(a);
+    node.name = name; node.edit = false; node.st = 'A'; clearSel(); node.sel = true; tmpDir.kids.sort((x, y) => (y.dir - x.dir) || x.name.localeCompare(y.name)); renderTree();
+  });
+  editor.open(path, '');
+}
+function showExplorer() { $('.scm', ideEl).classList.remove('on'); treeEl.style.display = ''; $('.sh-t', ideEl).textContent = 'EXPLORER'; $('.expi', ideEl).classList.add('on'); $('.scmi', ideEl).classList.remove('on'); }
+
+// ======================= SCREEN 3: PR + pipelines + staging app =======================
+let opsEl, prEl, plEl, appEl;
+function buildOps() {
+  opsEl = document.createElement('section'); opsEl.className = 'scr ops'; place(opsEl, LAY.ops);
+  const bar = url => `<div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url"><span class="lk">🔒</span>${url}</div></div>`;
+  opsEl.innerHTML = `
+  <div class="frame prf L">${bar('dev.lexdesk.app/lexdesk/LexDesk Platform/_git/lexdesk-platform/pullrequest/<span id="prUrl">482</span>')}
+    <div class="dv"><div class="dv-nav"><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="dv-main" id="pr"></div></div>
+    <div class="modal" id="mMerge"><div class="dlg"><h3>Complete pull request</h3><div class="row">Merge type <span class="sel">Squash commit</span></div>
+      <div class="row"><span class="chk on">✓</span> Delete <span class="br" id="mBr"></span> after merging</div><div class="row"><span class="chk on">✓</span> Complete associated work items after merging</div>
+      <div class="row" style="justify-content:flex-end;margin-top:14px"><span class="b2">Cancel</span><span class="b2 pri" id="mGo">Complete merge</span></div></div></div></div>
+  <div class="frame L">${bar('dev.lexdesk.app/lexdesk/LexDesk Platform/_build?definitionId=7')}
+    <div class="pl"><div class="pl-l"><div class="pl-h"><b>lexdesk-platform · CI/CD</b><span>Runs</span><span>Branches</span><span>Analytics</span></div><div class="runs" id="runs"></div>
+      <div class="logh"><span class="sp" id="logSp" style="display:none"></span><b id="logT">Logs</b></div><div class="logs" id="logs"></div></div>
+      <div class="rel"><h4>Releases <span class="b2" id="draft">＋ Draft notes</span></h4><div id="notes"></div></div></div>
+    <div class="appr" id="appr"><h5>Approve deployment to Production</h5><p id="apprP"></p><div class="in2" id="apprIn"></div><div style="display:flex;gap:8px;justify-content:flex-end"><span class="b2">Reject</span><span class="b2 ok" id="apprGo">Approve</span></div></div></div>
+  <div class="frame">${bar('staging.lexdesk.app/<span id="appUrl">hearings</span>')}
+    <div class="app"><div class="ap-nav"><div class="lg"><i></i>LexDesk</div>${['Dashboard', 'Cases', 'Hearings', 'Clients', 'Power of Attorney', 'Consultations', 'CRM Campaigns', 'Calendar', 'Invoices', 'Workflows'].map(n => `<div class="it" data-n="${n}">${n}</div>`).join('')}</div>
+      <div class="ap-main"><div class="ap-top">Al-Mostashar Law Firm (demo tenant) <span class="env">STAGING</span><span id="appVer">v2.14.0-rc</span><div class="u">QA</div></div><div class="ap-body" id="apb"></div></div>
+      <div class="amodal" id="am"><div class="adlg"><h3 id="amT"></h3><div id="amF"></div><div class="tg"><span class="sw" id="amSw"></span><span id="amTg"></span></div><div class="af-b"><span>Cancel</span><span class="save" id="amSave">Save</span></div></div></div>
+      <div class="toast" id="toast"><i>✓</i><span></span></div></div></div>`;
+  world.appendChild(opsEl);
+  prEl = $('#pr'); plEl = $('#runs'); appEl = $('#apb');
+}
+// ---- pull request ----
+function showPR(f) {
+  $('#prUrl').textContent = f.pr;
+  const files = [[f.be, f.beCode], [f.fe, f.feCode]];
+  if (f.db) files.push([`modules/${MODULE_PATH[f.module]}/src/${MODULE_PATH[f.module]}.EntityFrameworkCore/Migrations/${f.migFile}`, `public partial class ${f.db} : Migration\n{\n    protected override void Up(MigrationBuilder migrationBuilder)\n    {`]);
+  prEl.innerHTML = `<div class="pr-crumb">lexdesk-platform / Pull requests / !${f.pr}</div>
+    <div class="pr-row"><span class="pr-title">${f.id}: ${esc(f.title)}</span><span class="badge" id="prSt">Active</span>
+      <div class="pr-act"><span class="b2" id="prApprove">Approve</span><span class="b2 pri dis" id="prComplete">Complete</span></div></div>
+    <div class="pr-row" style="font-size:12.5px;color:#57606a"><span style="width:18px;height:18px;border-radius:50%;background:${A.be.c};display:inline-block"></span>backend-agent wants to merge <span class="br">${f.branch}</span> into <span class="br">develop</span></div>
+    <div class="pr-meta"><div class="rvw"><b style="color:#1f2328">Reviewers</b><div class="rv"><i style="background:${A.rv.c}">RE</i>reviewer-agent <s id="rvS">Required · waiting</s></div><div class="rv"><i style="background:${A.lead.c}">LE</i>lead-agent <s>Optional</s></div></div>
+      <div class="pol"><b style="color:#1f2328">Policies</b><div id="polBuild">${f.prBuild ? '<span class="okc">✓</span> Build validation succeeded' : '<span class="sp"></span> Build validation running'}</div><div><span class="okc">✓</span> Linked work item ${f.id}</div><div id="polCm"><span class="okc">✓</span> All comments resolved</div><div id="polRv"><span style="color:#bf8700">●</span> 1 required reviewer</div></div>
+      <div class="pol"><b style="color:#1f2328">Work items</b><div>${f.type === 'bug' ? '🐞' : '📘'} ${f.id} ${esc(f.title)}</div></div></div>
+    <div class="banner" id="prBan"></div>
+    <div class="pr-tabs"><span>Overview</span><span class="on">Files <small>(${files.length})</small></span><span>Updates</span><span>Commits</span></div>
+    <div class="diff">${files.map(([p, c], fi) => `<div class="df"><div class="df-h">${esc(p)}<span class="ad">+${c.split('\n').length}</span></div>${c.split('\n').map((l, i) => `<div class="dl" data-f="${fi}" data-i="${i}"><span class="n">${i + 1}</span><span class="pm">+</span><span>${hl(l)}</span></div>`).join('')}</div>`).join('')}</div>`;
+}
+// ---- pipelines ----
+function stageDots(st) { return st.map((s, i) => `${i ? '<em></em>' : ''}<i class="${s}" title="${['Build', 'Test', 'Staging', 'Production'][i]}"></i>`).join(''); }
+function runIcon(st) { if (st.includes('run')) return '<span class="ico run"></span>'; if (st.includes('wait')) return '<span class="ico wait">!</span>'; return st.every(s => s === 'ok') ? '<span class="ico ok">✓</span>' : '<span class="ico run"></span>'; }
+function renderRun(r) {
+  r.el.innerHTML = `${runIcon(r.st)}<div class="tt"><b>#20271216.${r.no}</b> · ${esc(r.title)}<small>develop · ${r.sha} · ${r.when}</small></div><div class="stg">${stageDots(r.st)}</div><div class="dur">${r.dur}</div>`;
+}
+function addRun(title, st, sha, when, dur) {
+  const r = { no: runNo++, title, st, sha, when, dur, el: document.createElement('div') }; r.el.className = 'run'; renderRun(r);
+  plEl.prepend(r.el); while (plEl.children.length > 5) plEl.lastChild.remove(); return r;
+}
+function logLine(h) { const L = $('#logs'); const cap = Math.max(3, Math.floor((L.clientHeight - 16) / 17)); while (L.children.length >= cap) L.firstChild.remove(); const d = document.createElement('div'); d.innerHTML = h; L.appendChild(d); }
+const LOGS = {
+  0: f => [['<span class="lg-c">Starting: dotnet restore</span>'], ['<span class="lg-d">  Restored host/Lex.HttpApi.Host/Lex.HttpApi.Host.csproj (in 2.41 sec).</span>'], ['<span class="lg-c">Starting: dotnet build -c Release</span>'],
+    [`<span class="lg-d">  ${MODULE_PATH[f.module]}.Application -&gt; /home/vsts/work/1/s/modules/${MODULE_PATH[f.module]}/bin/Release/net9.0/${MODULE_PATH[f.module]}.Application.dll</span>`],
+    ['<span class="lg-c">Starting: ng build --configuration production</span>'], ['<span class="lg-d">  Initial chunk files | Names | Raw size | Estimated transfer size</span>'], ['<span class="lg-d">  main-HK3QZ7.js      | main  | 1.92 MB  | 412.07 kB</span>'],
+    ['<span class="lg-ok">  Application bundle generation complete. [38.412 seconds]</span>'], ['<span class="lg-c">Publishing build artifact \'drop\' (91.4 MB)</span>'], ['<span class="lg-ok">Finishing: Build ✓</span>']],
+  1: f => [['<span class="lg-c">Starting: dotnet test --no-build -c Release</span>'], [`<span class="lg-d">  ${MODULE_PATH[f.module]}.Application.Tests (net9.0)</span>`], [`<span class="lg-ok">  Passed!  - Failed: 0, Passed: ${RI(120, 190)}, Skipped: 0, Duration: ${RI(8, 19)} s</span>`],
+    ['<span class="lg-c">Starting: ng test --watch=false --browsers=ChromeHeadless</span>'], [`<span class="lg-ok">  TOTAL: ${RI(380, 460)} SUCCESS</span>`], ['<span class="lg-c">Publishing code coverage: 82.6% lines</span>'], ['<span class="lg-ok">Finishing: Test ✓</span>']],
+  2: f => [['<span class="lg-c">Starting: Deploy to staging (App Service: lexdesk-staging)</span>'], [`<span class="lg-d">  Applying EF migrations${f.db ? ': ' + f.migFile.replace('.cs', '') : ' (none pending)'}</span>`],
+    ['<span class="lg-d">  Package deployment using ZIP Deploy initiated.</span>'], ['<span class="lg-d">  Waiting for https://staging.lexdesk.app/health/ready ...</span>'], ['<span class="lg-ok">  Health check: 200 OK (312 ms)</span>'], ['<span class="lg-ok">Finishing: Staging ✓</span>']],
+  3: f => [['<span class="lg-c">Starting: Deploy to production (slot swap)</span>'], ['<span class="lg-d">  Deploying package to slot \'green\' ...</span>'], ['<span class="lg-d">  Warm-up: GET /health/ready → 200 · GET /api/abp/application-configuration → 200</span>'],
+    ['<span class="lg-d">  Swapping slots green ⇄ production ...</span>'], ['<span class="lg-ok">  Health check https://app.lexdesk.app/health/ready: 200 OK</span>'], [`<span class="lg-ok">Release v${f.ver} completed ✓</span>`]]
+};
+async function runStage(f, si) {
+  const r = f.run; r.st[si] = 'run'; renderRun(r);
+  $('#logT').textContent = `${['Build', 'Test', 'Deploy staging', 'Deploy production'][si]} · #20271216.${r.no} · ${f.id}`; $('#logSp').style.display = '';
+  for (const [h] of LOGS[si](f)) { logLine(h); await sleep(RI(450, 1100)); }
+  r.st[si] = 'ok'; r.dur = `${RI(2, 9)}m ${RI(10, 59)}s`; renderRun(r); $('#logSp').style.display = 'none';
+}
+async function runCI(f) {
+  f.run = addRun(`Merged PR ${f.pr}: ${f.id} ${f.title}`, ['', '', '', ''], f.sha, 'just now', '…');
+  for (let i = 0; i < 3; i++) await runStage(f, i);
+  f.run.st[3] = 'wait'; renderRun(f.run); f.ciDone = true;
+}
+function addNote(ver, title, published) {
+  const n = document.createElement('div'); n.className = 'note';
+  n.innerHTML = `<b><span>v${ver}</span><span class="pub${published ? ' ok' : ''}">${published ? 'Published' : 'Draft'}</span></b><div class="ln2">${esc(title)}</div>`;
+  $('#notes').prepend(n); while ($('#notes').children.length > 6) $('#notes').lastChild.remove(); return n;
+}
+// ---- staging app ----
+const APP_PAGES = {
+  Hearings: { cols: '1.6fr 1.2fr 1.2fr .9fr .8fr', h: ['Case', 'Date', 'Court', 'Reminder', 'Status'], rows: [['2024/0877 · Atlas Pharma', '19 Dec 2026 09:00', 'Economic · Hall 1', '—', ['Done', 's']], ['2023/2210 · Nile Foods', '22 Dec 2026 11:00', 'Cairo Civil · Hall 7', '—', ['Scheduled', 'g']], ['2024/1043 · Orascom Dev', '05 Jan 2027 10:00', 'Admin Court · Hall 3', ['WhatsApp 24h', 'b'], ['Scheduled', 'g']]] },
+  'CRM Campaigns': { cols: '1.5fr 1fr 1.2fr .7fr .7fr', h: ['Name', 'Segment', 'Channel', 'Recipients', 'Status'], rows: [['Year-end retainer offers', 'SMEs', 'Email', '842', ['Sent', 'g']], ['New labour law webinar', 'All clients', 'WhatsApp', '2,310', ['Sent', 'g']], ['Real-estate clinic', 'Individuals', 'SMS', '515', ['Scheduled', 'b']]] },
+  'Power of Attorney': { cols: '1fr 1.4fr 1.2fr 1fr 1fr', h: ['Number', 'Client', 'Type', 'Approver', 'Status'], rows: [['POA-2027-0309', 'Delta Real Estate', 'Special · Sale', 'Head of Legal', ['Approved', 'g']], ['POA-2027-0306', 'Atlas Pharma', 'General', 'Head of Legal', ['Approved', 'g']], ['POA-2027-0298', 'Nile Foods', 'Special · Court', 'Partner', ['Printed', 's']]] },
+  Invoices: { cols: '1fr 1.4fr 1fr .8fr .8fr', h: ['Number', 'Client', 'Amount', 'Terms', 'Status'], rows: [['INV-2027-0041', 'Atlas Pharma', 'EGP 120,000', 'Net 30', ['Paid', 'g']], ['INV-2027-0040', 'Orascom Dev', 'EGP 38,500', 'Net 15', ['Overdue', 'y']], ['INV-2027-0039', 'Nile Foods', 'EGP 12,000', 'Net 30', ['Paid', 'g']]] },
+  Calendar: { cols: '1.6fr 1.3fr 1fr .6fr .9fr', h: ['Account', 'Sync', 'Range', 'Events', 'Status'], rows: [['partner@lexdesk-demo.com', 'Hearings', 'Next 30 days', '12', ['Connected', 'g']], ['office@lexdesk-demo.com', 'Deadlines', 'Next 60 days', '28', ['Paused', 's']]] }
+};
+function cell(v) { return Array.isArray(v) ? `<span class="pill ${v[1]}">${esc(v[0])}</span>` : `<span>${esc(v)}</span>`; }
+function showAppPage(name) {
+  const p = APP_PAGES[name]; $$('.ap-nav .it', opsEl).forEach(i => i.classList.toggle('on', i.dataset.n === name));
+  $('#appUrl').textContent = name.toLowerCase().replace(/ /g, '-');
+  appEl.innerHTML = `<div class="ap-h"><h2>${name}</h2><small>${RI(40, 400)} records</small><span class="ap-add" id="apAdd">＋ New</span></div>
+    <div class="tb" style="--cols:${p.cols}"><div class="tr h">${p.h.map(x => `<span>${x}</span>`).join('')}</div><div id="apRows">${p.rows.map(r => `<div class="tr">${r.map(cell).join('')}</div>`).join('')}</div></div>`;
+}
+
+// ======================= agent work =======================
+function loop(a, fn) { (async () => { await sleep(RI(200, 900)); while (true) { try { await fn(a); } catch (e) { console.error(a.name, e); await sleep(800); } } })(); }
+
+// pm-agent: writes new work items and moves cards along the board
+async function pmWork(a) {
+  const f = features.find(f => (f.stage === 'new' && f.assigned && has('active').length < 2) || (f.stage === 'active' && f.pushed) || (f.stage === 'review' && f.ciDone));
+  if (f) { await moveCard(a, f, f.stage === 'new' ? 'active' : f.stage === 'active' ? 'review' : 'testing'); say(a, ''); await sleep(RI(400, 900)); return; }
+  if (has('new').length < 2 && features.filter(f => f.stage !== 'done').length < 6) {
+    const nf = nextFeature(); say(a, 'writing ' + nf.id);
+    await clickOn(a, $('.addi', boardEl));
+    nf.card = document.createElement('div'); nf.card.className = 'wi';
+    nf.card.innerHTML = `<div class="wi-bar" style="background:${TYPE_C[nf.type]}"></div><div class="wi-b"><div class="wi-top"><span style="color:${TYPE_C[nf.type]}">${nf.type === 'bug' ? '●' : '▣'}</span><b>${nf.type === 'bug' ? 'Bug' : 'User Story'}</b></div><div class="wi-t" style="border-bottom:1px solid #3b82f6"></div></div>`;
+    const b = colBody(0); b.insertBefore(nf.card, b.querySelector('.addi')); counts();
+    await typeIn(a, $('.wi-t', nf.card), nf.title, [40, 85]); ring(a); await sleep(200);
+    renderCard(nf); nf.card.classList.add('landed'); say(a, ''); await sleep(RI(600, 1200)); return;
+  }
+  say(a, ''); await idle(a, RI(1200, 2200));
+}
+// lead-agent: triages new items, answers review comments (flies to the PR screen)
+async function leadWork(a) {
+  const c = features.find(f => f.commented && !f.replied);
+  if (c) {
+    say(a, 'replying on !' + c.pr); const th = $('.th', prEl); if (!th) { c.replied = true; return; }
+    const box = $('.in2', th); await clickOn(a, box, .3); await typeIn(a, box, c.reply, [35, 75]);
+    await clickOn(a, $('.rpl', th));
+    th.insertBefore(Object.assign(document.createElement('div'), { className: 'cm1', innerHTML: `<i style="background:${a.c}">LE</i><div><b>lead-agent</b><div class="tx">${esc(c.reply)}</div></div>` }), $('.bx', th));
+    box.textContent = ''; c.replied = true; say(a, ''); await sleep(500); return;
+  }
+  const f = features.find(f => f.stage === 'new' && !f.assigned && f.card && !$('.wi-t', f.card).style.borderBottom);
+  if (f) {
+    say(a, 'triaging ' + f.id); await clickOn(a, f.card, .5, .3); f.card.classList.add('sel');
+    $('.dt-id', detail).textContent = f.id; $('.dt-t', detail).textContent = f.title; $('.dt-area', detail).textContent = 'LexDesk\\' + f.module;
+    ['.dt-as', '.dt-pts', '.dt-desc'].forEach(s => $(s, detail).textContent = ''); detail.classList.add('open'); await sleep(450);
+    await clickOn(a, $('.dt-as', detail), .2); await typeIn(a, $('.dt-as', detail), 'backend-agent, frontend-agent' + (f.db ? ', db-agent' : ''));
+    await clickOn(a, $('.dt-pts', detail), .2); await typeIn(a, $('.dt-pts', detail), String(f.pts));
+    await clickOn(a, $('.dt-desc', detail), .2); await typeIn(a, $('.dt-desc', detail), f.desc, [25, 55]);
+    await clickOn(a, $('.dt-save', detail)); detail.classList.remove('open'); f.card.classList.remove('sel');
+    f.assigned = true; renderCard(f); say(a, ''); await sleep(600); return;
+  }
+  say(a, ''); await idle(a, RI(1200, 2400));
+}
+const buildOut = f => [['<span class="t-d">  Determining projects to restore...</span>', 300], ['<span class="t-d">  All projects are up-to-date for restore.</span>'],
+  [`  ${MODULE_PATH[f.module]}.Domain.Shared -&gt; D:\\src\\lexdesk-platform\\modules\\${MODULE_PATH[f.module]}\\...\\${MODULE_PATH[f.module]}.Domain.Shared.dll`, 500],
+  [`  ${MODULE_PATH[f.module]}.Domain -&gt; ...\\bin\\Debug\\net9.0\\${MODULE_PATH[f.module]}.Domain.dll`, 400], [`  ${MODULE_PATH[f.module]}.Application -&gt; ...\\bin\\Debug\\net9.0\\${MODULE_PATH[f.module]}.Application.dll`, 600],
+  ['', 200], ['<span class="t-ok">Build succeeded.</span>'], ['    0 Warning(s)'], ['    0 Error(s)'], [`<span class="t-d">Time Elapsed 00:00:${RI(11, 24)}.${RI(10, 99)}</span>`]];
+// backend-agent: branch, write the C# side, build + test, then commit & push when the feature is complete
+async function beWork(a) {
+  const f = features.find(f => f.stage === 'active' && !f.beStarted);
+  if (!f) { const p = features.find(f => f.beDone && !f.pushed && f.feDone && (!f.db || f.dbDone)); if (p) { await commitPush(a, p); return; } say(a, ''); await idle(a); return; }
+  f.beStarted = true;
+  say(a, 'git checkout'); await termLock.run(() => term.run(a, `git checkout -b ${f.branch}`, [[`Switched to a new branch '${f.branch}'`, 200]]));
+  setBranch(f.branch); f.branchReady = true;
+  await newFile(a, f.be, edTop); f.beFile = true;
+  say(a, 'writing ' + f.be.split('/').pop()); await edTop.type(a, f.beCode);
+  say(a, 'dotnet build'); await termLock.run(() => term.run(a, `dotnet build modules/${MODULE_PATH[f.module]}`, buildOut(f)));
+  say(a, 'dotnet test'); await termLock.run(() => term.run(a, `dotnet test modules/${MODULE_PATH[f.module]}/test/${MODULE_PATH[f.module]}.Application.Tests`,
+    [['<span class="t-d">Starting test execution, please wait...</span>', 400], ['<span class="t-d">A total of 1 test files matched the specified pattern.</span>', 900], [`<span class="t-ok">Passed!</span>  - Failed:     0, Passed:   ${RI(90, 160)}, Skipped:     0, Duration: ${RI(6, 14)} s - ${MODULE_PATH[f.module]}.Application.Tests.dll (net9.0)`, 700]]));
+  f.beDone = true; say(a, '');
+}
+async function commitPush(a, f) {
+  await sideLock.run(async () => {
+    say(a, 'committing'); await clickOn(a, $('.scmi', ideEl));
+    $('.scm', ideEl).classList.add('on'); treeEl.style.display = 'none'; $('.sh-t', ideEl).textContent = 'SOURCE CONTROL'; $('.expi', ideEl).classList.remove('on'); $('.scmi', ideEl).classList.add('on');
+    const ch = [];
+    const w = (n, pre) => { for (const k of n.kids) { const p = pre ? pre + '/' + k.name : k.name; if (!k.dir && k.st) ch.push([k, p]); w(k, p); } }; w(TREE, '');
+    $('.chgs', ideEl).innerHTML = ch.map(([k, p]) => { const [ic, c] = fileIcon(k.name); return `<div class="chg"><span class="fi" style="color:${c};font:700 8.5px Consolas">${ic}</span>${esc(k.name)} <em>${esc(p.split('/').slice(-3, -1).join('/'))}</em><span class="st ${k.st}">${k.st}</span></div>`; }).join('');
+    const msg = $('.msg', ideEl); await clickOn(a, msg, .3); await typeIn(a, msg, f.commit, [30, 65]);
+    await clickOn(a, $('.commit', ideEl));
+    for (const [k] of ch) k.st = null;
+    $('.chgs', ideEl).innerHTML = ''; msg.textContent = 'Message (Ctrl+Enter to commit on "' + f.branch + '")'; msg.classList.add('ph'); $('#stSync').textContent = '⟳ 0↓ 1↑';
+    await sleep(500); await clickOn(a, $('.expi', ideEl)); showExplorer(); renderTree();
+  });
+  f.sha = Math.random().toString(16).slice(2, 9);
+  say(a, 'git push'); await termLock.run(() => term.run(a, `git push -u origin ${f.branch}`, [['Enumerating objects: 31, done.', 300], ['Counting objects: 100% (31/31), done.'], ['Delta compression using up to 12 threads'],
+    ['Writing objects: 100% (17/17), 4.12 KiB | 4.12 MiB/s, done.'], ['Total 17 (delta 9), reused 0 (delta 0), pack-reused 0'], ['remote: Analyzing objects... (17/17) (6 ms)', 400],
+    [`remote: Create a pull request for '${f.branch}' on the web:`], ['remote:   https://dev.lexdesk.app/lexdesk/_git/lexdesk-platform/pullrequestcreate'],
+    [`To https://dev.lexdesk.app/lexdesk/_git/lexdesk-platform`], [` * [new branch]      ${f.branch} -&gt; ${f.branch}`]]));
+  $('#stSync').textContent = '⟳ 0↓ 0↑'; setBranch('develop');
+  f.pr = prNo++; f.pushed = true; f.pushedAt = Date.now(); say(a, '');
+}
+// frontend-agent: the Angular side + lint/tests
+async function feWork(a) {
+  const f = features.find(f => f.stage === 'active' && f.branchReady && !f.feStarted);
+  if (!f) { say(a, ''); await idle(a); return; }
+  f.feStarted = true;
+  await newFile(a, f.fe, edBot);
+  say(a, 'writing ' + f.fe.split('/').pop()); await edBot.type(a, f.feCode);
+  say(a, 'ng lint'); await termLock.run(() => term.run(a, 'npm run lint -- --files ' + f.fe.replace('angular/', ''), [['', 100], ['&gt; lexdesk@2.14.0 lint', 200], ['&gt; ng lint', 100], ['', 600], ['Linting "lexdesk"...', 900], ['<span class="t-ok">All files pass linting.</span>', 700]]));
+  say(a, 'ng test'); await termLock.run(() => term.run(a, 'ng test --watch=false --include=' + f.fe.replace('angular/', '').replace(/[^/]+$/, '**'), [['<span class="t-d">✔ Browser application bundle generation complete.</span>', 1400], [`Chrome Headless 131.0.0.0 (Windows 10): Executed ${RI(8, 24)} of ${RI(24, 30)} <span class="t-ok">SUCCESS</span> (1.${RI(100, 999)} secs)`, 900], [`<span class="t-ok">TOTAL: ${RI(8, 24)} SUCCESS</span>`, 300]]));
+  f.feDone = true; say(a, '');
+}
+// db-agent: EF Core migration for features that change the schema
+async function dbWork(a) {
+  const f = features.find(f => f.stage === 'active' && f.db && f.beFile && !f.dbStarted);
+  if (!f) { say(a, ''); await idle(a); return; }
+  f.dbStarted = true; f.migFile = `20271216${RI(100000, 235959)}_${f.db}.cs`;
+  const proj = `modules/${MODULE_PATH[f.module]}/src/${MODULE_PATH[f.module]}.EntityFrameworkCore`;
+  say(a, 'ef migrations add'); await termLock.run(() => term.run(a, `dotnet ef migrations add ${f.db} -p ${proj} -s host/Lex.HttpApi.Host`, [['Build started...', 300], ['Build succeeded.', 1500], ["Done. To undo this action, use 'ef migrations remove'", 600]]));
+  await sideLock.run(async () => { addPath(`${proj}/Migrations/${f.migFile}`, true, 'A'); addPath(`${proj}/Migrations/${MODULE_PATH[f.module].replace('Lex.', '')}DbContextModelSnapshot.cs`, true, 'M'); collapseAllBut([f.be, f.fe, `${proj}/Migrations/x`]); renderTree(); const n = findNode(`${proj}/Migrations/${f.migFile}`); if (n && n.el) await go(a, n.el, .4); await sleep(700); });
+  say(a, 'ef database update'); await termLock.run(() => term.run(a, 'dotnet ef database update -s host/Lex.HttpApi.Host', [['Build started...', 300], ['Build succeeded.', 1300], [`Applying migration '${f.migFile.replace('.cs', '')}'.`, 700], ['Done.', 400]]));
+  f.dbDone = true; say(a, '');
+}
+// reviewer-agent: reads the diff, comments, approves, merges
+async function rvWork(a) {
+  const f = features.find(f => f.pushed && !f.merged);
+  if (!f) { say(a, ''); await idle(a); return; }
+  showPR(f); if (!f.prBuild) setTimeout(() => { f.prBuild = true; const p = $('#polBuild'); if (p && $('#prUrl').textContent == f.pr) p.innerHTML = '<span class="okc">✓</span> Build validation succeeded'; }, Math.max(1500, 9000 - (Date.now() - (f.pushedAt || 0))));
+  say(a, 'reviewing !' + f.pr);
+  const lines = $$('.dl[data-f="0"]', prEl);
+  for (let i = 0; i < Math.min(lines.length, f.rvLine + 1); i++) { const l = lines[i]; l.classList.add('read'); await go(a, l.lastChild, R(.15, .5), .5, false); await sleep(RI(220, 520)); l.classList.remove('read'); }
+  const target = lines[f.rvLine]; target.classList.add('read');
+  await clickOn(a, $('.n', target));
+  const th = document.createElement('div'); th.className = 'th';
+  th.innerHTML = `<div class="bx"><div class="in2"></div><span class="b2 pri cmt">Comment</span></div>`; target.after(th);
+  $('#polCm').innerHTML = '<span style="color:#bf8700">●</span> 1 active comment';
+  await typeIn(a, $('.in2', th), f.rv, [35, 75]); await clickOn(a, $('.cmt', th));
+  th.innerHTML = `<div class="cm1"><i style="background:${a.c}">RE</i><div><b>reviewer-agent</b><div class="tx">${esc(f.rv)}</div></div></div><div class="bx"><div class="in2"></div><span class="b2 rpl">Reply</span><span class="rs">Active</span></div>`;
+  target.classList.remove('read'); f.commented = true;
+  // keep reading the frontend file while the lead answers
+  for (const l of $$('.dl[data-f="1"]', prEl).slice(0, 10)) { if (f.replied) break; l.classList.add('read'); await go(a, l.lastChild, R(.15, .5), .5, false); await sleep(RI(300, 600)); l.classList.remove('read'); }
+  await waitFor(a, () => f.replied, 'waiting for reply');
+  await sleep(600); const rs = $('.rs', th); await clickOn(a, rs); rs.outerHTML = '<span class="resolved">✓ Resolved</span>';
+  $('#polCm').innerHTML = '<span class="okc">✓</span> All comments resolved';
+  await waitFor(a, () => f.prBuild, 'waiting for PR build');
+  say(a, 'approving'); await clickOn(a, $('#prApprove'));
+  $('#prApprove').textContent = '✓ Approved'; $('#prApprove').classList.add('ok'); $('#rvS').textContent = 'Approved'; $('#rvS').classList.add('ok');
+  $('#polRv').innerHTML = '<span class="okc">✓</span> Required reviewers approved'; $('#prComplete').classList.remove('dis'); await sleep(700);
+  say(a, 'merging'); await clickOn(a, $('#prComplete')); $('#mBr').textContent = f.branch; $('#mMerge').classList.add('on'); await sleep(700);
+  await clickOn(a, $('#mGo')); $('#mMerge').classList.remove('on');
+  $('#prSt').textContent = 'Completed'; $('#prSt').classList.add('done'); const ban = $('#prBan'); ban.style.display = 'block'; ban.textContent = `✓ Squash merged into develop by reviewer-agent · ${f.sha}`;
+  f.merged = true; say(a, ''); runCI(f); await sleep(1500);
+}
+// qa-agent: tests the feature on staging, then moves the card to Done (flies to the board screen)
+async function qaWork(a) {
+  const f = features.find(f => f.stage === 'testing' && !f.qaDone);
+  if (!f) { say(a, ''); await idle(a); return; }
+  const q = f.qa; say(a, 'testing ' + f.id);
+  await clickOn(a, $(`.ap-nav .it[data-n="${q.nav}"]`, opsEl), .3); showAppPage(q.nav); await sleep(700);
+  await clickOn(a, $('#apAdd'));
+  $('#amT').textContent = q.dlg; $('#amF').innerHTML = q.fields.map(([l]) => `<div class="af"><label>${l}</label><div class="in"></div></div>`).join('');
+  $('#amTg').textContent = q.toggle; $('#amSw').classList.remove('on'); $('#am').classList.add('on'); await sleep(500);
+  const ins = $$('#amF .in', opsEl);
+  for (let i = 0; i < ins.length; i++) { await clickOn(a, ins[i], .15); await typeIn(a, ins[i], q.fields[i][1], [40, 85]); }
+  await clickOn(a, $('#amSw')); $('#amSw').classList.add('on'); await sleep(300);
+  await clickOn(a, $('#amSave')); $('#am').classList.remove('on');
+  const row = document.createElement('div'); row.className = 'tr new'; row.innerHTML = q.row.map(cell).join(''); $('#apRows').prepend(row);
+  const t = $('#toast'); $('span', t).textContent = q.toast; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 3200);
+  await go(a, row, .3, .5, false); await sleep(1400);
+  f.qaDone = true; say(a, f.id + ' passed');
+  await moveCard(a, f, 'done'); say(a, ''); await sleep(800);
+}
+// devops-agent: approves the production stage once QA signed off (the "publish" click)
+async function opsWork(a) {
+  const f = features.find(f => f.ciDone && f.qaDone && !f.prodStarted && f.run && f.run.el.isConnected);
+  if (!f) { say(a, ''); await idle(a); return; }
+  f.prodStarted = true; say(a, 'releasing ' + f.id);
+  const dot = $$('.stg i', f.run.el)[3]; await clickOn(a, dot);
+  const ap = $('#appr'), fr = rel(ap.parentElement), dr = rel(dot);
+  ap.style.left = Math.max(10, dr.x - fr.x - 300) + 'px'; ap.style.top = (dr.y - fr.y + 22) + 'px';
+  $('#apprP').textContent = `#20271216.${f.run.no} · ${f.id} ${f.title} · 1 approval needed`; $('#apprIn').textContent = ''; ap.classList.add('on'); await sleep(500);
+  await clickOn(a, $('#apprIn'), .2); await typeIn(a, $('#apprIn'), `QA passed on staging (${f.id}). Shipping.`, [35, 70]);
+  await clickOn(a, $('#apprGo')); ap.classList.remove('on');
+  f.ver = version.join('.'); version[2]++;
+  say(a, 'deploying v' + f.ver); await runStage(f, 3);
+  $('#appVer').textContent = `v${version.join('.')}-rc`; f.prodDone = true; f.rel = 'v' + f.ver; if (f.card && f.card.isConnected) renderCard(f); say(a, ''); await sleep(800);
+}
+// docs-agent: release notes, then "Publish"
+async function docWork(a) {
+  const f = features.find(f => f.prodDone && !f.notesDone);
+  if (!f) { say(a, ''); await idle(a); return; }
+  say(a, 'release notes v' + f.ver); await clickOn(a, $('#draft'));
+  const n = addNote(f.ver, '', false); const ln = $('.ln2', n);
+  await typeIn(a, ln, `${f.type === 'bug' ? 'Fixed' : 'New'}: ${f.title} (${f.id})`, [30, 60]);
+  const pub = $('.pub', n); await clickOn(a, pub); pub.textContent = 'Published'; pub.classList.add('ok');
+  f.notesDone = true; say(a, ''); await sleep(900);
+}
+
+// ======================= seed: the sprint is already in motion =======================
+function seed() {
+  staticCard('LIT-398', 'story', 'Case timeline view', 'Litigations', 5, 4, 'v2.13.2');
+  staticCard('CRM-219', 'story', 'Lead scoring rules', 'CRM', 8, 4, 'v2.13.1');
+  staticCard('ACC-70', 'task', 'VAT 14% on invoices', 'Accounting', 3, 4, 'v2.13.0');
+  addRun('Merged PR 471: ACC-70 VAT 14% on invoices', ['ok', 'ok', 'ok', 'ok'], 'a91f0c2', 'yesterday', '14m 22s');
+  addRun('Merged PR 476: CRM-219 Lead scoring rules', ['ok', 'ok', 'ok', 'ok'], '5be27d1', 'yesterday', '16m 05s');
+  addRun('Merged PR 479: LIT-398 Case timeline view', ['ok', 'ok', 'ok', 'ok'], 'c0d3e44', '2 hours ago', '15m 41s');
+  addNote('2.13.1', 'New: Lead scoring rules (CRM-219)', true); addNote('2.13.2', 'New: Case timeline view (LIT-398)', true);
+  // f0 in Testing (merged, on staging, waiting for QA), f1 in Code Review, f2 Active, f3 New (needs triage)
+  const f0 = nextFeature(); Object.assign(f0, { assigned: true, stage: 'testing', beStarted: true, feStarted: true, beDone: true, feDone: true, dbStarted: true, dbDone: true, pushed: true, merged: true, ciDone: true, pr: prNo++, sha: 'e4b19a7', migFile: '20271215104411_' + f0.db + '.cs' });
+  f0.run = addRun(`Merged PR ${f0.pr}: ${f0.id} ${f0.title}`, ['ok', 'ok', 'ok', 'wait'], f0.sha, '25 min ago', '11m 52s');
+  const f1 = nextFeature(); Object.assign(f1, { assigned: true, stage: 'review', beStarted: true, feStarted: true, beDone: true, feDone: true, pushed: true, pr: prNo++, sha: '3f2a1c9', pushedAt: Date.now() - 6000 });
+  const f2 = nextFeature(); Object.assign(f2, { assigned: true, stage: 'active' });
+  const f3 = nextFeature();
+  for (const f of [f0, f1, f2, f3]) putCard(f, STAGE_COL[f.stage]);
+  for (const f of [f0, f1]) { addPath(f.be, false); addPath(f.fe, false); }
+  collapseAllBut([]); renderTree(); counts();
+  showPR(f1); showAppPage('Hearings');
+  ['Hearings', 'CRM Campaigns'].forEach(() => {});
+  logLine('<span class="lg-d">Waiting for the next run…</span>');
+}
+
+// ======================= go =======================
+buildBoards(); buildIde(); buildOps(); initAgents(); seed();
+requestAnimationFrame(frame);
+loop(A.pm, pmWork); loop(A.lead, leadWork); loop(A.be, beWork); loop(A.fe, feWork); loop(A.db, dbWork);
+loop(A.rv, rvWork); loop(A.qa, qaWork); loop(A.ops, opsWork); loop(A.doc, docWork);
+</script>
+</body></html>

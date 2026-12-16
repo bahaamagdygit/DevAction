@@ -1,79 +1,97 @@
-run 2026-12-16T11:41:30
-11:41:30.532 slot0 rect -3000,-174 960x516 big=False
-11:41:30.532 slot1 rect -2040,-174 960x516 big=False
-11:41:30.532 slot2 rect -3000,342 960x516 big=False
-11:41:30.532 slot3 rect -2040,342 960x516 big=False
-11:41:30.532 slot4 rect -1080,-368 1080x786 big=True
-11:41:30.532 slot5 rect -1080,418 1080x543 big=False
-11:41:30.532 slot6 rect -1080,961 1080x543 big=False
-11:41:30.538 slot7 rect 0,0 1920x599 big=True
-11:41:30.538 slot8 rect 0,599 653x433 big=False
-11:41:30.538 slot9 rect 653,599 634x433 big=False
-11:41:30.538 slot10 rect 1286,599 634x433 big=False
-11:41:30.538 mode=real repos=27 types=rgit,rgit,rsys,probe,rmonitor,matrix,rcode,rcode,rcommits,rdotnet,rdotnet,rhex,rnode,rnode,rflutter
-11:41:30.538 repo D:\MyProjects\angular-interview dotnet=False node=True flutter=False
-11:41:30.538 repo D:\MyProjects\AttendanceSystems\Attendance-System-frontend dotnet=False node=True flutter=False
-11:41:30.538 repo D:\MyProjects\AttendanceSystems\Attendance-Systems-Api dotnet=True node=False flutter=False
-11:41:30.538 repo D:\MyProjects\AttendanceSystems\qr_scanner dotnet=False node=False flutter=True
-11:41:30.538 repo D:\MyProjects\BuffetPantryManagementSystem\backend dotnet=True node=False flutter=False
-11:41:30.538 repo D:\MyProjects\BuffetPantryManagementSystem\mobile dotnet=False node=False flutter=True
-11:41:30.547 repo D:\MyProjects\BuffetPantryManagementSystem\web dotnet=False node=True flutter=False
-11:41:30.548 repo D:\MyProjects\CoursePlatform\CoursePlatform.Api dotnet=True node=False flutter=False
-11:41:30.548 repo D:\MyProjects\CoursePlatform\CoursePlatform.Web dotnet=False node=True flutter=False
-11:41:30.548 repo D:\MyProjects\Dawam\Dawam-Api dotnet=True node=False flutter=False
-11:41:30.548 repo D:\MyProjects\Dawam\Dawam-Mobile dotnet=False node=False flutter=True
-11:41:30.548 repo D:\MyProjects\Dawam\Dawam-Web dotnet=False node=True flutter=False
-11:41:30.548 repo D:\MyProjects\Email dotnet=False node=False flutter=False
-11:41:30.548 repo D:\MyProjects\Front-Angular-interview dotnet=False node=False flutter=False
-11:41:30.548 repo D:\MyProjects\Invitation dotnet=False node=False flutter=False
-11:41:30.548 repo D:\MyProjects\jumia\jumia-backend dotnet=True node=False flutter=False
-11:41:30.548 repo D:\MyProjects\jumia\jumia-frontend dotnet=False node=True flutter=False
-11:41:30.548 repo D:\MyProjects\LiveStream\ChurchCamFlutter dotnet=False node=False flutter=True
-11:41:30.548 repo D:\MyProjects\LiveStream\Live dotnet=False node=True flutter=False
-11:41:30.548 repo D:\MyProjects\LiveStream\newChurchCamFlutter dotnet=False node=False flutter=True
-11:41:30.548 repo D:\MyProjects\NahdaSchedule dotnet=False node=False flutter=False
-11:41:30.548 repo D:\MyProjects\NetWatch dotnet=False node=False flutter=False
-11:41:30.557 repo D:\MyProjects\portfolio\portfolio-frontend dotnet=False node=True flutter=False
-11:41:30.557 repo D:\MyProjects\portfolio\PortfolioAPI dotnet=True node=False flutter=False
-11:41:30.557 repo D:\MyProjects\quiz-angular dotnet=False node=True flutter=False
-11:41:30.557 repo D:\MyProjects\workflow-tracker-web dotnet=False node=True flutter=False
-11:41:30.557 repo D:\MyProjects\WorkFlowTracker dotnet=True node=False flutter=False
-11:41:45.339 === phase normal (normal, 38s)
-11:41:45.414 slot0 open page code
-11:41:45.634 slot1 open term rdotnet pid=24804 life=15 repo=D:\MyProjects\portfolio\PortfolioAPI
-11:41:45.840 slot2 open page metrics
-11:41:46.040 slot3 open term rcode pid=23940 life=10 repo=D:\MyProjects\AttendanceSystems\qr_scanner
-11:41:46.238 slot4 open page agents
-11:41:46.436 slot5 open page dashboard
-11:41:46.650 slot6 open term rgit pid=10764 life=12 repo=D:\MyProjects\CoursePlatform\CoursePlatform.Api
-11:41:46.863 slot7 open page pipeline
-11:41:47.084 slot8 open term rmonitor pid=24916 life=18 repo=
-11:41:47.285 slot9 open term rcommits pid=4796 life=17 repo=
-11:41:47.485 slot10 open term matrix pid=20936 life=18 repo=
-11:41:47.699 slot0 page code window found after 2280ms
-11:41:47.753 slot2 page metrics window found after 1918ms
-11:41:47.800 slot4 page agents window found after 1562ms
-11:41:47.842 slot5 page dashboard window found after 1400ms
-11:41:47.902 slot7 page pipeline window found after 1037ms
-11:41:56.712 slot3 open term rnode pid=26204 life=17 repo=D:\MyProjects\CoursePlatform\CoursePlatform.Web
-11:41:58.401 slot0 close page code found=True
-11:41:58.699 slot0 open page globe
-11:41:58.889 slot7 close page pipeline found=True
-11:41:59.059 slot0 page globe window found after 349ms
-11:41:59.103 slot6 open page network
-11:41:59.135 slot7 open term probe pid=26744 life=11 repo=
-11:41:59.495 slot6 page network window found after 389ms
-11:42:01.485 slot1 open term rcode pid=25108 life=17 repo=D:\MyProjects\Dawam\Dawam-Api
-11:42:01.958 slot2 close page metrics found=True
-11:42:02.713 slot2 open term rgit pid=27080 life=11 repo=D:\MyProjects\AttendanceSystems\qr_scanner
-11:42:04.970 slot5 close page dashboard found=True
-11:42:05.002 slot9 open page code
-11:42:05.163 slot9 page code window found after 158ms
-11:42:05.334 slot4 close page agents found=True
-11:42:05.694 slot5 open term rcommits pid=28460 life=11 repo=
-11:42:05.712 slot8 open page pipeline
-11:42:06.112 slot4 open page metrics
-11:42:06.136 slot8 page pipeline window found after 418ms
-11:42:06.218 slot10 open page dashboard
-11:42:06.668 slot10 page dashboard window found after 457ms
-11:42:06.886 slot4 page metrics window found after 782ms
+run 2026-12-16T12:07:12
+12:07:12.289 slot0 rect -3000,-174 960x516 big=False
+12:07:12.297 slot1 rect -2040,-174 960x516 big=False
+12:07:12.298 slot2 rect -3000,342 960x516 big=False
+12:07:12.298 slot3 rect -2040,342 960x516 big=False
+12:07:12.298 slot4 rect -1080,-368 1080x786 big=True
+12:07:12.298 slot5 rect -1080,418 1080x543 big=False
+12:07:12.298 slot6 rect -1080,961 1080x543 big=False
+12:07:12.298 slot7 rect 0,0 1920x599 big=True
+12:07:12.298 slot8 rect 0,599 653x433 big=False
+12:07:12.298 slot9 rect 653,599 634x433 big=False
+12:07:12.298 slot10 rect 1286,599 634x433 big=False
+12:07:12.298 mode=real repos=27 types=rgit,rgit,rsys,probe,rmonitor,matrix,rcode,rcode,rcommits,rdotnet,rdotnet,rhex,rnode,rnode,rflutter
+12:07:12.298 repo D:\MyProjects\angular-interview dotnet=False node=True flutter=False
+12:07:12.307 repo D:\MyProjects\AttendanceSystems\Attendance-System-frontend dotnet=False node=True flutter=False
+12:07:12.307 repo D:\MyProjects\AttendanceSystems\Attendance-Systems-Api dotnet=True node=False flutter=False
+12:07:12.307 repo D:\MyProjects\AttendanceSystems\qr_scanner dotnet=False node=False flutter=True
+12:07:12.307 repo D:\MyProjects\BuffetPantryManagementSystem\backend dotnet=True node=False flutter=False
+12:07:12.307 repo D:\MyProjects\BuffetPantryManagementSystem\mobile dotnet=False node=False flutter=True
+12:07:12.307 repo D:\MyProjects\BuffetPantryManagementSystem\web dotnet=False node=True flutter=False
+12:07:12.307 repo D:\MyProjects\CoursePlatform\CoursePlatform.Api dotnet=True node=False flutter=False
+12:07:12.307 repo D:\MyProjects\CoursePlatform\CoursePlatform.Web dotnet=False node=True flutter=False
+12:07:12.307 repo D:\MyProjects\Dawam\Dawam-Api dotnet=True node=False flutter=False
+12:07:12.307 repo D:\MyProjects\Dawam\Dawam-Mobile dotnet=False node=False flutter=True
+12:07:12.307 repo D:\MyProjects\Dawam\Dawam-Web dotnet=False node=True flutter=False
+12:07:12.307 repo D:\MyProjects\Email dotnet=False node=False flutter=False
+12:07:12.313 repo D:\MyProjects\Front-Angular-interview dotnet=False node=False flutter=False
+12:07:12.313 repo D:\MyProjects\Invitation dotnet=False node=False flutter=False
+12:07:12.314 repo D:\MyProjects\jumia\jumia-backend dotnet=True node=False flutter=False
+12:07:12.315 repo D:\MyProjects\jumia\jumia-frontend dotnet=False node=True flutter=False
+12:07:12.316 repo D:\MyProjects\LiveStream\ChurchCamFlutter dotnet=False node=False flutter=True
+12:07:12.317 repo D:\MyProjects\LiveStream\Live dotnet=False node=True flutter=False
+12:07:12.318 repo D:\MyProjects\LiveStream\newChurchCamFlutter dotnet=False node=False flutter=True
+12:07:12.318 repo D:\MyProjects\NahdaSchedule dotnet=False node=False flutter=False
+12:07:12.319 repo D:\MyProjects\NetWatch dotnet=False node=False flutter=False
+12:07:12.320 repo D:\MyProjects\portfolio\portfolio-frontend dotnet=False node=True flutter=False
+12:07:12.321 repo D:\MyProjects\portfolio\PortfolioAPI dotnet=True node=False flutter=False
+12:07:12.321 repo D:\MyProjects\quiz-angular dotnet=False node=True flutter=False
+12:07:12.322 repo D:\MyProjects\workflow-tracker-web dotnet=False node=True flutter=False
+12:07:12.322 repo D:\MyProjects\WorkFlowTracker dotnet=True node=False flutter=False
+12:07:27.030 === phase normal (normal, 38s)
+12:07:27.097 slot0 open page metrics
+12:07:27.317 slot1 open term rnode pid=23196 life=13 repo=D:\MyProjects\Dawam\Dawam-Web
+12:07:27.531 slot2 open term rgit pid=10148 life=13 repo=D:\MyProjects\Dawam\Dawam-Api
+12:07:27.742 slot3 open term rdotnet pid=20844 life=17 repo=D:\MyProjects\CoursePlatform\CoursePlatform.Api
+12:07:27.957 slot4 open page agents
+12:07:28.183 slot5 open term probe pid=17612 life=16 repo=
+12:07:28.398 slot6 open page globe
+12:07:28.608 slot7 open page pipeline
+12:07:28.834 slot8 open page code
+12:07:29.037 slot9 open page network
+12:07:29.234 slot10 open page dashboard
+12:07:29.504 slot0 page metrics window found after 2355ms
+12:07:29.640 slot4 page agents window found after 1666ms
+12:07:29.674 slot6 page globe window found after 1269ms
+12:07:29.756 slot7 page pipeline window found after 1093ms
+12:07:29.806 slot8 page code window found after 966ms
+12:07:29.876 slot9 page network window found after 801ms
+12:07:30.112 slot10 page dashboard window found after 794ms
+12:07:40.116 slot0 close page metrics found=True
+12:07:40.417 slot0 open term rcode pid=1436 life=12 repo=D:\MyProjects\Front-Angular-interview
+12:07:40.833 slot2 open page metrics
+12:07:41.160 slot1 open term rhex pid=9088 life=17 repo=D:\MyProjects\AttendanceSystems\Attendance-Systems-Api
+12:07:41.200 slot2 page metrics window found after 343ms
+12:07:43.776 slot10 close page dashboard found=True
+12:07:44.060 slot9 close page network found=True
+12:07:44.404 slot9 open page dashboard
+12:07:44.433 slot10 open page network
+12:07:44.929 slot5 open term rcommits pid=6500 life=13 repo=
+12:07:44.932 slot8 close page code found=True
+12:07:45.102 slot10 page network window found after 557ms
+12:07:45.406 slot3 open page code
+12:07:45.430 slot9 page dashboard window found after 1033ms
+12:07:45.823 slot3 page code window found after 399ms
+12:07:45.877 slot8 open term rgit pid=26136 life=16 repo=D:\MyProjects\AttendanceSystems\qr_scanner
+12:07:46.189 slot4 close page agents found=True
+12:07:46.505 slot6 close page globe found=True
+12:07:46.928 slot4 open page globe
+12:07:47.406 slot6 open term matrix pid=21820 life=18 repo=
+12:07:48.237 slot4 page globe window found after 1221ms
+12:07:48.316 slot7 close page pipeline found=True
+12:07:48.535 slot7 open page agents
+12:07:49.232 slot7 page agents window found after 679ms
+12:07:51.961 slot2 close page metrics found=True
+12:07:52.695 slot2 open term rnode pid=23056 life=12 repo=D:\MyProjects\workflow-tracker-web
+12:07:52.966 slot0 open term rflutter pid=25028 life=12 repo=D:\MyProjects\Dawam\Dawam-Mobile
+12:07:56.441 slot9 close page dashboard found=True
+12:07:57.064 slot9 open page pipeline
+12:07:57.674 slot9 page pipeline window found after 600ms
+12:07:58.992 slot1 open term rcode pid=8436 life=6 repo=D:\MyProjects\Front-Angular-interview
+12:07:59.049 slot5 open term rdotnet pid=27236 life=6 repo=D:\MyProjects\jumia\jumia-backend
+12:07:59.494 slot3 close page code found=True
+12:08:00.086 slot3 open term rcommits pid=5652 life=5 repo=
+12:08:02.322 slot5 open term rcommits pid=28516 life=3 repo=
+12:08:02.358 slot6 open term rsys pid=19888 life=3 repo=
+12:08:02.398 slot8 open term rdotnet pid=24292 life=3 repo=D:\MyProjects\WorkFlowTracker
+12:08:02.579 slot10 close page network found=True

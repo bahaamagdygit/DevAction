@@ -1,0 +1,19 @@
+2026-12-16 10:05:09.469: [INFO][Sync] SyncState after authenticated was: FeatureNotSetup
+2026-12-16 10:05:09.550: [INFO][Sync] Try to start sync engine
+2026-12-16 10:05:09.551: [INFO][SyncManagerImpl::NudgeForInitialDownload] Initial download nudge for Encryption Keys
+2026-12-16 10:05:09.551: [INFO][SyncEngineBackend::LoadAndConnectNigoriController] Load and connect Nigori controller
+2026-12-16 10:05:09.551: [INFO][SyncEngineBackend::DoInitialize] Control Types added: Encryption Keys
+2026-12-16 10:05:09.551: [INFO][SyncManagerImpl::ConfigureSyncer] Types to download: Encryption Keys with reason: 3
+2026-12-16 10:05:09.551: [INFO][SyncSchedulerImpl::DoConfigurationSyncCycleJob] Configure job was blocked
+2026-12-16 10:05:09.677: [INFO][SyncAuthManager::SetLastAuthError] Current auth error: None
+2026-12-16 10:05:09.677: [INFO][SyncAuthManager::EdgeLogTokenErrorState] Token error with: None for account type: AAD
+2026-12-16 10:05:09.677: [INFO][Sync] Credentials changed for: EdgeSyncKeyDataScope
+2026-12-16 10:05:09.677: [INFO][SyncEngineBackend::DoUpdateKeyDataCredentials] Update key data credentials
+2026-12-16 10:05:10.943: [INFO][SyncAuthManager::SetLastAuthError] Current auth error: None
+2026-12-16 10:05:10.943: [INFO][SyncAuthManager::EdgeLogTokenErrorState] Token error with: None for account type: AAD
+2026-12-16 10:05:10.943: [INFO][Sync] Credentials changed for: EdgeSyncScopeNew
+2026-12-16 10:05:10.943: [INFO][SyncEngineBackend::DoUpdateCredentials] Update credentials
+2026-12-16 10:05:10.943: [INFO][SyncEngineBackend::DoUpdateKeyDataCredentials] Update key data credentials
+2026-12-16 10:05:10.943: [INFO][SyncSchedulerImpl::DoConfigurationSyncCycleJob] Blocked types:  and types to download: Encryption Keys
+2026-12-16 10:05:11.839: [INFO][Commit::PostAndProcessResponse] AAD key error result: Protocol error (DISABLED_BY_ADMIN)
+2026-12-16 10:05:11.839: [INFO][SyncSchedulerImpl::DoConfigurationSyncCycleJob] Syncer error: Protocol error (DISABLED_BY_ADMIN)

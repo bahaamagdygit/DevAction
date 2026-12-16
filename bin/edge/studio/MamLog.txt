@@ -1,0 +1,187 @@
+[2026-12-16T10:03:09.860Z] [INFO] ========================================================================================================================
+[2026-12-16T10:03:09.860Z] [INFO] Initializing MAM Client.
+App: com.microsoft.edge 159.0.4402.55
+SDK: 2.4.33.6
+OS: windows 10.0.26300.9974
+DeviceType: Desktop
+Manufacturer: ASUS
+Model: System Product Name
+Telemetry: yes
+Managed device support: enabled
+[2026-12-16T10:03:09.860Z] [INFO] Telemetry session 84ca2643-1fc7-49f0-bcf2-a12232c6922d.
+[2026-12-16T10:03:09.860Z] [INFO] ECS client initialized.
+[2026-12-16T10:03:09.860Z] [INFO] Started ECS service request processing.
+[2026-12-16T10:03:09.861Z] [INFO] Initializing cache (v1).
+[2026-12-16T10:03:09.861Z] [INFO] Flight configuration defaults:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":0,"value":0},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:03:09.861Z] [INFO] Registered Flight Client FlightClientId:6a1b553f-06f8-43f5-8e14-2f7a7e4c3a01 with new flight key 44a54938-5a83-4da9-ae26-fc6c99b0d255.
+[2026-12-16T10:03:09.861Z] [INFO] Fetching flight data for flight key 44a54938-5a83-4da9-ae26-fc6c99b0d255...
+[2026-12-16T10:03:09.867Z] [INFO] Registered Flight Client FlightClientId:cd59a7df-1a3f-406a-9d6e-9517436d1b23 with new flight key 2d9f93ff-53b5-47b2-ba32-6a79773b338b.
+[2026-12-16T10:03:09.867Z] [INFO] Registered UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 (TenantID:ca507be7-78dd-4f83-9b7d-76e4452983c1) in the Azure public cloud.
+[2026-12-16T10:03:09.867Z] [INFO] Conditional Access is blocked for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 pre-enrollment; compliance reporting will be accelerated to unblock the user.
+[2026-12-16T10:03:09.867Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run as soon as possible.
+[2026-12-16T10:03:09.867Z] [INFO] Scheduler background thread starting for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:03:09.964Z] [INFO] Flight data fetch for flight key 44a54938-5a83-4da9-ae26-fc6c99b0d255 succeeded. (EcsCorrelationId:Ref A: AFF00943B37F49848E7BCFE72A1C899F Ref B: CAI30EDGE0306 Ref C: 2026-12-16T10:03:09Z)
+[2026-12-16T10:03:09.965Z] [INFO] Scheduling next ECS request for flight key 44a54938-5a83-4da9-ae26-fc6c99b0d255 at 2026-12-16T11:03:09.964Z.
+[2026-12-16T10:03:09.965Z] [INFO] Application flight configuration updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:03:09.965Z] [INFO] Fetching flight data for flight key 2d9f93ff-53b5-47b2-ba32-6a79773b338b...
+[2026-12-16T10:03:10.124Z] [INFO] Following redirect (302) from "https://go.microsoft.com/fwlink/?linkid=2138939" to "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:03:10.157Z] [INFO] Flight data fetch for flight key 2d9f93ff-53b5-47b2-ba32-6a79773b338b succeeded. (EcsCorrelationId:Ref A: 9E4852A4AAC84693B390493CA5BBBC50 Ref B: CAI30EDGE0306 Ref C: 2026-12-16T10:03:09Z)
+[2026-12-16T10:03:10.157Z] [INFO] Scheduling next ECS request for flight key 2d9f93ff-53b5-47b2-ba32-6a79773b338b at 2026-12-16T11:03:10.157Z.
+[2026-12-16T10:03:10.157Z] [INFO] User flight configuration for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:03:10.328Z] [INFO] Resolved MAM Location Service address "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:03:10.417Z] [ERROR] MAM Location Service request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 failed with a status (404) indicating the tenant has not completed onboarding, or the user is not licensed for Intune. (client-request-id:8f69c4d3-8de2-4e15-8bad-8a0cf78c4809)
+[2026-12-16T10:03:10.417Z] [ERROR] Unable to retrieve or validate the MAM Service address during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted at a later time.
+[2026-12-16T10:03:10.417Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run at 2026-12-17T10:03:11.417Z.
+[2026-12-16T10:05:01.224Z] [INFO] Shutting down.
+[2026-12-16T10:05:01.224Z] [INFO] Stopping ECS service request processing and discarding any remaining scheduled requests...
+[2026-12-16T10:05:01.224Z] [INFO] Stopped ECS service request processing.
+[2026-12-16T10:05:01.224Z] [INFO] Stopping the task scheduler and canceling any outstanding work items...
+[2026-12-16T10:05:01.224Z] [INFO] Scheduler background thread for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 is exiting after completing the last task.
+[2026-12-16T10:05:01.224Z] [INFO] Task scheduler has stopped, and all work has been canceled.
+[2026-12-16T10:05:09.494Z] [INFO] ========================================================================================================================
+[2026-12-16T10:05:09.494Z] [INFO] Initializing MAM Client.
+App: com.microsoft.edge 159.0.4402.55
+SDK: 2.4.33.6
+OS: windows 10.0.26300.9974
+DeviceType: Desktop
+Manufacturer: ASUS
+Model: System Product Name
+Telemetry: yes
+Managed device support: enabled
+[2026-12-16T10:05:09.494Z] [INFO] Telemetry session b6b5fdd5-5df9-468b-99ff-c8b25fc1d291.
+[2026-12-16T10:05:09.494Z] [INFO] ECS client initialized.
+[2026-12-16T10:05:09.495Z] [INFO] Restored UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23
+TenantID:ca507be7-78dd-4f83-9b7d-76e4452983c1
+Azure public cloud
+[2026-12-16T10:05:09.495Z] [INFO] Reinitialized cache (v1).
+[2026-12-16T10:05:09.495Z] [INFO] Started ECS service request processing.
+[2026-12-16T10:05:09.495Z] [INFO] Flight configuration defaults:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":0,"value":0},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:05:09.495Z] [INFO] Registered Flight Client FlightClientId:6a1b553f-06f8-43f5-8e14-2f7a7e4c3a01 with new flight key b8a5e3f9-c8b3-41f9-a2cb-a3a912335ad2.
+[2026-12-16T10:05:09.495Z] [INFO] Fetching flight data for flight key b8a5e3f9-c8b3-41f9-a2cb-a3a912335ad2...
+[2026-12-16T10:05:09.495Z] [INFO] Scheduler background thread starting for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:09.495Z] [INFO] Registered Flight Client FlightClientId:cd59a7df-1a3f-406a-9d6e-9517436d1b23 with new flight key ad463f4d-fda6-4e86-af5a-7e4e9a9644b1.
+[2026-12-16T10:05:09.495Z] [INFO] Re-queuing pre-enrollment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:09.495Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run as soon as possible.
+[2026-12-16T10:05:09.504Z] [ERROR] The application could not supply an access token on request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+Reason: 0
+User not found: token fetch aborted.
+[2026-12-16T10:05:09.505Z] [WARNING] Unable to acquire an access token during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:09.505Z] [ERROR] An unexpected error occurred during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted after a brief delay on local conditions.
+[2026-12-16T10:05:09.925Z] [INFO] Flight data fetch for flight key b8a5e3f9-c8b3-41f9-a2cb-a3a912335ad2 succeeded. (EcsCorrelationId:Ref A: DCC69BC2AB0740F4ABB897F60334F3B8 Ref B: CAI30EDGE0305 Ref C: 2026-12-16T10:05:09Z)
+[2026-12-16T10:05:09.925Z] [INFO] Scheduling next ECS request for flight key b8a5e3f9-c8b3-41f9-a2cb-a3a912335ad2 at 2026-12-16T11:05:09.925Z.
+[2026-12-16T10:05:09.925Z] [INFO] Application flight configuration updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:05:09.925Z] [INFO] Fetching flight data for flight key ad463f4d-fda6-4e86-af5a-7e4e9a9644b1...
+[2026-12-16T10:05:09.989Z] [INFO] Flight data fetch for flight key ad463f4d-fda6-4e86-af5a-7e4e9a9644b1 succeeded. (EcsCorrelationId:Ref A: 6BD17653B62A4A2A84E40A8E6217F828 Ref B: CAI30EDGE0305 Ref C: 2026-12-16T10:05:09Z)
+[2026-12-16T10:05:09.989Z] [INFO] Scheduling next ECS request for flight key ad463f4d-fda6-4e86-af5a-7e4e9a9644b1 at 2026-12-16T11:05:09.989Z.
+[2026-12-16T10:05:09.989Z] [INFO] User flight configuration for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:05:14.786Z] [INFO] Following redirect (302) from "https://go.microsoft.com/fwlink/?linkid=2138939" to "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:14.996Z] [INFO] Resolved MAM Location Service address "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:15.089Z] [ERROR] MAM Location Service request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 failed with a status (404) indicating the tenant has not completed onboarding, or the user is not licensed for Intune. (client-request-id:f99628d7-dd5e-4fee-a446-ad00a898630a)
+[2026-12-16T10:05:15.089Z] [ERROR] Unable to retrieve or validate the MAM Service address during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted at a later time.
+[2026-12-16T10:05:15.089Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run at 2026-12-17T10:05:16.089Z.
+[2026-12-16T10:05:51.620Z] [INFO] ========================================================================================================================
+[2026-12-16T10:05:51.620Z] [INFO] Initializing MAM Client.
+App: com.microsoft.edge 159.0.4402.55
+SDK: 2.4.33.6
+OS: windows 10.0.26300.9974
+DeviceType: Desktop
+Manufacturer: ASUS
+Model: System Product Name
+Telemetry: yes
+Managed device support: enabled
+[2026-12-16T10:05:51.620Z] [INFO] Telemetry session 25d1cf7d-d94b-4310-9e67-1c5a9c526156.
+[2026-12-16T10:05:51.620Z] [INFO] ECS client initialized.
+[2026-12-16T10:05:51.621Z] [INFO] Restored UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23
+TenantID:ca507be7-78dd-4f83-9b7d-76e4452983c1
+Azure public cloud
+[2026-12-16T10:05:51.621Z] [INFO] Reinitialized cache (v1).
+[2026-12-16T10:05:51.621Z] [INFO] Flight configuration defaults:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":0,"value":0},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:05:51.621Z] [INFO] Registered Flight Client FlightClientId:6a1b553f-06f8-43f5-8e14-2f7a7e4c3a01 with new flight key 116858f5-38e3-402e-aed7-3192488cef6e.
+[2026-12-16T10:05:51.621Z] [INFO] Scheduler background thread starting for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:51.621Z] [INFO] Registered Flight Client FlightClientId:cd59a7df-1a3f-406a-9d6e-9517436d1b23 with new flight key 70eec05c-9ab9-4a62-ad72-7655236a5fef.
+[2026-12-16T10:05:51.621Z] [INFO] Re-queuing pre-enrollment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:51.621Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run as soon as possible.
+[2026-12-16T10:05:51.630Z] [ERROR] The application could not supply an access token on request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+Reason: 0
+User not found: token fetch aborted.
+[2026-12-16T10:05:51.630Z] [WARNING] Unable to acquire an access token during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:51.630Z] [ERROR] An unexpected error occurred during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted after a brief delay on local conditions.
+[2026-12-16T10:05:51.631Z] [INFO] Started ECS service request processing.
+[2026-12-16T10:05:51.631Z] [INFO] Fetching flight data for flight key 116858f5-38e3-402e-aed7-3192488cef6e...
+[2026-12-16T10:05:51.895Z] [INFO] Flight data fetch for flight key 116858f5-38e3-402e-aed7-3192488cef6e succeeded. (EcsCorrelationId:Ref A: BA56100F1D924B72814FD1993BE83DC5 Ref B: CAI30EDGE0306 Ref C: 2026-12-16T10:05:51Z)
+[2026-12-16T10:05:51.895Z] [INFO] Scheduling next ECS request for flight key 116858f5-38e3-402e-aed7-3192488cef6e at 2026-12-16T11:05:51.895Z.
+[2026-12-16T10:05:51.895Z] [INFO] Application flight configuration updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:05:51.895Z] [INFO] Fetching flight data for flight key 70eec05c-9ab9-4a62-ad72-7655236a5fef...
+[2026-12-16T10:05:52.124Z] [INFO] Flight data fetch for flight key 70eec05c-9ab9-4a62-ad72-7655236a5fef succeeded. (EcsCorrelationId:Ref A: 663DEAF92E6D4565BAB8688CBE0BE2B3 Ref B: CAI30EDGE0306 Ref C: 2026-12-16T10:05:51Z)
+[2026-12-16T10:05:52.124Z] [INFO] Scheduling next ECS request for flight key 70eec05c-9ab9-4a62-ad72-7655236a5fef at 2026-12-16T11:05:52.124Z.
+[2026-12-16T10:05:52.124Z] [INFO] User flight configuration for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:05:56.873Z] [INFO] Following redirect (302) from "https://go.microsoft.com/fwlink/?linkid=2138939" to "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:57.104Z] [INFO] Resolved MAM Location Service address "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:05:57.170Z] [ERROR] MAM Location Service request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 failed with a status (404) indicating the tenant has not completed onboarding, or the user is not licensed for Intune. (client-request-id:448eeeb3-5191-41fc-be06-f9ed773ae916)
+[2026-12-16T10:05:57.171Z] [ERROR] Unable to retrieve or validate the MAM Service address during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted at a later time.
+[2026-12-16T10:05:57.171Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run at 2026-12-17T10:05:58.170Z.
+[2026-12-16T10:07:04.301Z] [INFO] Shutting down.
+[2026-12-16T10:07:04.301Z] [INFO] Stopping ECS service request processing and discarding any remaining scheduled requests...
+[2026-12-16T10:07:04.301Z] [INFO] Stopped ECS service request processing.
+[2026-12-16T10:07:04.302Z] [INFO] Stopping the task scheduler and canceling any outstanding work items...
+[2026-12-16T10:07:04.302Z] [INFO] Scheduler background thread for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 is exiting after completing the last task.
+[2026-12-16T10:07:04.302Z] [INFO] Task scheduler has stopped, and all work has been canceled.
+[2026-12-16T10:07:29.649Z] [INFO] ========================================================================================================================
+[2026-12-16T10:07:29.650Z] [INFO] Initializing MAM Client.
+App: com.microsoft.edge 159.0.4402.55
+SDK: 2.4.33.6
+OS: windows 10.0.26300.9974
+DeviceType: Desktop
+Manufacturer: ASUS
+Model: System Product Name
+Telemetry: yes
+Managed device support: enabled
+[2026-12-16T10:07:29.650Z] [INFO] Telemetry session c433a1d5-eea3-4675-b0f4-6b72aaa82adc.
+[2026-12-16T10:07:29.650Z] [INFO] ECS client initialized.
+[2026-12-16T10:07:29.650Z] [INFO] Restored UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23
+TenantID:ca507be7-78dd-4f83-9b7d-76e4452983c1
+Azure public cloud
+[2026-12-16T10:07:29.650Z] [INFO] Reinitialized cache (v1).
+[2026-12-16T10:07:29.650Z] [INFO] Flight configuration defaults:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":0,"value":0},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:07:29.650Z] [INFO] Registered Flight Client FlightClientId:6a1b553f-06f8-43f5-8e14-2f7a7e4c3a01 with new flight key 0de858b5-beb7-44a9-a152-df3b9de760fa.
+[2026-12-16T10:07:29.650Z] [INFO] Scheduler background thread starting for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:07:29.651Z] [INFO] Registered Flight Client FlightClientId:cd59a7df-1a3f-406a-9d6e-9517436d1b23 with new flight key 27b20c59-dd76-41f0-8536-755b9b1ada2e.
+[2026-12-16T10:07:29.651Z] [INFO] Re-queuing pre-enrollment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:07:29.651Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run as soon as possible.
+[2026-12-16T10:07:29.651Z] [ERROR] The application could not supply an access token on request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+Reason: 0
+User not found: token fetch aborted.
+[2026-12-16T10:07:29.651Z] [WARNING] Unable to acquire an access token during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:07:29.652Z] [ERROR] An unexpected error occurred during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted after a brief delay on local conditions.
+[2026-12-16T10:07:29.674Z] [INFO] Started ECS service request processing.
+[2026-12-16T10:07:29.674Z] [INFO] Fetching flight data for flight key 0de858b5-beb7-44a9-a152-df3b9de760fa...
+[2026-12-16T10:07:30.232Z] [INFO] Flight data fetch for flight key 0de858b5-beb7-44a9-a152-df3b9de760fa succeeded. (EcsCorrelationId:Ref A: 7E0DB231F05A4935921496E8495FF26D Ref B: CAI30EDGE0322 Ref C: 2026-12-16T10:07:29Z)
+[2026-12-16T10:07:30.232Z] [INFO] Scheduling next ECS request for flight key 0de858b5-beb7-44a9-a152-df3b9de760fa at 2026-12-16T11:07:30.232Z.
+[2026-12-16T10:07:30.232Z] [INFO] Application flight configuration updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:07:30.232Z] [INFO] Fetching flight data for flight key 27b20c59-dd76-41f0-8536-755b9b1ada2e...
+[2026-12-16T10:07:30.378Z] [INFO] Flight data fetch for flight key 27b20c59-dd76-41f0-8536-755b9b1ada2e succeeded. (EcsCorrelationId:Ref A: 156FB1182F9E4CABA3C7F2CFF2267CEA Ref B: CAI30EDGE0322 Ref C: 2026-12-16T10:07:29Z)
+[2026-12-16T10:07:30.379Z] [INFO] Scheduling next ECS request for flight key 27b20c59-dd76-41f0-8536-755b9b1ada2e at 2026-12-16T11:07:30.378Z.
+[2026-12-16T10:07:30.379Z] [INFO] User flight configuration for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 updated:
+{"924da161-897f-4061-ad83-eca72d58a16e_0":{"source":0,"value":false},"DesktopMAM_Canary":{"source":1,"value":1},"f9fec151-8ff5-437c-a028-0e92e9878d8d_0":{"source":0,"value":false},"f9fec151-8ff5-437c-a028-0e92e9878d8d_1":{"source":0,"value":false}}
+[2026-12-16T10:07:34.923Z] [INFO] Following redirect (302) from "https://go.microsoft.com/fwlink/?linkid=2138939" to "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:07:35.143Z] [INFO] Resolved MAM Location Service address "https://mamservice.manage.microsoft.com/api/Locations" for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23.
+[2026-12-16T10:07:35.250Z] [ERROR] MAM Location Service request for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 failed with a status (404) indicating the tenant has not completed onboarding, or the user is not licensed for Intune. (client-request-id:5501d9c8-507a-49cd-8b1b-abca33c42658)
+[2026-12-16T10:07:35.250Z] [ERROR] Unable to retrieve or validate the MAM Service address during check for MAM policy assignment for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23; the operation will be reattempted at a later time.
+[2026-12-16T10:07:35.250Z] [INFO] Queuing pre-enrollment policy assignment check for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 to run at 2026-12-17T10:07:36.250Z.
+[2026-12-16T10:08:07.592Z] [INFO] Shutting down.
+[2026-12-16T10:08:07.592Z] [INFO] Stopping ECS service request processing and discarding any remaining scheduled requests...
+[2026-12-16T10:08:07.592Z] [INFO] Stopped ECS service request processing.
+[2026-12-16T10:08:07.592Z] [INFO] Stopping the task scheduler and canceling any outstanding work items...
+[2026-12-16T10:08:07.592Z] [INFO] Scheduler background thread for UserID:cd59a7df-1a3f-406a-9d6e-9517436d1b23 is exiting after completing the last task.
+[2026-12-16T10:08:07.593Z] [INFO] Task scheduler has stopped, and all work has been canceled.
