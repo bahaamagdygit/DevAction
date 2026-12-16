@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>forge-platform — Code</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{display:grid;grid-template-columns:46px 230px 1fr;grid-template-rows:32px 1fr 34% 22px;background:#1e1e1e;font-size:13px}
+.title{grid-column:1/4;background:#181818;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;justify-content:center;color:#9d9d9d;font-size:12px;position:relative}
+.title .dots{position:absolute;left:12px;display:flex;gap:7px}.title .dots i{width:11px;height:11px;border-radius:50%;background:#3a3a3a}
+.act{grid-row:2/4;background:#181818;border-right:1px solid #2b2b2b;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:12px}
+.act i{width:22px;height:22px;border:2px solid #6b6b6b;border-radius:5px}.act i.on{border-color:#d7d7d7;box-shadow:-12px 0 0 -10px #d7d7d7}
+.exp{grid-row:2/4;background:#181818;border-right:1px solid #2b2b2b;overflow:hidden;color:#ccc;font-size:13px}
+.exp h4{font-size:11px;font-weight:400;letter-spacing:.06em;padding:10px 18px;color:#bbb}
+.exp div{padding:2px 0;white-space:nowrap;cursor:default}.exp .on{background:#37373d;color:#fff}.exp .d{color:#ccc}.exp .f{color:#ccc}
+.ed{display:flex;flex-direction:column;min-width:0;min-height:0;background:#1f1f1f}
+.tabs{display:flex;background:#181818;height:35px;flex:none;overflow:hidden}
+.tab{padding:0 16px;display:flex;align-items:center;gap:8px;color:#8b8b8b;border-right:1px solid #2b2b2b;font-size:13px;white-space:nowrap}
+.tab.on{background:#1f1f1f;color:#fff;box-shadow:inset 0 1px 0 #0078d4}
+.tab .x{width:8px;height:8px;border-radius:50%;background:transparent}.tab.dirty .x{background:#ccc}
+.crumbs{color:#9d9d9d;font-size:12px;padding:4px 16px;flex:none}
+.body{flex:1;display:flex;min-height:0;position:relative}
+.code{flex:1;overflow:hidden;font-family:"Cascadia Code","Cascadia Mono",Consolas,monospace;font-size:14px;line-height:20px;padding-top:4px}
+.ln{display:flex;white-space:pre}.ln.cur{background:#282828}
+.no{width:56px;text-align:right;padding-right:22px;color:#6e7681;flex:none}.ln.cur .no{color:#ccc}
+.caret{display:inline-block;width:2px;height:18px;background:#aeafad;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.mini{width:80px;flex:none;border-left:1px solid #2b2b2b}
+.k{color:#569cd6}.k2{color:#c586c0}.t{color:#4ec9b0}.s{color:#ce9178}.c{color:#6a9955}.n{color:#b5cea8}.fn{color:#dcdcaa}.v{color:#9cdcfe}.p{color:#d4d4d4}.dec{color:#dcdcaa}
+#ac{position:absolute;display:none;background:#252526;border:1px solid #454545;box-shadow:0 4px 14px rgba(0,0,0,.5);font-family:Consolas,monospace;font-size:13px;z-index:5;min-width:220px}
+#ac div{padding:2px 8px;color:#ccc;display:flex;gap:8px}#ac div:first-child{background:#04395e;color:#fff}#ac b{color:#b180d7;font-weight:400}
+.term{grid-column:3;background:#181818;border-top:1px solid #2b2b2b;display:flex;flex-direction:column;min-height:0}
+.term .hd{display:flex;gap:22px;padding:8px 16px;font-size:11px;color:#8b8b8b;letter-spacing:.04em}.term .hd .on{color:#fff;border-bottom:1px solid #fff;padding-bottom:4px}
+.term pre{flex:1;overflow:hidden;padding:2px 16px;font:13px/18px "Cascadia Code",Consolas,monospace;color:#ccc;white-space:pre-wrap}
+.status{grid-column:1/4;background:#0078d4;color:#fff;display:flex;gap:18px;align-items:center;padding:0 12px;font-size:12px;white-space:nowrap;overflow:hidden}
+@media (max-width:900px){body{grid-template-columns:40px 1fr}.exp{display:none}.ed,.term{grid-column:2}.mini{display:none}}
+</style></head>
+<body>
+<div class="title"><span class="dots"><i></i><i></i><i></i></span><span id="ttl">forge-platform</span></div>
+<div class="act"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="exp" id="exp"></div>
+<div class="ed">
+  <div class="tabs" id="tabs"></div>
+  <div class="crumbs" id="crumbs"></div>
+  <div class="body"><div class="code" id="code"></div><canvas class="mini" id="mini"></canvas><div id="ac"></div></div>
+</div>
+<div class="term"><div class="hd"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span>PORTS</span></div><pre id="term"></pre></div>
+<div class="status"><span>⎇ feature/realtime-sync*</span><span>⟳ 0↓ 3↑</span><span>⊗ 0  ⚠ 0</span><span class="sp"></span><span id="pos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>CRLF</span><span id="lang">C#</span><span>✓ Prettier</span></div>
+
+<script type="text/plain" id="f0" data-name="OrdersController.cs" data-path="src › Forge.Api › Controllers › OrdersController.cs" data-lang="C#">using Forge.Application.Orders;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Forge.Api.Controllers;
+
+[ApiController]
+[Route("api/v1/orders")]
+[Authorize(Policy = "orders:read")]
+public sealed class OrdersController(ISender sender, ITenantContext tenant) : ControllerBase
+{
+    // GET api/v1/orders?page=1&size=25
+    [HttpGet]
+    public async Task<ActionResult<PagedResult<OrderDto>>> List(
+        [FromQuery] OrderQuery query, CancellationToken ct)
+    {
+        var result = await sender.Send(query with { TenantId = tenant.Id }, ct);
+        return Ok(result);
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<OrderDto>> Get(Guid id, CancellationToken ct)
+    {
+        var order = await sender.Send(new GetOrderById(tenant.Id, id), ct);
+        return order is null ? NotFound() : Ok(order);
+    }
+
+    [HttpPost]
+    [Authorize(Policy = "orders:write")]
+    public async Task<IActionResult> Create(CreateOrderCommand cmd, CancellationToken ct)
+    {
+        var id = await sender.Send(cmd with { TenantId = tenant.Id }, ct);
+        return CreatedAtAction(nameof(Get), new { id }, new { id });
+    }
+
+    [HttpPost("{id:guid}/cancel")]
+    public async Task<IActionResult> Cancel(Guid id, CancellationToken ct)
+    {
+        await sender.Send(new CancelOrder(tenant.Id, id), ct);
+        return NoContent();
+    }
+}
+</script>
+<script type="text/plain" id="f1" data-name="realtime.service.ts" data-path="web › src › app › core › realtime › realtime.service.ts" data-lang="TypeScript">import { Injectable, inject, signal } from '@angular/core';
+import { HubConnectionBuilder, LogLevel } from '@microsoft/signalr';
+import { AuthService } from '../auth/auth.service';
+import { environment } from '../../../environments/environment';
+
+export interface LiveEvent {
+  type: 'order.created' | 'invoice.paid' | 'user.online';
+  payload: Record<string, unknown>;
+  at: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class RealtimeService {
+  private readonly auth = inject(AuthService);
+  readonly connected = signal(false);
+  readonly events = signal<LiveEvent[]>([]);
+
+  private hub = new HubConnectionBuilder()
+    .withUrl(environment.apiUrl + '/hubs/live', {
+      accessTokenFactory: () => this.auth.token() ?? '',
+    })
+    .withAutomaticReconnect([0, 2000, 5000, 10000])
+    .configureLogging(LogLevel.Warning)
+    .build();
+
+  async connect(): Promise<void> {
+    this.hub.on('event', (e: LiveEvent) =>
+      this.events.update(list => [e, ...list].slice(0, 200)));
+    this.hub.onreconnected(() => this.connected.set(true));
+    this.hub.onclose(() => this.connected.set(false));
+    await this.hub.start();
+    this.connected.set(true);
+  }
+
+  joinTenant(tenantId: number) {
+    return this.hub.invoke('JoinTenant', tenantId);
+  }
+}
+</script>
+<script type="text/plain" id="f2" data-name="CreateInvoiceHandler.cs" data-path="src › Forge.Application › Invoices › CreateInvoiceHandler.cs" data-lang="C#">namespace Forge.Application.Invoices;
+
+public sealed record CreateInvoice(int TenantId, Guid OrderId, DateOnly DueDate) : IRequest<Guid>;
+
+internal sealed class CreateInvoiceHandler(
+    IAppDbContext db,
+    IPricingEngine pricing,
+    IEventBus bus,
+    TimeProvider clock) : IRequestHandler<CreateInvoice, Guid>
+{
+    public async Task<Guid> Handle(CreateInvoice cmd, CancellationToken ct)
+    {
+        var order = await db.Orders
+            .Include(o => o.Lines)
+            .SingleOrDefaultAsync(o => o.Id == cmd.OrderId && o.TenantId == cmd.TenantId, ct)
+            ?? throw new NotFoundException(nameof(Order), cmd.OrderId);
+
+        var totals = pricing.Calculate(order.Lines, order.Currency);
+        var invoice = Invoice.Issue(order, totals, cmd.DueDate, clock.GetUtcNow());
+
+        db.Invoices.Add(invoice);
+        await db.SaveChangesAsync(ct);
+
+        await bus.PublishAsync(new InvoiceIssued(invoice.Id, cmd.TenantId, totals.Grand), ct);
+        return invoice.Id;
+    }
+}
+</script>
+<script type="text/plain" id="f3" data-name="dashboard.component.ts" data-path="web › src › app › features › dashboard › dashboard.component.ts" data-lang="TypeScript">import { Component, computed, inject, OnInit } from '@angular/core';
+import { RealtimeService } from '../../core/realtime/realtime.service';
+import { MetricsApi } from '../../core/api/metrics.api';
+import { KpiCardComponent } from '../../shared/ui/kpi-card.component';
+import { LineChartComponent } from '../../shared/charts/line-chart.component';
+
+@Component({
+  selector: 'app-dashboard',
+  standalone: true,
+  imports: [KpiCardComponent, LineChartComponent],
+  templateUrl: './dashboard.component.html',
+  styleUrl: './dashboard.component.scss',
+})
+export class DashboardComponent implements OnInit {
+  private readonly live = inject(RealtimeService);
+  private readonly api = inject(MetricsApi);
+
+  readonly orders = computed(() =>
+    this.live.events().filter(e => e.type === 'order.created').length);
+  readonly revenue = computed(() =>
+    this.live.events()
+      .filter(e => e.type === 'invoice.paid')
+      .reduce((sum, e) => sum + Number(e.payload['amount'] ?? 0), 0));
+
+  async ngOnInit() {
+    await this.live.connect();
+    const kpis = await this.api.today();
+    console.table(kpis);
+  }
+}
+</script>
+
+<script src="shared.js"></script>
+<script>
+const files = [0, 1, 2, 3].map(i => { const e = document.getElementById('f' + i); return { name: e.dataset.name, path: e.dataset.path, lang: e.dataset.lang, text: e.textContent.replace(/^\n/, '').replace(/\r/g, '') }; });
+const KW = new Set('using namespace public private internal sealed class record interface async await return var new is null this readonly static void if else throw with import export from const let of as type implements extends true false get set default'.split(' '));
+const KW2 = new Set('return await async if else throw new'.split(' '));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function hl(line) {
+  const re = /(\/\/.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(@\w+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|(\s+)|(.)/g;
+  let out = '', m;
+  while ((m = re.exec(line))) {
+    const t = esc(m[0]);
+    if (m[1]) out += `<span class="c">${t}</span>`;
+    else if (m[2]) out += `<span class="s">${t}</span>`;
+    else if (m[3]) out += `<span class="dec">${t}</span>`;
+    else if (m[4]) out += `<span class="n">${t}</span>`;
+    else if (m[5]) {
+      const w = m[5], next = line[re.lastIndex];
+      const cls = KW2.has(w) ? 'k2' : KW.has(w) ? 'k' : next === '(' || next === '<' && /^[a-z]/.test(w) ? 'fn' : /^[A-Z]/.test(w) ? 't' : 'v';
+      out += `<span class="${cls}">${t}</span>`;
+    } else if (m[6]) out += t; else out += `<span class="p">${t}</span>`;
+  }
+  return out;
+}
+const exp = document.getElementById('exp');
+const tree = [['d', 0, 'FORGE-PLATFORM'], ['d', 1, '.github'], ['d', 1, 'src'], ['d', 2, 'Forge.Api'], ['d', 3, 'Controllers'], ['f', 4, 'OrdersController.cs'], ['f', 3, 'Program.cs'], ['d', 2, 'Forge.Application'], ['d', 3, 'Invoices'], ['f', 4, 'CreateInvoiceHandler.cs'], ['d', 2, 'Forge.Domain'], ['d', 2, 'Forge.Infrastructure'], ['d', 1, 'web'], ['d', 2, 'src/app/core'], ['d', 3, 'realtime'], ['f', 4, 'realtime.service.ts'], ['d', 2, 'src/app/features'], ['d', 3, 'dashboard'], ['f', 4, 'dashboard.component.ts'], ['f', 4, 'dashboard.component.html'], ['f', 1, 'docker-compose.yml'], ['f', 1, 'Forge.sln'], ['f', 1, 'README.md']];
+function drawTree(active) {
+  exp.innerHTML = '<h4>EXPLORER</h4>' + tree.map(([k, d, n]) => `<div class="${k}${n === active ? ' on' : ''}" style="padding-left:${12 + d * 12}px">${k === 'd' ? '⌄ ' : '&nbsp;&nbsp;'}${n}</div>`).join('');
+}
+const code = document.getElementById('code'), tabs = document.getElementById('tabs'), termEl = document.getElementById('term'), ac = document.getElementById('ac');
+let fi = 0, idx = 0, f, opened = [], termLines = [];
+function term(s) { termLines.push(s); if (termLines.length > 60) termLines.shift(); termEl.innerHTML = termLines.join('\n'); termEl.scrollTop = 1e9; }
+function drawTabs(dirty) { tabs.innerHTML = opened.map(n => `<div class="tab ${n === f.name ? 'on' : ''} ${n === f.name && dirty ? 'dirty' : ''}">${n}<span class="x"></span></div>`).join(''); }
+function open() {
+  f = files[fi % files.length]; idx = 0; fi++;
+  if (!opened.includes(f.name)) opened.push(f.name); if (opened.length > 4) opened.shift();
+  drawTabs(true); drawTree(f.name);
+  document.getElementById('crumbs').textContent = f.path; document.getElementById('lang').textContent = f.lang;
+  document.getElementById('ttl').textContent = f.name + ' — forge-platform';
+  step();
+}
+function render() {
+  const lines = f.text.slice(0, idx).split('\n'), last = lines.length - 1;
+  code.innerHTML = lines.map((l, i) => `<div class="ln${i === last ? ' cur' : ''}"><span class="no">${i + 1}</span><span>${hl(l)}${i === last ? '<span class="caret"></span>' : ''}</span></div>`).join('');
+  code.scrollTop = 1e9;
+  document.getElementById('pos').textContent = `Ln ${last + 1}, Col ${lines[last].length + 1}`;
+  const ch = f.text[idx - 1];
+  if (ch === '.' && Math.random() < .7) {
+    const cr = code.querySelector('.caret').getBoundingClientRect(), br = code.parentElement.getBoundingClientRect();
+    const names = ['Send', 'SaveChangesAsync', 'set', 'update', 'Include', 'withUrl', 'filter', 'PublishAsync', 'Calculate', 'invoke', 'Id', 'Lines'];
+    ac.innerHTML = Array.from({ length: 5 }, () => `<div><b>◆</b>${pick(names)}</div>`).join('');
+    ac.style.left = (cr.left - br.left) + 'px'; ac.style.top = (cr.bottom - br.top + 2) + 'px'; ac.style.display = 'block';
+  } else if (!/\w/.test(ch || '')) ac.style.display = 'none';
+  drawMini();
+}
+function drawMini() {
+  const c = document.getElementById('mini'); if (!c.offsetWidth) return;
+  const { x, w, h } = fit(c); x.clearRect(0, 0, w, h);
+  const all = f.text.split('\n'), typed = f.text.slice(0, idx).split('\n').length;
+  all.forEach((l, i) => { const ind = l.length - l.trimStart().length; x.fillStyle = i < typed ? 'rgba(156,220,254,.55)' : 'rgba(120,120,120,.18)'; x.fillRect(6 + ind * 1.2, 6 + i * 3, Math.min(w - 10, l.trim().length * 1.2), 2); });
+  x.fillStyle = 'rgba(121,121,121,.18)'; x.fillRect(0, Math.max(0, typed * 3 - 60), w, 70);
+}
+function step() {
+  const t = f.text;
+  if (idx >= t.length) { ac.style.display = 'none'; return saved(); }
+  const n = RI(1, 4);
+  for (let k = 0; k < n && idx < t.length; k++) {
+    idx++;
+    while (idx < t.length && t[idx] === ' ' && (t[idx - 1] === ' ' || t[idx - 1] === '\n')) idx++;
+    if (t[idx - 1] === '\n') break;
+  }
+  render();
+  setTimeout(step, t[idx - 1] === '\n' ? R(40, 160) : R(6, 34));
+}
+function saved() {
+  drawTabs(false);
+  const stamp = () => new Date().toLocaleTimeString('en-GB');
+  if (f.lang === 'C#') {
+    term(`<span style="color:#d7ba7d">dotnet watch</span> : File changed: ${f.path.replace(/ › /g, '/')}`);
+    setTimeout(() => term(`<span style="color:#d7ba7d">dotnet watch</span> : <span style="color:#89d185">Hot reload of changes succeeded.</span>`), 400);
+    setTimeout(() => term(`[${stamp()} INF] HTTP GET /api/v1/orders responded <span style="color:#89d185">200</span> in ${R(2, 30).toFixed(2)} ms`), 700);
+  } else {
+    term(`<span style="color:#3794ff">Changes detected. Rebuilding...</span>`);
+    setTimeout(() => term(`Application bundle generation complete. [${R(.4, 1.6).toFixed(3)} seconds]`), 450);
+    setTimeout(() => term(`<span style="color:#89d185">Page reload sent to client(s).</span>`), 650);
+    setTimeout(() => term(`<span style="color:#89d185"> PASS </span> src/app/${f.name.replace('.ts', '.spec.ts')} (${RI(20, 300)} ms)`), 900);
+  }
+  setTimeout(open, R(1200, 2000));
+}
+term('<span style="color:#89d185">dev@forge</span> <span style="color:#3794ff">~/src/forge-platform</span> $ dotnet watch run --project src/Forge.Api');
+term('<span style="color:#d7ba7d">dotnet watch</span> : Hot reload enabled.');
+term('info: Microsoft.Hosting.Lifetime[14]\n      Now listening on: https://localhost:7001');
+term('<span style="color:#89d185">dev@forge</span> <span style="color:#3794ff">~/src/forge-platform/web</span> $ ng serve');
+term('<span style="color:#89d185">➜  Local:   http://localhost:4200/</span>');
+fi = RI(0, files.length);
+open();
+</script>
+</body></html>

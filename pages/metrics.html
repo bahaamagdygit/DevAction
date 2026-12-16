@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Forge Metrics - prod</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+main{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;padding:8px;height:calc(100% - 44px)}
+.panel{border-radius:6px}
+.panel h3{justify-content:space-between}
+.panel h3 .val{font-family:Consolas,monospace;font-size:13px;letter-spacing:0;color:#fff}
+.wide{grid-column:span 2}
+#logs{font:11px/1.65 Consolas,monospace;padding:6px 12px;overflow:hidden;flex:1}
+#logs div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1000px){main{grid-template-columns:repeat(2,1fr)}.panel:nth-child(n+7){display:none}}
+</style></head>
+<body class="scan">
+<div class="top"><span class="brand">METRICS<b>/</b>prod</span><span class="crumb">Dashboards › Platform › API golden signals</span><span class="sp"></span><span class="chip mono">⏱ Last 15 minutes</span><span class="chip mono">⟳ 5s</span><span class="live">LIVE</span><span class="mono crumb" id="clk"></span></div>
+<main id="grid"></main>
+<script src="shared.js"></script>
+<script>
+clock(document.getElementById('clk'));
+const P = [
+  { t: 'HTTP requests / s', k: 'ts', c: [C.cyan, C.violet], base: [3200, 1400], wide: 1, u: '' },
+  { t: 'CPU · api pods', k: 'gauge', v: 52, c: C.green, u: '%' },
+  { t: 'Memory · api pods', k: 'gauge', v: 68, c: C.amber, u: '%' },
+  { t: 'Latency heatmap · p50–p99', k: 'heat', wide: 1 },
+  { t: '5xx errors', k: 'stat', v: 3, c: C.red, u: '' },
+  { t: 'Cache hit ratio', k: 'stat', v: 97.4, c: C.green, u: '%', d: 1 },
+  { t: 'Queue depth · kafka', k: 'ts', c: [C.amber], base: [420], u: '' },
+  { t: 'DB connections', k: 'bars', c: C.violet },
+  { t: 'GC pause (ms)', k: 'ts', c: [C.pink], base: [12], u: 'ms', step: 1 },
+  { t: 'Disk IOPS', k: 'ts', c: [C.blue, C.green], base: [900, 400], u: '' },
+  { t: 'Logs · api', k: 'logs', wide: 1 },
+  { t: 'Pods ready', k: 'stat', v: 24, c: C.cyan, u: '/24' },
+  { t: 'Live websockets', k: 'stat', v: 1840, c: C.violet, u: '', ws: 1 },
+];
+const grid = document.getElementById('grid');
+P.forEach((p, i) => {
+  const el = document.createElement('div'); el.className = 'panel' + (p.wide ? ' wide' : '');
+  el.innerHTML = `<h3><span>${p.t}</span><span class="val" id="v${i}"></span></h3>` + (p.k === 'logs' ? '<div id="logs"></div>' : `<div class="cv"><canvas id="c${i}"></canvas></div>`);
+  grid.appendChild(el);
+  if (p.k === 'ts') p.d = p.base.map(b => Array.from({ length: 90 }, () => b * R(.7, 1.3)));
+  if (p.k === 'heat') p.cols = Array.from({ length: 70 }, () => heatCol());
+  if (p.k === 'bars') p.d = Array.from({ length: 24 }, () => R(20, 90));
+});
+function heatCol() { const peak = R(4, 9); return Array.from({ length: 14 }, (_, j) => Math.max(0, 1 - Math.abs(j - peak) / R(2, 5)) * R(.5, 1)); }
+function update() {
+  P.forEach(p => {
+    if (p.k === 'ts') p.d.forEach((s, j) => { s.push(Math.max(0, walk(s[s.length - 1], p.base[j] * .12, p.base[j] * .4, p.base[j] * 1.8))); s.shift(); });
+    if (p.k === 'gauge') p.v = walk(p.v, 6, 8, 97);
+    if (p.k === 'stat') p.v = p.ws ? Math.round(walk(p.v, 40, 1200, 2600)) : p.u === '/24' ? (Math.random() < .1 ? 23 : 24) : p.d ? walk(p.v, .4, 92, 99.9) : Math.max(0, Math.round(walk(p.v, 2, 0, 14)));
+    if (p.k === 'heat') { p.cols.push(heatCol()); p.cols.shift(); }
+    if (p.k === 'bars') p.d = p.d.map(v => walk(v, 12, 5, 100));
+  });
+}
+setInterval(update, 450);
+function draw() {
+  P.forEach((p, i) => {
+    const vEl = document.getElementById('v' + i), c = document.getElementById('c' + i);
+    if (!c || !c.offsetWidth) return;
+    const { x, w, h } = fit(c); x.clearRect(0, 0, w, h);
+    if (p.k === 'ts') {
+      const mx = Math.max(...p.d.flat()) * 1.15;
+      x.strokeStyle = 'rgba(24,33,58,.7)'; for (let g = 1; g < 4; g++) { x.beginPath(); x.moveTo(0, h * g / 4); x.lineTo(w, h * g / 4); x.stroke(); }
+      p.d.forEach((s, j) => {
+        const cl = p.c[j]; x.beginPath(); s.forEach((v, k) => x.lineTo(k * w / (s.length - 1), h - 4 - v / mx * (h - 12)));
+        x.strokeStyle = cl; x.lineWidth = 1.6; x.stroke(); x.lineTo(w, h); x.lineTo(0, h);
+        const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, rgba(cl, .3)); g.addColorStop(1, rgba(cl, 0)); x.fillStyle = g; x.fill();
+      });
+      const last = p.d[0][p.d[0].length - 1]; vEl.textContent = (p.step ? last.toFixed(1) : fmt(last)) + p.u; vEl.style.color = p.c[0];
+    }
+    if (p.k === 'gauge') {
+      const r = Math.min(w / 2.3, h * .78), cx = w / 2, cy = h * .86, a0 = Math.PI, a1 = Math.PI * 2;
+      x.lineWidth = r * .2; x.lineCap = 'round';
+      x.strokeStyle = '#121a30'; x.beginPath(); x.arc(cx, cy, r, a0, a1); x.stroke();
+      const cl = p.v > 85 ? C.red : p.v > 70 ? C.amber : C.green;
+      x.strokeStyle = cl; x.shadowColor = cl; x.shadowBlur = 14; x.beginPath(); x.arc(cx, cy, r, a0, a0 + Math.PI * p.v / 100); x.stroke(); x.shadowBlur = 0; x.lineCap = 'butt';
+      x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `600 ${Math.max(14, r * .38)}px Consolas`; x.fillText(p.v.toFixed(1) + '%', cx, cy - r * .12); x.textAlign = 'left';
+      vEl.textContent = '';
+    }
+    if (p.k === 'stat') {
+      const cl = p.c; x.textAlign = 'center'; x.fillStyle = cl; x.shadowColor = cl; x.shadowBlur = 20;
+      x.font = `600 ${Math.max(18, Math.min(h * .55, w * .22))}px Consolas`; x.fillText((p.d ? p.v.toFixed(1) : p.ws ? fmt(p.v) : p.v) + p.u, w / 2, h * .62); x.shadowBlur = 0; x.textAlign = 'left';
+      vEl.textContent = '';
+    }
+    if (p.k === 'heat') {
+      const cw = w / p.cols.length, ch = h / 14;
+      p.cols.forEach((col, k) => col.forEach((v, j) => { x.fillStyle = v < .05 ? '#0b1122' : `hsla(${190 - v * 170},90%,${25 + v * 35}%,${.3 + v * .7})`; x.fillRect(k * cw, h - (j + 1) * ch, cw - 1, ch - 1); }));
+      vEl.textContent = 'p99 ' + RI(80, 140) + 'ms'; vEl.style.color = C.amber;
+    }
+    if (p.k === 'bars') {
+      const bw = w / p.d.length; p.d.forEach((v, k) => { const bh = v / 100 * (h - 10); const g = x.createLinearGradient(0, h - bh, 0, h); g.addColorStop(0, p.c); g.addColorStop(1, rgba(p.c, .15)); x.fillStyle = g; x.fillRect(k * bw + 1, h - bh, bw - 3, bh); });
+      vEl.textContent = Math.round(p.d[p.d.length - 1]) + ' / 200'; vEl.style.color = p.c;
+    }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+const logs = document.getElementById('logs');
+const L = [() => ['INF', C.green, `HTTP GET /api/v1/orders?page=${RI(1, 9)} → 200 in ${R(2, 40).toFixed(1)}ms`], () => ['INF', C.green, `Executed DbCommand (${RI(1, 30)}ms) SELECT ... FROM [Invoices]`], () => ['WRN', C.amber, `Slow query ${RI(300, 900)}ms on reports.revenue_by_month`], () => ['INF', C.green, `Outbox dispatched ${RI(1, 40)} messages`], () => ['DBG', C.dim, `Cache HIT tenant:${RI(1, 80)}:settings`], () => ['ERR', C.red, `Polly retry ${RI(1, 3)}/3 · billing-svc timeout`]];
+setInterval(() => { const [lv, cl, m] = Math.random() < .05 ? L[5]() : pick(L.slice(0, 5))(); const d = document.createElement('div'); d.innerHTML = `<span style="color:var(--dim)">${new Date().toLocaleTimeString('en-GB')}</span> <span style="color:${cl}">${lv}</span> ${m}`; logs.prepend(d); while (logs.children.length > 30) logs.lastChild.remove(); }, 180);
+</script>
+</body></html>

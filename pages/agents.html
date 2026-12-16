@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Agent Swarm — forge-platform</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{display:grid;grid-template-rows:44px 1fr;grid-template-columns:1fr 250px}
+.top{grid-column:1/3}
+.stat{display:flex;flex-direction:column;line-height:1.1;font-size:10px;color:var(--dim);letter-spacing:.08em}
+.stat b{font:600 14px "Cascadia Code",Consolas,monospace;color:#fff;letter-spacing:0}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden;
+  background:radial-gradient(circle at 1px 1px,rgba(91,106,146,.18) 1px,transparent 0) 0 0/22px 22px}
+#grid{position:absolute;inset:0;padding:10px;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.card{background:linear-gradient(180deg,#0c1324,#090e1b);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;position:relative;transition:border-color .3s,box-shadow .3s}
+.card.hot{border-color:var(--hc);box-shadow:0 0 0 1px var(--hc),0 0 24px -6px var(--hc)}
+.ch{display:flex;align-items:center;gap:8px;height:30px;flex:none;padding:0 10px;border-bottom:1px solid var(--line);font-size:11.5px;color:#9fb0d8;white-space:nowrap;overflow:hidden}
+.ch .ic{width:14px;height:14px;border-radius:3px;flex:none;font:700 8px/14px Consolas;text-align:center;color:#05070d}
+.ch .who{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:10px;color:var(--dim)}
+.ch .who i{width:7px;height:7px;border-radius:50%}
+.code{flex:1;overflow:hidden;font:11.5px/17px "Cascadia Code","Cascadia Mono",Consolas,monospace;padding:6px 0;min-height:0}
+.ln{display:flex;white-space:pre;position:relative}
+.ln .no{width:34px;flex:none;text-align:right;padding-right:12px;color:#3a4766}
+.ln .tx{overflow:hidden}
+.ln.mark{background:var(--mk)}
+.car{display:inline-block;width:2px;height:14px;vertical-align:-2px;margin-left:1px;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.k{color:#c792ea}.ty{color:#4ec9b0}.s{color:#e5a073}.cm{color:#5c7a5c;font-style:italic}.n{color:#b5cea8}.p{color:#7f8db3}.fn{color:#82aaff}.key{color:#7fdbca}.at{color:#ffcb6b}
+/* terminal */
+.term .code{background:#060912}
+.term .ok{color:var(--green)}.term .dim{color:var(--dim)}.term .pr{color:var(--cyan)}.term .wa{color:var(--amber)}
+/* kanban */
+.kb{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;min-height:0}
+.col{background:rgba(13,20,38,.7);border:1px solid var(--line);border-radius:7px;display:flex;flex-direction:column;gap:5px;padding:6px;min-height:0;overflow:hidden}
+.col h5{font-size:9.5px;letter-spacing:.12em;color:var(--dim);font-weight:600;display:flex;justify-content:space-between}
+.chip{background:#111a31;border:1px solid #1f2a47;border-left:3px solid var(--ac);border-radius:5px;padding:5px 6px;font-size:10.5px;line-height:1.25;color:#cdd6f4;flex:none;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.chip small{display:block;font:9px Consolas;color:var(--dim);margin-bottom:2px}
+.chip.ghosted{opacity:.2}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+/* preview */
+.pv{flex:1;display:flex;gap:10px;padding:10px;min-height:0;align-items:stretch}
+.pal{display:flex;flex-direction:column;gap:6px;width:34%;flex:none}
+.pal div{border:1px dashed #2a3658;border-radius:6px;padding:6px 7px;font-size:10.5px;color:#9fb0d8;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
+.pal div:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pink);opacity:.7;flex:none}
+.phone{flex:1;display:flex;justify-content:center;min-width:0;min-height:0}
+.ph{height:100%;aspect-ratio:9/17;max-width:100%;border:2px solid #2a3658;border-radius:18px;padding:12px 7px;background:#070b15;container-type:inline-size;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;top:4px;left:50%;width:28%;height:4px;margin-left:-14%;border-radius:3px;background:#1d2742}
+.scr{flex:1;display:flex;flex-direction:column;gap:3.5cqw;font-size:5.6cqw;overflow:hidden;transition:opacity .4s}
+.scr>*{animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-8px) scale(.9);opacity:0}}
+.c-hd{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:700;font-size:1.25em}.c-hd i{width:1.6em;height:1.6em;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--violet))}
+.c-se{border:1px solid #24304f;border-radius:2em;padding:.45em .8em;color:#5b6a92}
+.c-st{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.c-st div{background:#101935;border-radius:.6em;padding:.5em .6em}.c-st small{display:block;color:#5b6a92;font-size:.8em}.c-st b{color:#fff}
+.c-li{display:flex;flex-direction:column;gap:2cqw}.c-ro{display:flex;align-items:center;gap:.6em;background:#0d1530;border-radius:.6em;padding:.45em .55em}.c-ro i{width:1.7em;height:1.7em;border-radius:50%;background:var(--cyan);opacity:.75;flex:none}.c-ro div{flex:1}.c-ro b{display:block;height:.55em;width:70%;background:#2a3658;border-radius:1em;margin-bottom:.3em}.c-ro s{display:block;height:.45em;width:45%;background:#1d2742;border-radius:1em}.c-ro em{font-style:normal;color:var(--green);font-weight:600}
+.c-ch{background:#0d1530;border-radius:.6em;padding:.4em}.c-ch svg{width:100%;height:3.2em;display:block}
+.c-bt{background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff;text-align:center;font-weight:700;border-radius:2em;padding:.6em}
+/* overlay layers */
+#fx,#ghosts,#cursors,#notes{position:absolute;inset:0;pointer-events:none}
+#fx{z-index:5;overflow:visible}#notes{z-index:6}#ghosts{z-index:7}#cursors{z-index:8}
+.cur{position:absolute;left:0;top:0;will-change:transform}
+.cur svg{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.tag{position:absolute;left:14px;top:18px;padding:2px 7px 2px 6px;border-radius:4px 10px 10px 10px;font:600 10.5px "Segoe UI",sans-serif;color:#05070d;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);display:flex;gap:5px;align-items:center}
+.tag em{font-style:normal;font-weight:500;opacity:.75;font-size:9.5px}
+.ring{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid;border-radius:50%;animation:ring .5s ease-out forwards}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+.ghost{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 10px 26px rgba(0,0,0,.55);opacity:.95;rotate:-2deg}
+.note{position:absolute;max-width:220px;background:#0f1730;border:1px solid var(--nc);border-radius:2px 10px 10px 10px;padding:6px 9px 6px 8px;font-size:11px;color:#dce4ff;box-shadow:0 8px 22px rgba(0,0,0,.5);display:flex;gap:7px;align-items:flex-start;animation:pop .3s cubic-bezier(.2,1.4,.4,1);transition:opacity .4s}
+.note i{width:17px;height:17px;border-radius:50%;flex:none;font:700 8px/17px "Segoe UI";text-align:center;color:#05070d;font-style:normal}
+.note b{display:block;font-size:9.5px;color:var(--nc);font-weight:600}
+.beam{position:absolute;height:2px;box-shadow:0 0 14px 3px var(--bc);background:var(--bc);opacity:.9}
+.beam:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:40px;background:linear-gradient(0deg,var(--bc),transparent);opacity:.18}
+.hand{position:absolute;padding:2px 8px;border-radius:999px;font:600 10px "Segoe UI";color:#05070d;white-space:nowrap;transform:translate(-50%,-50%);animation:pop .3s;transition:opacity .4s}
+/* roster */
+.side{border-left:1px solid var(--line);background:linear-gradient(180deg,#080d1a,#060912);display:flex;flex-direction:column;min-height:0;min-width:0}
+.side h3{font-size:10.5px;letter-spacing:.14em;color:var(--dim);font-weight:600;padding:12px 12px 6px;display:flex;justify-content:space-between}
+.ag{display:grid;grid-template-columns:22px 1fr auto;gap:2px 8px;align-items:center;padding:6px 12px;border-bottom:1px solid rgba(24,33,58,.6)}
+.ag .av{grid-row:1/3;width:22px;height:22px;border-radius:50%;font:700 9px/22px "Segoe UI";text-align:center;color:#05070d;position:relative}
+.ag .av.on:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid;border-color:inherit;animation:pulse 1.2s infinite}
+.ag .nm{font-size:11.5px;color:#e3e9ff;font-weight:600}
+.ag .tk{font:10px Consolas;color:var(--dim);text-align:right}
+.ag .st{grid-column:2/4;font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .br{grid-column:2/4;height:2px;background:#141c33;border-radius:2px;overflow:hidden}.ag .br i{display:block;height:100%;width:0;transition:width .4s}
+#feed{flex:1;overflow:hidden;padding:4px 12px;font:10.5px/1.45 "Cascadia Code",Consolas,monospace;min-height:0}
+#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop .3s}
+#feed .t{color:#3a4766}
+/* adaptive layouts */
+.opt{}
+@media (min-width:1700px){ .code{font-size:12.5px;line-height:19px} }
+@media (max-width:1250px){
+  body{grid-template-columns:1fr 200px}
+  #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opt{display:none!important}
+  .code{font-size:10.5px;line-height:15px}
+}
+@media (max-width:1000px){
+  body{grid-template-columns:1fr}
+  .side{display:none}
+  .hide-s{display:none}
+}
+@media (orientation:portrait){
+  body{grid-template-columns:1fr;grid-template-rows:44px 1fr 27%}
+  .side{border-left:0;border-top:1px solid var(--line);display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+  .side h3{grid-column:1/3}
+  #roster{overflow:hidden}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+  .opt{display:flex!important}
+}
+@media (orientation:portrait) and (max-height:1300px){
+  #grid{grid-template-rows:repeat(3,minmax(0,1fr))}
+  .opt{display:none!important}
+}
+</style></head>
+<body class="scan">
+<div class="top">
+  <span class="brand">AGENT<b>SWARM</b></span><span class="crumb">forge-platform / feature/orders-v3</span>
+  <span class="live">LIVE</span>
+  <span class="sp"></span>
+  <span class="stat hide-s">AGENTS<b id="sA">9</b></span>
+  <span class="stat">TASKS DONE<b id="sT">0</b></span>
+  <span class="stat">TESTS PASSED<b id="sP">0</b></span>
+  <span class="stat hide-s">LINES WRITTEN<b id="sL">0</b></span>
+  <span class="stat">TOK/S<b id="sK">0</b></span>
+  <span class="stat hide-s">T+<b id="sE">00:00</b></span>
+</div>
+<div id="stage">
+  <div id="grid">
+    <div class="card" id="cApi"><div class="ch"><span class="ic" style="background:#22d3ee">C#</span><span class="fname">OrdersController.cs</span><span class="who"></span></div><div class="code"></div></div>
+    <div class="card" id="cWeb"><div class="ch"><span class="ic" style="background:#60a5fa">TS</span><span class="fname">orders.component.ts</span><span class="who"></span></div><div class="code"></div></div>
+    <div class="card" id="cPv"><div class="ch"><span class="ic" style="background:#f472b6">UI</span><span class="fname">Preview · Orders (mobile)</span><span class="who"></span></div>
+      <div class="pv"><div class="pal"><div data-c="hd">Header</div><div data-c="se">Search</div><div data-c="st">Stats</div><div data-c="li">List</div><div data-c="ch">Chart</div><div data-c="bt">Button</div></div>
+      <div class="phone"><div class="ph"><div class="scr"></div></div></div></div></div>
+    <div class="card" id="cKb"><div class="ch"><span class="ic" style="background:#a78bfa">▦</span><span class="fname">Sprint 42 · orders-v3</span><span class="who"></span></div>
+      <div class="kb"><div class="col"><h5>TODO<span></span></h5></div><div class="col"><h5>DOING<span></span></h5></div><div class="col"><h5>REVIEW<span></span></h5></div><div class="col"><h5>DONE<span></span></h5></div></div></div>
+    <div class="card" id="cTest"><div class="ch"><span class="ic" style="background:#34d399">✓</span><span class="fname">OrdersApiTests.cs</span><span class="who"></span></div><div class="code"></div></div>
+    <div class="card opt" id="cSql"><div class="ch"><span class="ic" style="background:#fbbf24">DB</span><span class="fname">20261216_orders.sql</span><span class="who"></span></div><div class="code"></div></div>
+    <div class="card opt" id="cYml"><div class="ch"><span class="ic" style="background:#fb923c">K8</span><span class="fname">deploy/orders-api.yaml</span><span class="who"></span></div><div class="code"></div></div>
+    <div class="card term" id="cTerm"><div class="ch"><span class="ic" style="background:#5b6a92">&gt;_</span><span class="fname">terminal · shared</span><span class="who"></span></div><div class="code"></div></div>
+  </div>
+  <svg id="fx"><defs id="defs"></defs></svg>
+  <div id="notes"></div><div id="ghosts"></div><div id="cursors"></div>
+</div>
+<div class="side">
+  <h3><span>AGENTS</span><span id="act">9 ACTIVE</span></h3>
+  <div id="roster"></div>
+  <div id="feed"></div>
+</div>
+<script src="shared.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), fx = $('#fx');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const vis = el => el && el.offsetParent !== null && el.getClientRects().length > 0;
+function rel(el) { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; }
+
+// ---------------- agents ----------------
+const AG = [
+  { id: 'planner', c: '#a78bfa', card: 'cKb' }, { id: 'api-agent', c: '#22d3ee', card: 'cApi' },
+  { id: 'web-agent', c: '#60a5fa', card: 'cWeb' }, { id: 'ui-agent', c: '#f472b6', card: 'cPv' },
+  { id: 'test-agent', c: '#34d399', card: 'cTest' }, { id: 'db-agent', c: '#fbbf24', card: 'cSql' },
+  { id: 'devops-agent', c: '#fb923c', card: 'cYml' }, { id: 'review-agent', c: '#f87171', card: null },
+  { id: 'sec-agent', c: '#e879f9', card: null }
+];
+const A = {};
+const defs = $('#defs');
+AG.forEach((a, i) => {
+  A[a.id] = a; a.i = i;
+  a.x = R(100, 700); a.y = R(100, 500); a.vx = 0; a.vy = 0; a.tx = a.x; a.ty = a.y;
+  const el = document.createElement('div'); el.className = 'cur';
+  el.innerHTML = `<svg width="18" height="22" viewBox="0 0 18 22"><path d="M1.5 1.5 L1.5 17 L5.6 13.4 L8.4 19.8 L11.2 18.6 L8.4 12.4 L13.8 12.4 Z" fill="${a.c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="tag" style="background:${a.c}">${a.id}<em></em></span>`;
+  $('#cursors').appendChild(el); a.el = el; a.sub = el.querySelector('em');
+  const row = document.createElement('div'); row.className = 'ag';
+  const ini = a.id.split('-')[0].slice(0, 2).toUpperCase();
+  row.innerHTML = `<div class="av" style="background:${a.c};border-color:${a.c}">${ini}</div><div class="nm">${a.id}</div><div class="tk">0</div><div class="st">idle</div><div class="br"><i style="background:${a.c}"></i></div>`;
+  $('#roster').appendChild(row);
+  a.row = row; a.stEl = row.querySelector('.st'); a.tkEl = row.querySelector('.tk'); a.bar = row.querySelector('.br i'); a.av = row.querySelector('.av'); a.tok = 0;
+  defs.insertAdjacentHTML('beforeend', `<marker id="m${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${a.c}"/></marker>
+    <filter id="g${i}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+});
+function status(a, s, busy = true) { a.stEl.textContent = s; a.av.classList.toggle('on', busy); a.sub.textContent = busy ? '' : ' · thinking'; }
+function progress(a, p) { a.bar.style.width = Math.round(p * 100) + '%'; }
+function own(card, a) {
+  const who = card.querySelector('.who'); if (!who) return;
+  who.innerHTML = a ? `<i style="background:${a.c}"></i>${a.id}` : '';
+  card.style.setProperty('--hc', a ? a.c : 'transparent'); card.classList.toggle('hot', !!a);
+}
+
+// cursor physics: a damped spring, so moves ease in/out with a slight natural overshoot
+function moveTo(a, x, y, fast) {
+  const s = stage.getBoundingClientRect();
+  a.tx = Math.max(4, Math.min(s.width - 20, x)); a.ty = Math.max(4, Math.min(s.height - 20, y)); a.k = fast ? .2 : .11;
+  return new Promise(res => { a.arrive = res; a.deadline = performance.now() + 2600; });
+}
+function click(a) { const r = document.createElement('div'); r.className = 'ring'; r.style.cssText = `left:${a.x + 2}px;top:${a.y + 2}px;border-color:${a.c}`; $('#notes').appendChild(r); setTimeout(() => r.remove(), 520); }
+function frame(t) {
+  for (const a of AG) {
+    const k = a.k || .11;
+    a.vx = a.vx * .7 + (a.tx - a.x) * k; a.vy = a.vy * .7 + (a.ty - a.y) * k;
+    a.x += a.vx; a.y += a.vy;
+    a.el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`;
+    if (a.carry) a.carry.style.transform = `translate(${(a.x - a.ox).toFixed(1)}px,${(a.y - a.oy).toFixed(1)}px)`;
+    if (a.arrive && ((Math.abs(a.tx - a.x) < 1.5 && Math.abs(a.ty - a.y) < 1.5 && Math.abs(a.vx) + Math.abs(a.vy) < .6) || t > a.deadline)) { const f = a.arrive; a.arrive = null; f(); }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------------- highlighter ----------------
+const KW = new Set('public private protected internal static readonly async await return class interface record new var const let import export from if else for foreach while switch case break try catch throw using namespace void this true false null function extends implements default typeof in of is as where select partial get set init required sealed override'.split(' '));
+const SQLK = new Set('CREATE TABLE INDEX ALTER ADD PRIMARY KEY NOT NULL DEFAULT REFERENCES ON CONSTRAINT UNIQUE INSERT INTO VALUES SELECT FROM WHERE uuid text numeric timestamptz int jsonb now gen_random_uuid CHECK INCLUDE CONCURRENTLY IF EXISTS'.split(' '));
+function hl(s, lang) {
+  if (lang === 'term') return s;
+  let out = '';
+  const re = /(\/\/.*$|--.*$|#.*$|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?|`[^`]*`?|\d[\w.]*|@?[A-Za-z_][\w-]*|\s+|[^\w\s]|.)/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const t = m[0], e = esc(t);
+    let c = '';
+    if (t.startsWith('//') || (t.startsWith('--') && lang === 'sql') || (t.startsWith('#') && lang === 'yaml')) c = 'cm';
+    else if (/^["'`]/.test(t)) c = 's';
+    else if (/^\d/.test(t)) c = 'n';
+    else if (t[0] === '@') c = 'at';
+    else if (lang === 'yaml' && /^[\w-]+$/.test(t) && s[m.index + t.length] === ':') c = 'key';
+    else if (lang === 'sql' ? SQLK.has(t) : KW.has(t)) c = 'k';
+    else if (/^[A-Z]\w*$/.test(t) && lang !== 'yaml') c = 'ty';
+    else if (/^\w+$/.test(t) && s[m.index + t.length] === '(') c = 'fn';
+    else if (/^[^\w\s]$/.test(t)) c = 'p';
+    out += c ? `<span class="${c}">${e}</span>` : e;
+  }
+  return out;
+}
+
+// ---------------- code cards ----------------
+let LINES = 0;
+class Code {
+  constructor(id, lang) { this.card = $('#' + id); this.body = this.card.querySelector('.code'); this.lang = lang; this.n = 0; this.cur = null; this.txt = ''; this.newLine(); }
+  lh() { return parseFloat(getComputedStyle(this.body).lineHeight) || 17; }
+  newLine(a) {
+    if (this.cur) this.paint(null);
+    const cap = Math.max(3, Math.floor((this.body.clientHeight - 10) / this.lh()));
+    while (this.body.children.length >= cap) this.body.firstChild.remove();
+    const d = document.createElement('div'); d.className = 'ln';
+    d.innerHTML = `<span class="no">${++this.n}</span><span class="tx"></span>`;
+    this.body.appendChild(d); this.cur = d; this.tx = d.lastChild; this.txt = ''; this.fresh = true;
+    if (a) this.paint(a);
+  }
+  paint(a) { this.tx.innerHTML = (this.lang === 'term' ? this.txt : hl(this.txt, this.lang)) + (a ? `<i class="car" style="background:${a.c}"></i>` : ''); }
+  caret() { const c = this.tx.querySelector('.car') || this.tx; const r = rel(c); return { x: r.x + r.w + 1, y: r.y + r.h - 3 }; }
+  // write html output (terminal) instantly as a full line
+  out(html) { this.newLine(); this.txt = html; this.fresh = false; this.paint(null); }
+  async type(a, text, speed = [14, 40]) {
+    for (const line of text.split('\n')) {
+      if (!this.fresh) this.newLine(a);
+      this.fresh = false;
+      const ind = line.match(/^\s*/)[0]; this.txt = ind; // editors auto-indent
+      let i = ind.length;
+      while (i < line.length) {
+        const n = Math.min(line.length - i, RI(1, 3)); this.txt += line.substr(i, n); i += n;
+        this.paint(a); a.tok += n * 1.3;
+        const p = this.caret(); moveTo(a, p.x + 2, p.y + 1, true);
+        await sleep(RI(speed[0], speed[1]));
+      }
+      this.paint(a);
+      if (line.trim()) { LINES++; }
+      await sleep(RI(40, 140));
+    }
+  }
+  clear(name) { this.body.innerHTML = ''; this.cur = null; this.txt = ''; this.newLine(); if (name) this.card.querySelector('.fname').textContent = name; }
+}
+const code = { api: new Code('cApi', 'cs'), web: new Code('cWeb', 'ts'), test: new Code('cTest', 'cs'), sql: new Code('cSql', 'sql'), yml: new Code('cYml', 'yaml'), term: new Code('cTerm', 'term') };
+
+// ---------------- notes, arrows, beams ----------------
+function feed(a, msg, b) {
+  const d = document.createElement('div');
+  const t = new Date().toLocaleTimeString('en-GB');
+  d.innerHTML = `<span class="t">${t}</span> <span style="color:${a.c}">${a.id}</span>${b ? ` <span class="t">→</span> <span style="color:${b.c}">${b.id}</span>` : ''} <span style="color:#9fb0d8">${esc(msg)}</span>`;
+  const f = $('#feed'); f.prepend(d); while (f.children.length > 40) f.lastChild.remove();
+}
+function note(a, x, y, msg) {
+  const n = document.createElement('div'); n.className = 'note'; n.style.setProperty('--nc', a.c);
+  const s = stage.getBoundingClientRect(); x = Math.min(x, s.width - 230); y = Math.min(y, s.height - 60);
+  n.style.left = x + 'px'; n.style.top = y + 'px';
+  n.innerHTML = `<i style="background:${a.c}">${a.id.slice(0, 2).toUpperCase()}</i><div><b>${a.id}</b>${esc(msg)}</div>`;
+  $('#notes').appendChild(n); setTimeout(() => { n.style.opacity = 0; setTimeout(() => n.remove(), 450); }, 3600);
+}
+function edgePt(r, tx, ty) {
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy;
+  const s = Math.min(Math.abs((r.w / 2 - 4) / (dx || 1e-6)), Math.abs((r.h / 2 - 4) / (dy || 1e-6)));
+  return { x: cx + dx * s, y: cy + dy * s };
+}
+function handoff(from, to, a, label) {
+  if (!vis(from) || !vis(to) || from === to) return;
+  const ra = rel(from), rb = rel(to);
+  const p0 = edgePt(ra, rb.x + rb.w / 2, rb.y + rb.h / 2), p1 = edgePt(rb, ra.x + ra.w / 2, ra.y + ra.h / 2);
+  const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2, dx = p1.x - p0.x, dy = p1.y - p0.y, len = Math.hypot(dx, dy) || 1;
+  const bend = Math.min(90, len * .25) * (Math.random() < .5 ? 1 : -1);
+  const cx = mx - dy / len * bend, cy = my + dx / len * bend;
+  const ns = 'http://www.w3.org/2000/svg';
+  const g = document.createElementNS(ns, 'g'); g.style.transition = 'opacity .5s';
+  const glow = document.createElementNS(ns, 'path'), path = document.createElementNS(ns, 'path'), dot = document.createElementNS(ns, 'circle');
+  const d = `M${p0.x},${p0.y} Q${cx},${cy} ${p1.x},${p1.y}`;
+  glow.setAttribute('d', d); glow.setAttribute('fill', 'none'); glow.setAttribute('stroke', a.c); glow.setAttribute('stroke-width', '7'); glow.setAttribute('opacity', '.12');
+  path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', a.c); path.setAttribute('stroke-width', '2');
+  path.setAttribute('marker-end', `url(#m${a.i})`);
+  dot.setAttribute('r', '4.5'); dot.setAttribute('fill', '#fff'); dot.setAttribute('filter', `url(#g${a.i})`); dot.setAttribute('stroke', a.c); dot.setAttribute('stroke-width', '2');
+  g.append(glow, path, dot); fx.appendChild(g);
+  const L = path.getTotalLength();
+  path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+  path.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+  // label pill at the curve's midpoint
+  const mid = { x: .25 * p0.x + .5 * cx + .25 * p1.x, y: .25 * p0.y + .5 * cy + .25 * p1.y };
+  const h = document.createElement('div'); h.className = 'hand'; h.style.cssText = `left:${mid.x}px;top:${mid.y}px;background:${a.c}`; h.textContent = label; $('#notes').appendChild(h);
+  const t0 = performance.now();
+  (function run(t) {
+    const k = ((t - t0) / 850) % 1, p = path.getPointAtLength(L * (1 - Math.pow(1 - k, 2)));
+    dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+    if (t - t0 < 2400) requestAnimationFrame(run);
+  })(t0);
+  setTimeout(() => { g.style.opacity = 0; h.style.opacity = 0; }, 2300);
+  setTimeout(() => { g.remove(); h.remove(); }, 2900);
+}
+// lift an element into the ghost layer so it follows a cursor
+function grab(a, el) {
+  const r = rel(el), g = el.cloneNode(true); g.classList.add('ghost'); g.classList.remove('ghosted');
+  g.style.width = r.w + 'px'; g.style.height = r.h + 'px'; g.style.margin = 0;
+  $('#ghosts').appendChild(g); a.ox = a.x - r.x; a.oy = a.y - r.y; a.carry = g;
+  g.style.transform = `translate(${r.x}px,${r.y}px)`; return g;
+}
+function drop(a) { const g = a.carry; a.carry = null; if (g) g.remove(); }
+
+// ---------------- scripts per agent ----------------
+const SN = {
+  api: [
+`[HttpPost]
+[Authorize(Policy = "orders:write")]
+public async Task<ActionResult<OrderDto>> Create(CreateOrderCommand cmd, CancellationToken ct)
+{
+    var result = await _mediator.Send(cmd, ct);
+    return result.IsSuccess
+        ? CreatedAtAction(nameof(Get), new { id = result.Value.Id }, result.Value)
+        : Problem(result.Error);
+}`,
+`[HttpGet("{id:guid}")]
+public async Task<ActionResult<OrderDto>> Get(Guid id, CancellationToken ct)
+{
+    var order = await _orders.FindAsync(_tenant.Id, id, ct);
+    return order is null ? NotFound() : Ok(order.ToDto());
+}`,
+`public sealed class CreateOrderValidator : AbstractValidator<CreateOrderCommand>
+{
+    public CreateOrderValidator()
+    {
+        RuleFor(x => x.Items).NotEmpty();
+        RuleForEach(x => x.Items).ChildRules(i => i.RuleFor(x => x.Qty).InclusiveBetween(1, 999));
+    }
+}`,
+`// cursor paging keeps p99 flat on big tenants
+[HttpGet]
+public Task<Page<OrderDto>> List([FromQuery] string? cursor, int take = 50, CancellationToken ct = default)
+    => _orders.PageAsync(_tenant.Id, cursor, Math.Clamp(take, 1, 200), ct);`
+  ],
+  web: [
+`@Component({
+  selector: 'app-orders',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './orders.component.html'
+})
+export class OrdersComponent {
+  private readonly api = inject(OrdersApi);
+  readonly query = signal('');
+  readonly orders = toSignal(this.api.list(), { initialValue: [] });
+}`,
+`readonly filtered = computed(() =>
+  this.orders().filter(o => o.customer.toLowerCase().includes(this.query().toLowerCase()))
+);
+readonly total = computed(() => this.filtered().reduce((s, o) => s + o.amount, 0));`,
+`create(form: OrderForm) {
+  this.api.create(form).pipe(
+    retry({ count: 2, delay: 300 }),
+    takeUntilDestroyed(this.destroyRef)
+  ).subscribe(o => this.toast.success(\`Order \${o.number} created\`));
+}`
+  ],
+  test: [
+`[Fact]
+public async Task Create_returns_201_when_valid()
+{
+    var cmd = new CreateOrderCommand(Items: [new("SKU-1042", 2)]);
+    var res = await _client.PostAsJsonAsync("/api/v1/orders", cmd);
+    res.StatusCode.Should().Be(HttpStatusCode.Created);
+}`,
+`[Theory]
+[InlineData(0)]
+[InlineData(1000)]
+public async Task Create_rejects_out_of_range_qty(int qty)
+{
+    var res = await _client.PostAsJsonAsync("/api/v1/orders", Order(qty));
+    res.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+}`,
+`[Fact]
+public async Task Get_is_tenant_isolated()
+{
+    var id = await SeedOrder(tenant: OtherTenant);
+    (await _client.GetAsync($"/api/v1/orders/{id}")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+}`
+  ],
+  sql: [
+`CREATE TABLE orders (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id   uuid NOT NULL REFERENCES tenants(id),
+  number      text NOT NULL,
+  amount      numeric(12,2) NOT NULL CHECK (amount >= 0),
+  created_at  timestamptz NOT NULL DEFAULT now()
+);`,
+`-- hot path: list by tenant, newest first
+CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_orders_tenant_created
+  ON orders (tenant_id, created_at DESC) INCLUDE (number, amount);`,
+`ALTER TABLE orders ADD CONSTRAINT uq_orders_number UNIQUE (tenant_id, number);`
+  ],
+  yml: [
+`apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 4
+  strategy:
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }`,
+`      containers:
+        - name: api
+          image: ghcr.io/forge/orders-api:3.20.0
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+          readinessProbe:
+            httpGet: { path: /health/ready, port: 8080 }`
+  ]
+};
+const TASKS = [['Create order endpoint', 'api-agent'], ['Orders list page', 'web-agent'], ['Order validation rules', 'api-agent'], ['Integration tests: orders', 'test-agent'],
+  ['Migration: orders table', 'db-agent'], ['Mobile orders screen', 'ui-agent'], ['Rollout orders-api 3.20', 'devops-agent'], ['Threat model: checkout', 'sec-agent'],
+  ['Cursor paging', 'api-agent'], ['Search + filters', 'web-agent'], ['Index tuning', 'db-agent'], ['Review PR #482', 'review-agent']];
+let taskNo = 214, done = 0, passed = 0;
+
+// terminal is shared: one agent at a time
+let termLock = Promise.resolve();
+function withTerm(fn) { const p = termLock.then(fn, fn); termLock = p.catch(() => {}); return p; }
+
+async function termRun(a, cmd, lines) {
+  return withTerm(async () => {
+    const t = code.term; if (!vis(t.card)) return;
+    own(t.card, a); status(a, 'running ' + cmd.split(' ').slice(0, 2).join(' '));
+    if (!t.fresh) t.newLine(a);
+    t.txt = `<span class="pr">${a.id} $</span> `; t.paint(a);
+    for (let i = 0; i < cmd.length; i += RI(1, 4)) { t.txt = `<span class="pr">${a.id} $</span> ` + esc(cmd.slice(0, i + 1)); t.paint(a); const p = t.caret(); moveTo(a, p.x + 2, p.y + 1, true); await sleep(RI(18, 45)); }
+    t.txt = `<span class="pr">${a.id} $</span> ` + esc(cmd); t.paint(null); click(a);
+    for (const l of lines) { await sleep(typeof l[1] === 'number' ? l[1] : RI(60, 220)); t.out(l[0]); }
+    own(t.card, null);
+  });
+}
+
+async function codeLoop(a, c, key, next, labelFn) {
+  let i = RI(0, SN[key].length);
+  while (true) {
+    if (!vis(c.card)) { a.el.style.opacity = 0; status(a, 'standby', false); await sleep(1500); continue; }
+    a.el.style.opacity = 1;
+    const snip = SN[key][i++ % SN[key].length];
+    status(a, 'planning next change', false); await sleep(RI(400, 1400));
+    own(c.card, a); status(a, 'writing ' + c.card.querySelector('.fname').textContent);
+    if (!c.fresh) c.newLine(a);
+    const p = c.caret(); await moveTo(a, p.x + 2, p.y + 1); click(a);
+    const lines = snip.split('\n').length; let k = 0;
+    for (const ln of snip.split('\n')) { await c.type(a, ln); progress(a, ++k / lines); }
+    c.newLine(); own(c.card, null); progress(a, 0);
+    const nx = next(); if (nx) { handoff(c.card, nx.card ? $('#' + nx.card) : c.card, a, labelFn()); feed(a, labelFn(), nx); }
+    status(a, 'waiting for feedback', false);
+    await moveTo(a, a.x + R(-80, 80), a.y + R(30, 90));
+    await sleep(RI(900, 2600));
+  }
+}
+
+async function testAgent() {
+  const a = A['test-agent'], c = code.test;
+  let i = 0;
+  while (true) {
+    if (vis(c.card)) {
+      own(c.card, a); status(a, 'writing tests');
+      if (!c.fresh) c.newLine(a);
+      const p = c.caret(); await moveTo(a, p.x + 2, p.y + 1); click(a);
+      const snip = SN.test[i++ % SN.test.length], ls = snip.split('\n'); let k = 0;
+      for (const ln of ls) { await c.type(a, ln); progress(a, ++k / ls.length); }
+      c.newLine(); own(c.card, null); progress(a, 0);
+    }
+    const n = RI(46, 61), ms = (R(1.4, 3.2)).toFixed(1);
+    await termRun(a, 'dotnet test --filter Category=Orders', [
+      ['<span class="dim">  Determining projects to restore...</span>', 150],
+      ['<span class="dim">  Forge.Orders.Api -&gt; bin/Release/net10.0/Forge.Orders.Api.dll</span>'],
+      ['<span class="dim">  Forge.Orders.Tests -&gt; bin/Release/net10.0/Forge.Orders.Tests.dll</span>'],
+      [`<span class="ok">Passed!</span>  - Failed: 0, Passed: ${n}, Skipped: 0, Total: ${n}, Duration: ${ms} s`, 500]]);
+    passed += n;
+    handoff($('#cTerm'), $('#cKb'), a, `${n} tests green`); feed(a, `${n}/${n} tests passed`, A['review-agent']);
+    status(a, 'idle', false); await sleep(RI(1500, 3500));
+  }
+}
+
+async function devopsAgent() {
+  const a = A['devops-agent'], c = code.yml; let i = 0, ver = 20;
+  while (true) {
+    if (vis(c.card)) {
+      own(c.card, a); status(a, 'editing manifests');
+      if (!c.fresh) c.newLine(a);
+      const p = c.caret(); await moveTo(a, p.x + 2, p.y + 1); click(a);
+      for (const ln of SN.yml[i++ % SN.yml.length].split('\n')) await c.type(a, ln, [10, 30]);
+      c.newLine(); own(c.card, null);
+    }
+    await termRun(a, `kubectl rollout restart deploy/orders-api -n prod`, [
+      ['deployment.apps/orders-api restarted', 300],
+      [`<span class="dim">Waiting for rollout: 1 of 4 updated replicas are available...</span>`, 500],
+      [`<span class="dim">Waiting for rollout: 3 of 4 updated replicas are available...</span>`, 600],
+      [`<span class="ok">deployment "orders-api" successfully rolled out</span> <span class="wa">v3.${ver++}.0</span>`, 500]]);
+    handoff($('#cTerm'), $('#cKb'), a, 'deployed to prod'); feed(a, `orders-api v3.${ver - 1}.0 live`, A.planner);
+    status(a, 'watching metrics', false); await sleep(RI(3000, 6000));
+  }
+}
+
+async function reviewAgent() {
+  const a = A['review-agent'];
+  const msgs = ['LGTM ✓', 'nit: name this paging cursor', 'add CancellationToken here?', '✓ covered by tests', 'consider an index on tenant_id', 'approved — ship it 🚀', 'extract to a const', 'nice, no N+1 here'];
+  while (true) {
+    const cards = ['cApi', 'cWeb', 'cTest', 'cSql', 'cYml'].map(id => $('#' + id)).filter(vis);
+    const card = pick(cards), lines = [...card.querySelectorAll('.ln')].filter(l => l.lastChild.textContent.trim().length > 6);
+    status(a, 'reviewing ' + card.querySelector('.fname').textContent);
+    if (lines.length) {
+      const ln = pick(lines), r = rel(ln.lastChild);
+      await moveTo(a, r.x + Math.min(r.w, 120) * R(.2, 1), r.y + r.h / 2);
+      // sweep-select the line
+      ln.style.setProperty('--mk', rgba(a.c, .16)); ln.classList.add('mark'); click(a);
+      await moveTo(a, r.x + Math.min(r.w, rel(card).w - 60), r.y + r.h / 2);
+      note(a, a.x + 16, a.y + 10, pick(msgs));
+      setTimeout(() => ln.classList.remove('mark'), 3600);
+      if (Math.random() < .35) { handoff(card, $('#cKb'), a, 'approved'); feed(a, 'approved changes in ' + card.querySelector('.fname').textContent, A.planner); }
+    }
+    status(a, 'reading diff', false); await sleep(RI(1800, 3800));
+  }
+}
+
+async function secAgent() {
+  const a = A['sec-agent'];
+  while (true) {
+    const card = pick(['cApi', 'cWeb', 'cSql', 'cYml', 'cTest'].map(id => $('#' + id)).filter(vis));
+    const r = rel(card);
+    status(a, 'scanning ' + card.querySelector('.fname').textContent);
+    await moveTo(a, r.x + 10, r.y + 34);
+    const b = document.createElement('div'); b.className = 'beam'; b.style.setProperty('--bc', a.c);
+    b.style.left = r.x + 'px'; b.style.width = r.w + 'px'; b.style.top = (r.y + 32) + 'px';
+    $('#notes').appendChild(b);
+    const t0 = performance.now(), dur = 1500;
+    await new Promise(res => (function run(t) {
+      const k = Math.min(1, (t - t0) / dur), y = r.y + 32 + (r.h - 36) * k;
+      b.style.top = y + 'px'; a.tx = r.x + r.w * (.15 + .7 * k); a.ty = y - 4;
+      k < 1 ? requestAnimationFrame(run) : res();
+    })(t0));
+    b.remove();
+    note(a, a.x + 14, a.y - 40, pick(['0 vulnerabilities · SAST clean', 'secrets scan: clean', 'SQL is parameterized ✓', 'authz policy present ✓', 'deps: 0 critical CVEs']));
+    status(a, 'triaging findings', false); await sleep(RI(2500, 5000));
+  }
+}
+
+const cols = () => [...document.querySelectorAll('#cKb .col')];
+function chip(title, who, n) {
+  const ag = A[who] || A.planner, d = document.createElement('div'); d.className = 'chip'; d.style.setProperty('--ac', ag.c);
+  d.innerHTML = `<small>ORD-${n} · ${who}</small><span>${esc(title)}</span>`; d.dataset.who = who; return d;
+}
+function counts() { cols().forEach(c => c.querySelector('h5 span').textContent = c.querySelectorAll('.chip').length); }
+async function planner() {
+  const a = A.planner;
+  // seed the board
+  [[0, 3], [1, 2], [2, 1], [3, 2]].forEach(([ci, n]) => { for (let i = 0; i < n; i++) { const t = TASKS[taskNo % TASKS.length]; cols()[ci].appendChild(chip(t[0], t[1], taskNo++)); } });
+  counts();
+  while (true) {
+    const kb = $('#cKb');
+    if (!vis(kb)) { await sleep(1500); continue; }
+    own(kb, a);
+    const C = cols(), todo = C[0].querySelectorAll('.chip').length;
+    if (todo < 2 || (todo < 5 && Math.random() < .3)) {
+      // create a task: type its title into a new chip, then route it to the owning agent
+      const t = TASKS[taskNo % TASKS.length], n = taskNo++;
+      status(a, 'breaking down ORD-' + n);
+      const c = chip('', t[1], n); C[0].appendChild(c); counts();
+      const span = c.querySelector('span');
+      for (let i = 1; i <= t[0].length; i += RI(1, 3)) { span.textContent = t[0].slice(0, i); const r = rel(span); moveTo(a, r.x + r.w + 2, r.y + r.h - 2, true); await sleep(RI(20, 50)); }
+      span.textContent = t[0]; click(a);
+      const ag = A[t[1]];
+      if (ag && ag.card && vis($('#' + ag.card))) { handoff(kb, $('#' + ag.card), a, 'ORD-' + n); feed(a, 'assigned ORD-' + n + ' ' + t[0], ag); }
+      else feed(a, 'queued ORD-' + n + ' ' + t[0]);
+    } else {
+      // drag a card one column to the right
+      const from = RI(0, 3), src = [...C[from].querySelectorAll('.chip:not(.ghosted)')];
+      if (src.length) {
+        const el = src[0], r = rel(el);
+        status(a, 'moving ' + el.querySelector('small').textContent.split(' ·')[0]);
+        await moveTo(a, r.x + r.w * .55, r.y + r.h * .5); click(a);
+        grab(a, el); el.classList.add('ghosted');
+        const dst = C[from + 1], dr = rel(dst), last = dst.lastElementChild, lr = rel(last);
+        await moveTo(a, dr.x + dr.w * .55, Math.min(dr.y + dr.h - 30, lr.y + lr.h + 22));
+        drop(a); el.remove(); el.classList.remove('ghosted'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+        dst.appendChild(el); click(a);
+        if (from + 1 === 3) { done++; feed(a, 'closed ' + el.querySelector('small').textContent.split(' ·')[0]); while (dst.querySelectorAll('.chip').length > 4) dst.querySelector('.chip').remove(); }
+        counts();
+      }
+    }
+    own(kb, null); status(a, 'prioritizing backlog', false);
+    await moveTo(a, a.x + R(-60, 60), a.y + R(-40, 40));
+    await sleep(RI(900, 2200));
+  }
+}
+
+const COMP = {
+  hd: () => `<div class="c-hd">Orders<i></i></div>`,
+  se: () => `<div class="c-se">Search orders…</div>`,
+  st: () => `<div class="c-st"><div><small>Today</small><b>${fmt(R(900, 2400))}</b></div><div><small>Revenue</small><b>$${RI(30, 90)}k</b></div></div>`,
+  li: () => `<div class="c-li">${'<div class="c-ro"><i></i><div><b></b><s></s></div><em>$' + RI(40, 400) + '</em></div>'.repeat(3)}</div>`,
+  ch: () => { let p = ''; for (let i = 0; i <= 10; i++) p += `${i * 10},${(26 - R(2, 22)).toFixed(1)} `; return `<div class="c-ch"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="#f472b6" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`; },
+  bt: () => `<div class="c-bt">New order</div>`
+};
+async function uiAgent() {
+  const a = A['ui-agent'], card = $('#cPv'), scr = card.querySelector('.scr'); let ver = 1;
+  const order = ['hd', 'se', 'st', 'ch', 'li', 'bt'];
+  while (true) {
+    if (!vis(card)) { a.el.style.opacity = 0; await sleep(1500); continue; }
+    a.el.style.opacity = 1; own(card, a);
+    for (let i = 0; i < order.length; i++) {
+      const key = order[i], src = card.querySelector(`.pal [data-c="${key}"]`), r = rel(src);
+      status(a, 'placing ' + src.textContent); progress(a, (i + 1) / order.length);
+      await moveTo(a, r.x + r.w * .5, r.y + r.h * .5); click(a);
+      grab(a, src);
+      const sr = rel(scr), last = scr.lastElementChild, ly = last ? rel(last).y + rel(last).h + 8 : sr.y + 6;
+      await moveTo(a, sr.x + sr.w * .45, Math.min(sr.y + sr.h - 10, ly + 6));
+      drop(a); scr.insertAdjacentHTML('beforeend', COMP[key]()); click(a);
+      await sleep(RI(250, 700));
+      if (scr.scrollHeight > scr.clientHeight + 4) { scr.lastElementChild.remove(); break; }
+    }
+    own(card, null); progress(a, 0); status(a, 'polishing spacing', false);
+    handoff(card, $('#cWeb'), a, 'mobile v' + ver); feed(a, 'published Orders screen v' + ver++, A['web-agent']);
+    await sleep(RI(2200, 3500));
+    scr.style.opacity = 0; await sleep(420); scr.innerHTML = ''; scr.style.opacity = 1;
+  }
+}
+
+// ---------------- stats ----------------
+const t0 = Date.now();
+setInterval(() => {
+  let tk = 0;
+  for (const a of AG) { a.tok += R(0, 6); a.tkEl.textContent = fmt(a.tok) + ' tok'; tk += a.tok; }
+  $('#sT').textContent = done; $('#sP').textContent = fmt(passed); $('#sL').textContent = fmt(LINES);
+  const s = Math.floor((Date.now() - t0) / 1000); $('#sE').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}, 400);
+let lastTok = 0;
+setInterval(() => { const tk = AG.reduce((s, a) => s + a.tok, 0); $('#sK').textContent = fmt((tk - lastTok) * 2 + R(800, 1400)); lastTok = tk; }, 500);
+
+// ---------------- go ----------------
+const wait = ms => sleep(ms);
+wait(200).then(planner);
+wait(500).then(() => codeLoop(A['api-agent'], code.api, 'api', () => A['test-agent'], () => pick(['endpoint ready', 'handoff: tests', 'Create() done'])));
+wait(900).then(() => codeLoop(A['web-agent'], code.web, 'web', () => A['ui-agent'], () => pick(['signals wired', 'bind to API', 'component ready'])));
+wait(700).then(uiAgent);
+wait(1200).then(testAgent);
+wait(1500).then(() => codeLoop(A['db-agent'], code.sql, 'sql', () => A['api-agent'], () => pick(['schema ready', 'migration applied', 'index added'])));
+wait(2200).then(devopsAgent);
+wait(1800).then(reviewAgent);
+wait(2600).then(secAgent);
+</script>
+</body></html>

@@ -1,0 +1,157 @@
+run 2026-12-16T10:06:13
+10:06:13.342 slot0 rect -3000,-174 960x516 big=False
+10:06:13.344 slot1 rect -2040,-174 960x516 big=False
+10:06:13.345 slot2 rect -3000,342 960x516 big=False
+10:06:13.345 slot3 rect -2040,342 960x516 big=False
+10:06:13.346 slot4 rect -1080,-368 1080x786 big=True
+10:06:13.346 slot5 rect -1080,418 1080x543 big=False
+10:06:13.347 slot6 rect -1080,961 1080x543 big=False
+10:06:13.347 slot7 rect 0,0 1920x599 big=True
+10:06:13.348 slot8 rect 0,599 653x433 big=False
+10:06:13.348 slot9 rect 653,599 634x433 big=False
+10:06:13.349 slot10 rect 1286,599 634x433 big=False
+10:06:13.349 mode=real repos=27 types=rgit,rgit,rsys,probe,rmonitor,matrix,rcode,rcode,rcommits,rdotnet,rdotnet,rhex,rnode,rnode,rflutter
+10:06:13.351 repo D:\MyProjects\angular-interview dotnet=False node=True flutter=False
+10:06:13.351 repo D:\MyProjects\AttendanceSystems\Attendance-System-frontend dotnet=False node=True flutter=False
+10:06:13.351 repo D:\MyProjects\AttendanceSystems\Attendance-Systems-Api dotnet=True node=False flutter=False
+10:06:13.351 repo D:\MyProjects\AttendanceSystems\qr_scanner dotnet=False node=False flutter=True
+10:06:13.351 repo D:\MyProjects\BuffetPantryManagementSystem\backend dotnet=True node=False flutter=False
+10:06:13.351 repo D:\MyProjects\BuffetPantryManagementSystem\mobile dotnet=False node=False flutter=True
+10:06:13.351 repo D:\MyProjects\BuffetPantryManagementSystem\web dotnet=False node=True flutter=False
+10:06:13.351 repo D:\MyProjects\CoursePlatform\CoursePlatform.Api dotnet=True node=False flutter=False
+10:06:13.351 repo D:\MyProjects\CoursePlatform\CoursePlatform.Web dotnet=False node=True flutter=False
+10:06:13.351 repo D:\MyProjects\Dawam\Dawam-Api dotnet=True node=False flutter=False
+10:06:13.351 repo D:\MyProjects\Dawam\Dawam-Mobile dotnet=False node=False flutter=True
+10:06:13.351 repo D:\MyProjects\Dawam\Dawam-Web dotnet=False node=True flutter=False
+10:06:13.351 repo D:\MyProjects\Email dotnet=False node=False flutter=False
+10:06:13.360 repo D:\MyProjects\Front-Angular-interview dotnet=False node=False flutter=False
+10:06:13.360 repo D:\MyProjects\Invitation dotnet=False node=False flutter=False
+10:06:13.360 repo D:\MyProjects\jumia\jumia-backend dotnet=True node=False flutter=False
+10:06:13.360 repo D:\MyProjects\jumia\jumia-frontend dotnet=False node=True flutter=False
+10:06:13.360 repo D:\MyProjects\LiveStream\ChurchCamFlutter dotnet=False node=False flutter=True
+10:06:13.360 repo D:\MyProjects\LiveStream\Live dotnet=False node=True flutter=False
+10:06:13.360 repo D:\MyProjects\LiveStream\newChurchCamFlutter dotnet=False node=False flutter=True
+10:06:13.360 repo D:\MyProjects\NahdaSchedule dotnet=False node=False flutter=False
+10:06:13.360 repo D:\MyProjects\NetWatch dotnet=False node=False flutter=False
+10:06:13.360 repo D:\MyProjects\portfolio\portfolio-frontend dotnet=False node=True flutter=False
+10:06:13.360 repo D:\MyProjects\portfolio\PortfolioAPI dotnet=True node=False flutter=False
+10:06:13.360 repo D:\MyProjects\quiz-angular dotnet=False node=True flutter=False
+10:06:13.360 repo D:\MyProjects\workflow-tracker-web dotnet=False node=True flutter=False
+10:06:13.367 repo D:\MyProjects\WorkFlowTracker dotnet=True node=False flutter=False
+10:06:27.597 === phase normal (normal, 21s)
+10:06:27.656 slot0 open page pipeline
+10:06:27.855 slot1 open page globe
+10:06:28.050 slot2 open page code
+10:06:28.252 slot3 open page metrics
+10:06:28.458 slot4 open page agents
+10:06:28.679 slot5 open term rdotnet pid=19984 life=11 repo=D:\MyProjects\CoursePlatform\CoursePlatform.Api
+10:06:28.881 slot6 open term rhex pid=15620 life=11 repo=D:\MyProjects\AttendanceSystems\Attendance-Systems-Api
+10:06:29.092 slot7 open term rgit pid=3376 life=12 repo=D:\MyProjects\Front-Angular-interview
+10:06:29.281 slot8 open page network
+10:06:29.477 slot9 open page dashboard
+10:06:29.674 slot10 open term rsys pid=18644 life=14 repo=
+10:06:29.889 slot0 page pipeline window found after 2217ms
+10:06:29.927 slot1 page globe window found after 2064ms
+10:06:29.968 slot2 page code window found after 1918ms
+10:06:30.008 slot3 page metrics window found after 1755ms
+10:06:30.039 slot4 page agents window found after 1588ms
+10:06:30.069 slot8 page network window found after 791ms
+10:06:30.112 slot9 page dashboard window found after 644ms
+10:06:39.112 slot2 close page code found=True
+10:06:39.845 slot2 open term rflutter pid=12992 life=9 repo=D:\MyProjects\Dawam\Dawam-Mobile
+10:06:41.470 slot6 open term rcode pid=8296 life=7 repo=D:\MyProjects\Email
+10:06:41.472 slot9 close page dashboard found=True
+10:06:42.255 slot3 close page metrics found=True
+10:06:42.279 slot9 open term rnode pid=18176 life=6 repo=D:\MyProjects\CoursePlatform\CoursePlatform.Web
+10:06:42.577 slot3 open term matrix pid=19796 life=6 repo=
+10:06:43.026 slot7 open term rdotnet pid=10928 life=6 repo=D:\MyProjects\jumia\jumia-backend
+10:06:43.324 slot5 open term rhex pid=19812 life=5 repo=D:\MyProjects\portfolio\PortfolioAPI
+10:06:43.450 slot4 close page agents found=True
+10:06:43.732 slot0 close page pipeline found=True
+10:06:43.891 slot4 open term rgit pid=9160 life=5 repo=D:\MyProjects\Invitation
+10:06:44.454 slot0 open term rmonitor pid=2320 life=4 repo=
+10:06:45.931 slot1 close page globe found=True
+10:06:45.955 slot10 open term rcommits pid=11200 life=3 repo=
+10:06:48.351 slot8 close page network found=True
+10:06:54.498 === phase dense (dense, 16s)
+10:06:54.517 slot0 open page globe
+10:06:54.614 slot1 open term rdotnet pid=21236 life=10 repo=D:\MyProjects\Dawam\Dawam-Api
+10:06:54.724 slot2 open term rcommits pid=20888 life=10 repo=
+10:06:54.849 slot3 open term rcode pid=11576 life=12 repo=D:\MyProjects\LiveStream\ChurchCamFlutter
+10:06:54.968 slot4 open term probe pid=20396 life=12 repo=
+10:06:55.074 slot5 open page metrics
+10:06:55.200 slot6 open term matrix pid=7088 life=8 repo=
+10:06:55.362 slot7 open term rflutter pid=2496 life=14 repo=D:\MyProjects\AttendanceSystems\qr_scanner
+10:06:55.461 slot8 open term rsys pid=16392 life=13 repo=
+10:06:55.576 slot9 open term rhex pid=21952 life=14 repo=D:\MyProjects\BuffetPantryManagementSystem\backend
+10:06:55.714 slot10 open term rgit pid=22432 life=12 repo=D:\MyProjects\AttendanceSystems\qr_scanner
+10:06:55.855 slot11 open term rnode pid=8076 life=10 repo=D:\MyProjects\quiz-angular
+10:06:55.970 slot12 open page network
+10:06:56.118 slot13 open term rmonitor pid=12456 life=10 repo=
+10:06:56.242 slot14 open page code
+10:06:56.388 slot15 open term rsys pid=19440 life=14 repo=
+10:06:56.536 slot16 open term rcode pid=21572 life=11 repo=D:\MyProjects\NahdaSchedule
+10:06:56.665 slot17 open page agents
+10:06:56.787 slot18 open term rflutter pid=5884 life=9 repo=D:\MyProjects\AttendanceSystems\qr_scanner
+10:06:56.909 slot19 open page dashboard
+10:06:57.048 slot20 open term rgit pid=13852 life=9 repo=D:\MyProjects\LiveStream\Live
+10:06:57.193 slot21 open term rcode pid=17900 life=11 repo=D:\MyProjects\portfolio\PortfolioAPI
+10:06:57.337 slot22 open term rnode pid=21144 life=13 repo=D:\MyProjects\workflow-tracker-web
+10:06:57.431 slot0 page globe window found after 2914ms
+10:06:57.511 slot5 page metrics window found after 2452ms
+10:06:57.587 slot12 page network window found after 1629ms
+10:06:57.634 slot14 page code window found after 1415ms
+10:06:57.715 slot17 page agents window found after 1077ms
+10:06:57.793 slot19 page dashboard window found after 897ms
+10:07:05.453 slot6 open term rflutter pid=21684 life=5 repo=D:\MyProjects\LiveStream\ChurchCamFlutter
+10:07:06.172 slot5 close page metrics found=True
+10:07:06.358 slot2 open term matrix pid=20484 life=4 repo=
+10:07:06.852 slot5 open term rcommits pid=15628 life=4 repo=
+10:07:07.008 slot12 close page network found=True
+10:07:07.461 slot12 open term rnode pid=2648 life=3 repo=D:\MyProjects\angular-interview
+10:07:08.604 slot0 close page globe found=True
+10:07:10.005 slot19 close page dashboard found=True
+10:07:10.297 slot14 close page code found=True
+10:07:16.016 === phase overdrive (dense, 13s)
+10:07:16.054 slot0 open term rgit pid=18456 life=7 repo=D:\MyProjects\BuffetPantryManagementSystem\web
+10:07:16.131 slot1 open page pipeline
+10:07:16.203 slot2 open term probe pid=22072 life=5 repo=
+10:07:16.272 slot3 open term rcommits pid=15524 life=6 repo=
+10:07:16.370 slot4 open term rsys pid=18904 life=4 repo=
+10:07:16.441 slot5 open term rcode pid=9608 life=6 repo=D:\MyProjects\Dawam\Dawam-Mobile
+10:07:16.545 slot6 open page dashboard
+10:07:16.664 slot7 open term rdotnet pid=6980 life=5 repo=D:\MyProjects\AttendanceSystems\Attendance-Systems-Api
+10:07:16.745 slot8 open page network
+10:07:16.850 slot9 open term rmonitor pid=19444 life=7 repo=
+10:07:16.941 slot10 open term rhex pid=19144 life=6 repo=D:\MyProjects\AttendanceSystems\Attendance-Systems-Api
+10:07:17.067 slot11 open term rnode pid=18116 life=4 repo=D:\MyProjects\quiz-angular
+10:07:17.152 slot12 open page code
+10:07:17.282 slot13 open term rflutter pid=16072 life=8 repo=D:\MyProjects\Dawam\Dawam-Mobile
+10:07:17.374 slot14 open term matrix pid=19340 life=7 repo=
+10:07:17.506 slot15 open term rmonitor pid=5588 life=7 repo=
+10:07:17.608 slot16 open term rflutter pid=20740 life=4 repo=D:\MyProjects\BuffetPantryManagementSystem\mobile
+10:07:17.701 slot17 open page agents
+10:07:17.774 slot18 open page globe
+10:07:17.860 slot19 open term rnode pid=17456 life=6 repo=D:\MyProjects\angular-interview
+10:07:17.981 slot20 open term rflutter pid=19480 life=4 repo=D:\MyProjects\LiveStream\newChurchCamFlutter
+10:07:18.102 slot21 open page metrics
+10:07:18.238 slot22 open term rcode pid=9688 life=4 repo=D:\MyProjects\AttendanceSystems\qr_scanner
+10:07:18.319 slot1 page pipeline window found after 2183ms
+10:07:18.488 slot6 page dashboard window found after 1960ms
+10:07:18.546 slot8 page network window found after 1807ms
+10:07:18.623 slot12 page code window found after 1472ms
+10:07:18.690 slot17 page agents window found after 1007ms
+10:07:18.721 slot18 page globe window found after 961ms
+10:07:18.774 slot21 page metrics window found after 702ms
+10:07:23.162 slot4 open term probe pid=20428 life=6 repo=
+10:07:23.928 slot2 open term rsys pid=7904 life=5 repo=
+10:07:24.241 slot3 open term matrix pid=18060 life=5 repo=
+10:07:24.708 slot11 open term rcommits pid=17008 life=4 repo=
+10:07:24.865 slot16 open term rcode pid=21892 life=4 repo=D:\MyProjects\portfolio\PortfolioAPI
+10:07:24.895 slot22 open term rdotnet pid=12960 life=4 repo=D:\MyProjects\BuffetPantryManagementSystem\backend
+10:07:25.120 slot7 open term rgit pid=22504 life=4 repo=D:\MyProjects\AttendanceSystems\Attendance-Systems-Api
+10:07:25.294 slot5 open term rcode pid=9652 life=4 repo=D:\MyProjects\LiveStream\Live
+10:07:25.769 slot20 open term rnode pid=15904 life=3 repo=D:\MyProjects\portfolio\portfolio-frontend
+10:07:28.707 slot17 close page agents found=True
+10:07:28.845 slot8 close page network found=True
+10:07:28.853 slot18 close page globe found=True

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Forge · CI/CD</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+main{position:absolute;top:44px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 38%;grid-template-rows:auto 1fr}
+.head{grid-column:1/3;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.head h1{font-size:18px;color:#fff;font-weight:600}.head .meta{color:var(--dim);font-size:12px}
+#prog{grid-column:1/3;height:3px;background:#121a30;position:absolute;top:0;left:0;right:0}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 12px var(--cyan);transition:width .3s}
+.left{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.stages{display:flex;gap:22px;padding:22px 18px;align-items:flex-start}
+.stage{min-width:0;flex:1;position:relative}
+.job{padding:12px 10px!important;margin-bottom:10px!important;font-size:13px!important}
+.envs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 18px 18px;flex:1;min-height:0}
+.env{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.env h5{font-size:10px;letter-spacing:.16em;color:var(--dim);font-weight:600;display:flex;justify-content:space-between}
+.env .ver{font:600 22px Consolas,monospace;color:#fff}
+.env .pods{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.env .pods i{aspect-ratio:1;border-radius:3px;background:rgba(34,211,238,.25);transition:background .3s,box-shadow .3s}
+.env .pods i.new{background:var(--green);box-shadow:0 0 8px rgba(52,211,153,.6)}
+.env .pods i.mid{background:var(--amber)}
+.env .st{font-size:11px;color:var(--green)}
+.stage h4{font-size:10px;letter-spacing:.16em;color:var(--dim);margin-bottom:10px;font-weight:600}
+.stage:not(:last-child):after{content:"";position:absolute;right:-22px;top:46px;width:18px;height:2px;background:var(--line)}
+.stage.done:not(:last-child):after{background:var(--green)}
+.job{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:8px;font-size:12px;transition:border-color .3s,box-shadow .3s}
+.job .ic{width:16px;height:16px;border-radius:50%;border:2px solid #2a3558;flex:none;display:grid;place-items:center;font-size:10px;color:#05070d;font-weight:900}
+.job.run{border-color:rgba(251,191,36,.6);box-shadow:0 0 16px rgba(251,191,36,.15)}
+.job.run .ic{border-color:var(--amber);border-top-color:transparent;animation:spin .7s linear infinite}
+.job.ok .ic{background:var(--green);border-color:var(--green)}.job.ok .ic:after{content:"✓"}
+@keyframes spin{to{transform:rotate(360deg)}}
+.job .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.job .t{color:var(--dim);font-size:11px}
+.logs{border-left:1px solid var(--line);background:#070a14;display:flex;flex-direction:column;min-height:0}
+.logs h4{font-size:10px;letter-spacing:.16em;color:var(--dim);padding:12px 14px 6px;font-weight:600}
+#log{flex:1;overflow:hidden;font:12px/1.6 "Cascadia Code",Consolas,monospace;padding:0 14px 10px;white-space:pre-wrap;word-break:break-all}
+#done{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,7,13,.72);z-index:5}
+#done div{font-size:clamp(26px,4vw,52px);font-weight:700;color:var(--green);text-shadow:0 0 30px rgba(52,211,153,.6);letter-spacing:.04em;text-align:center}
+#done small{display:block;font-size:14px;color:var(--text);font-weight:400;margin-top:8px}
+@media (max-width:1000px){main{grid-template-columns:1fr}.logs{display:none}.stages{flex-wrap:wrap}}
+</style></head>
+<body class="scan">
+<div class="top"><span class="brand">PIPELINES<b>/</b>forge-platform</span><span class="crumb" id="run"></span><span class="sp"></span><span class="chip mono" id="elapsed">00:00</span><span class="live">RUNNING</span><span class="mono crumb" id="clk"></span></div>
+<main>
+  <div id="prog"><i></i></div>
+  <div class="head"><h1 id="msg"></h1><span class="meta mono" id="meta"></span></div>
+  <div class="left"><div class="stages" id="stages"></div><div class="envs" id="envs"></div></div>
+  <div class="logs"><h4 id="lt">LOGS</h4><div id="log"></div></div>
+</main>
+<div id="done"><div id="dt"></div></div>
+<script src="shared.js"></script>
+<script>
+clock(document.getElementById('clk'));
+const PLAN = [
+  ['BUILD', ['restore', 'build api', 'build web']],
+  ['TEST', ['unit tests', 'integration', 'e2e · playwright']],
+  ['QUALITY', ['lint', 'sast scan', 'dependency audit']],
+  ['PACKAGE', ['docker api', 'docker web']],
+  ['STAGING', ['deploy staging', 'smoke tests']],
+  ['PRODUCTION', ['canary 10%', 'rollout 100%']],
+];
+const LOGS = {
+  'restore': ['dotnet restore Forge.sln', 'Restored 7 projects (in 3.1 sec)', 'npm ci --prefer-offline', 'added 1284 packages in 18s'],
+  'build api': ['dotnet build -c Release --no-restore', 'Forge.Domain -> bin/Release/net9.0/Forge.Domain.dll', 'Forge.Api -> bin/Release/net9.0/Forge.Api.dll', 'Build succeeded. 0 Warning(s) 0 Error(s)'],
+  'build web': ['ng build --configuration production', 'Initial total  1.38 MB | 312.40 kB', 'Application bundle generation complete.'],
+  'unit tests': ['dotnet test --filter Category=Unit', 'Passed!  - Failed: 0, Passed: 412, Skipped: 0', 'Coverage: 87.3% line, 79.1% branch'],
+  'integration': ['Starting Testcontainers: postgres:16, redis:7', 'Passed!  - Failed: 0, Passed: 96, Skipped: 2'],
+  'e2e · playwright': ['npx playwright test --workers=4', 'Running 58 tests using 4 workers', '58 passed (1.2m)'],
+  'lint': ['eslint . --max-warnings=0', 'dotnet format --verify-no-changes', 'All files formatted.'],
+  'sast scan': ['codeql analyze --format=sarif', 'Scanned 1,942 files · 0 high · 0 critical'],
+  'dependency audit': ['npm audit --omit=dev', 'found 0 vulnerabilities', 'dotnet list package --vulnerable: none'],
+  'docker api': ['docker buildx build -t registry/forge-api:$TAG .', '#12 exporting layers 4.2s done', 'pushed sha256:$SHA'],
+  'docker web': ['docker buildx build -t registry/forge-web:$TAG ./web', 'pushed sha256:$SHA'],
+  'deploy staging': ['helm upgrade --install forge ./chart -n staging', 'Release "forge" has been upgraded. Happy Helming!', 'deployment "forge-api" successfully rolled out'],
+  'smoke tests': ['GET https://staging.forge.dev/health -> 200', 'POST /api/v1/auth/token -> 200', 'GET /api/v1/orders -> 200 (34ms)'],
+  'canary 10%': ['kubectl argo rollouts set weight forge-api 10', 'analysis: error-rate 0.02% < 1% ✓', 'analysis: p99 82ms < 300ms ✓'],
+  'rollout 100%': ['kubectl argo rollouts promote forge-api', 'rollout "forge-api" promoted', 'deployment healthy · 24/24 pods ready'],
+};
+const msgs = ['feat(api): add bulk invoice export', 'fix(auth): refresh token race condition', 'perf(db): covering index on orders', 'feat(web): realtime dashboard widgets', 'feat(signalr): tenant notifications'];
+const stEl = document.getElementById('stages'), logEl = document.getElementById('log');
+const ENV = { development: { n: 8, v: 'v3.19.4' }, staging: { n: 8, v: 'v3.18.2' }, production: { n: 24, v: 'v3.17.9' } };
+document.getElementById('envs').innerHTML = Object.entries(ENV).map(([k, e]) => `<div class="env" id="env-${k}"><h5><span>${k.toUpperCase()}</span><span class="st mono">● healthy</span></h5><div class="ver">${e.v}</div><div class="pods">${'<i></i>'.repeat(e.n)}</div><div class="mono" style="color:var(--dim);font-size:11px">${e.n}/${e.n} ready · p99 ${RI(40, 120)}ms</div></div>`).join('');
+function rollEnv(k, tag, ms) {
+  const el = document.getElementById('env-' + k), dots = [...el.querySelectorAll('.pods i')];
+  dots.forEach(d => d.className = '');
+  el.querySelector('.st').textContent = '◐ rolling out'; el.querySelector('.st').style.color = 'var(--amber)';
+  dots.forEach((d, i) => { setTimeout(() => d.className = 'mid', i * ms / dots.length); setTimeout(() => d.className = 'new', i * ms / dots.length + 300); });
+  setTimeout(() => { el.querySelector('.ver').textContent = tag; el.querySelector('.st').textContent = '● healthy'; el.querySelector('.st').style.color = 'var(--green)'; }, ms + 300);
+}
+let runNo = RI(4000, 5000), t0, jobs;
+function log(s, c) { const sp = document.createElement('div'); sp.innerHTML = `<span style="color:var(--dim)">${new Date().toLocaleTimeString('en-GB')}</span> <span style="color:${c || 'var(--text)'}">${s}</span>`; logEl.appendChild(sp); while (logEl.children.length > 80) logEl.firstChild.remove(); logEl.scrollTop = 1e9; }
+function start() {
+  runNo++; t0 = Date.now(); const tag = `v3.${RI(1, 20)}.${RI(0, 30)}`;
+  document.getElementById('run').textContent = `Run #${runNo} · ${tag}`;
+  document.getElementById('msg').textContent = pick(msgs);
+  document.getElementById('meta').textContent = `main · ${hex(7)} · triggered by push`;
+  document.getElementById('done').style.display = 'none'; logEl.innerHTML = '';
+  stEl.innerHTML = PLAN.map(([s, js], i) => `<div class="stage" id="s${i}"><h4>${s}</h4>${js.map(j => `<div class="job" data-j="${j}"><span class="ic"></span><span class="n">${j}</span><span class="t mono">—</span></div>`).join('')}</div>`).join('');
+  jobs = [...stEl.querySelectorAll('.job')];
+  runStage(0, tag);
+}
+function runStage(i, tag) {
+  if (i >= PLAN.length) return finish(tag);
+  const st = document.getElementById('s' + i), js = [...st.querySelectorAll('.job')];
+  let left = js.length;
+  js.forEach((el, k) => setTimeout(() => {
+    el.classList.add('run'); const begun = Date.now(), name = el.dataset.j;
+    document.getElementById('lt').textContent = 'LOGS · ' + name.toUpperCase();
+    log('▶ ' + name, 'var(--amber)');
+    const lines = LOGS[name] || []; const dur = R(1500, 3600);
+    if (name === 'restore') rollEnv('development', tag, dur);
+    if (name === 'deploy staging') rollEnv('staging', tag, dur);
+    if (name === 'rollout 100%') rollEnv('production', tag, dur);
+    lines.forEach((l, n) => setTimeout(() => log('  ' + l.replace('$TAG', tag).replace('$SHA', hex(12)), n === lines.length - 1 ? 'var(--green)' : 'var(--text)'), (n + 1) * dur / (lines.length + 1)));
+    const tm = setInterval(() => el.querySelector('.t').textContent = ((Date.now() - begun) / 1000).toFixed(1) + 's', 100);
+    setTimeout(() => {
+      clearInterval(tm); el.classList.remove('run'); el.classList.add('ok');
+      if (--left === 0) { st.classList.add('done'); runStage(i + 1, tag); }
+    }, dur);
+  }, k * 220));
+}
+function finish(tag) {
+  log(`✓ Deployed ${tag} to production`, 'var(--green)');
+  document.getElementById('dt').innerHTML = `✓ Deployed ${tag} to production<small>${jobs.length} jobs · 0 failures · ${((Date.now() - t0) / 1000).toFixed(1)}s</small>`;
+  document.getElementById('done').style.display = 'grid';
+  setTimeout(start, 2600);
+}
+setInterval(() => {
+  if (!jobs) return; const okN = jobs.filter(j => j.classList.contains('ok')).length;
+  document.querySelector('#prog i').style.width = (okN / jobs.length * 100) + '%';
+  const s = Math.floor((Date.now() - t0) / 1000); document.getElementById('elapsed').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}, 200);
+start();
+</script>
+</body></html>

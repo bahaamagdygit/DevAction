@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Forge · Service Mesh</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+main{position:absolute;top:44px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 280px}
+#net{width:100%;height:100%;display:block}
+aside{border-left:1px solid var(--line);background:rgba(10,15,29,.85);display:flex;flex-direction:column;min-height:0}
+aside h3{font-size:10px;letter-spacing:.16em;color:var(--dim);padding:12px 14px 6px;font-weight:600}
+.svc{display:grid;grid-template-columns:90px 1fr 54px;gap:8px;align-items:center;padding:4px 14px;font-size:11px}
+.svc .b{height:5px;background:#121a30;border-radius:4px;overflow:hidden}.svc .b i{display:block;height:100%;transition:width .5s}
+#log{flex:1;overflow:hidden;font-size:11px;padding:4px 14px;line-height:1.7}
+#log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){main{grid-template-columns:1fr}aside{display:none}}
+</style></head>
+<body class="scan">
+<div class="top"><span class="brand">SERVICE<b>/</b>MESH</span><span class="crumb">prod · eu-central-1 · 14 services · mTLS</span><span class="sp"></span><span class="chip mono" id="rps">0 rps</span><span class="live">LIVE</span><span class="mono crumb" id="clk"></span></div>
+<main><div style="position:relative;min-height:0"><canvas id="net"></canvas></div>
+<aside><h3>THROUGHPUT · RPS</h3><div id="svcs"></div><h3>TRACE LOG</h3><div id="log" class="mono"></div></aside></main>
+<script src="shared.js"></script>
+<script>
+clock(document.getElementById('clk'));
+const nodes = {
+  web: [.06, .25, 'client'], mobile: [.06, .5, 'client'], partners: [.06, .75, 'client'],
+  cdn: [.22, .32, 'edge'], gateway: [.3, .55, 'edge'],
+  auth: [.5, .14, 'svc'], orders: [.5, .34, 'svc'], billing: [.5, .54, 'svc'], catalog: [.5, .74, 'svc'], notify: [.66, .9, 'svc'], search: [.36, .88, 'svc'],
+  postgres: [.84, .28, 'data'], redis: [.84, .5, 'data'], kafka: [.7, .62, 'data'], blob: [.84, .78, 'data'], elastic: [.94, .9, 'data']
+};
+const col = { client: C.blue, edge: C.violet, svc: C.cyan, data: C.amber };
+const edges = [['web', 'cdn'], ['web', 'gateway'], ['mobile', 'gateway'], ['partners', 'gateway'], ['cdn', 'gateway'], ['gateway', 'auth'], ['gateway', 'orders'], ['gateway', 'billing'], ['gateway', 'catalog'], ['gateway', 'search'], ['auth', 'redis'], ['auth', 'postgres'], ['orders', 'postgres'], ['orders', 'kafka'], ['orders', 'redis'], ['billing', 'postgres'], ['billing', 'kafka'], ['catalog', 'blob'], ['catalog', 'redis'], ['search', 'elastic'], ['kafka', 'notify'], ['notify', 'elastic'], ['kafka', 'billing']];
+const N = Object.fromEntries(Object.entries(nodes).map(([k, v]) => [k, { k, x: v[0], y: v[1], t: v[2], ph: R(0, 7), hit: 0, err: 0, rps: R(100, 900) }]));
+const out = {}; edges.forEach(([a, b]) => (out[a] = out[a] || []).push(b));
+let packets = [], total = 0;
+function send(a, err) { const nx = out[a]; if (!nx) return; const b = pick(nx); packets.push({ a, b, t: 0, sp: R(.008, .02), err: err || Math.random() < .015 }); }
+const cv = document.getElementById('net');
+function P(n, w, h) { return [40 + n.x * (w - 80) + Math.sin(Date.now() / 1400 + n.ph) * 5, 30 + n.y * (h - 60) + Math.cos(Date.now() / 1700 + n.ph) * 5]; }
+function ctrl(p, q) { return [(p[0] + q[0]) / 2 + (q[1] - p[1]) * .12, (p[1] + q[1]) / 2 - (q[0] - p[0]) * .12]; }
+function bez(p, c, q, t) { const u = 1 - t; return [u * u * p[0] + 2 * u * t * c[0] + t * t * q[0], u * u * p[1] + 2 * u * t * c[1] + t * t * q[1]]; }
+function draw() {
+  const { x, w, h } = fit(cv);
+  x.fillStyle = '#05070d'; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(24,33,58,.45)'; x.lineWidth = 1;
+  for (let gx = 0; gx < w; gx += 32) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, h); x.stroke(); }
+  for (let gy = 0; gy < h; gy += 32) { x.beginPath(); x.moveTo(0, gy); x.lineTo(w, gy); x.stroke(); }
+  edges.forEach(([a, b]) => { const p = P(N[a], w, h), q = P(N[b], w, h), c = ctrl(p, q); x.strokeStyle = 'rgba(96,165,250,.16)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(...p); x.quadraticCurveTo(...c, ...q); x.stroke(); });
+  packets = packets.filter(k => {
+    k.t += k.sp; const p = P(N[k.a], w, h), q = P(N[k.b], w, h), c = ctrl(p, q), cl = k.err ? C.red : col[N[k.b].t];
+    for (let i = 0; i < 6; i++) { const [px, py] = bez(p, c, q, Math.max(0, k.t - i * .02)); x.fillStyle = rgba(cl, (1 - i / 6) * .8); x.beginPath(); x.arc(px, py, 2.6 - i * .3, 0, 7); x.fill(); }
+    if (k.t >= 1) {
+      const n = N[k.b]; n.hit = 1; total++;
+      if (k.err) { n.err = 1; logLine(`<span style="color:var(--red)">ERR</span> ${k.a} → ${k.b} · ${pick(['timeout 5000ms', 'conn reset', '503 upstream', 'deadline exceeded'])} · retrying`); send(k.a); }
+      else { if (Math.random() < .75) send(k.b); if (Math.random() < .08) logLine(`<span style="color:var(--green)">OK </span> ${k.a} → ${k.b} · ${RI(1, 40)}ms · trace ${hex(8)}`); }
+      return false;
+    }
+    return true;
+  });
+  Object.values(N).forEach(n => {
+    const [px, py] = P(n, w, h), cl = n.err > .05 ? C.red : col[n.t], r = n.t === 'edge' ? 17 : 13;
+    const g = x.createRadialGradient(px, py, 0, px, py, r * 3.2); g.addColorStop(0, rgba(cl, .25 + n.hit * .35)); g.addColorStop(1, rgba(cl, 0));
+    x.fillStyle = g; x.beginPath(); x.arc(px, py, r * 3.2, 0, 7); x.fill();
+    x.fillStyle = '#0a0f1d'; x.strokeStyle = cl; x.lineWidth = 2; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.stroke();
+    x.strokeStyle = rgba(cl, .5); x.lineWidth = 1; x.beginPath(); x.arc(px, py, r + 5 + n.hit * 9, 0, 7); x.stroke();
+    x.fillStyle = cl; x.beginPath(); x.arc(px, py, 4, 0, 7); x.fill();
+    x.font = '600 12px Segoe UI'; x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(n.k, px, py + r + 18);
+    x.font = '10px Consolas'; x.fillStyle = C.dim; x.fillText(fmt(n.rps) + ' rps', px, py + r + 31);
+    n.hit *= .9; n.err *= .96;
+  });
+  x.textAlign = 'left';
+  if (Math.random() < .55) send(pick(['web', 'mobile', 'partners', 'web', 'gateway']));
+  requestAnimationFrame(draw);
+}
+draw();
+const svcEl = document.getElementById('svcs'), svcList = ['gateway', 'auth', 'orders', 'billing', 'catalog', 'search', 'notify', 'postgres', 'redis', 'kafka'];
+svcEl.innerHTML = svcList.map(s => `<div class="svc mono"><span>${s}</span><span class="b"><i></i></span><span class="v" style="text-align:right"></span></div>`).join('');
+setInterval(() => {
+  let sum = 0;
+  svcEl.querySelectorAll('.svc').forEach((e, i) => { const n = N[svcList[i]]; n.rps = walk(n.rps, 80, 60, 1400); sum += n.rps; const i2 = e.querySelector('i'); i2.style.width = n.rps / 14 + '%'; i2.style.background = col[n.t]; e.querySelector('.v').textContent = fmt(n.rps); });
+  document.getElementById('rps').textContent = fmt(sum * 3) + ' rps';
+}, 700);
+const log = document.getElementById('log');
+function logLine(s) { const d = document.createElement('div'); d.innerHTML = `<span style="color:var(--dim)">${new Date().toLocaleTimeString('en-GB')}</span> ${s}`; log.prepend(d); while (log.children.length > 40) log.lastChild.remove(); }
+</script>
+</body></html>

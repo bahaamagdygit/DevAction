@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Forge · Global Edge Network</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#g{position:fixed;inset:0;width:100%;height:100%}
+.hud{position:fixed;z-index:2;pointer-events:none}
+.tl{top:18px;left:22px}
+.tl h1{font-size:13px;letter-spacing:.3em;color:#fff;font-weight:600}
+.tl .big{font-size:clamp(22px,3.4vw,44px);color:var(--cyan);font-weight:600;text-shadow:0 0 18px rgba(34,211,238,.5)}
+.tl .sub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.row{display:flex;gap:28px;margin-top:14px}
+.row b{display:block;color:#fff;font-size:18px;font-weight:600}
+.tr{top:18px;right:22px;width:min(270px,34vw);background:rgba(10,15,29,.72);border:1px solid var(--line);border-radius:10px;padding:12px 14px;backdrop-filter:blur(6px)}
+.tr h2{font-size:10px;letter-spacing:.16em;color:var(--dim);margin-bottom:8px;font-weight:600}
+.reg{display:grid;grid-template-columns:62px 1fr 46px;gap:8px;align-items:center;font-size:11px;margin:5px 0}
+.reg .bar{height:4px;background:#121a30;border-radius:4px;overflow:hidden}
+.reg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .6s}
+.bl{left:22px;right:22px;bottom:14px;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.bl span{margin-right:26px}.bl b{color:var(--cyan);font-weight:400}
+</style></head>
+<body class="scan">
+<canvas id="g"></canvas>
+<div class="hud tl"><h1>GLOBAL EDGE NETWORK</h1><div class="sub">requests routed · today</div><div class="big mono" id="cnt">0</div>
+<div class="row mono"><div><span class="sub">regions</span><b>16</b></div><div><span class="sub">avg latency</span><b id="lat">23ms</b></div><div><span class="sub">uptime</span><b>99.998%</b></div></div></div>
+<div class="hud tr"><h2>EDGE REGIONS · LATENCY</h2><div id="regs"></div></div>
+<div class="hud bl mono" id="tick"></div>
+<script src="shared.js"></script>
+<script>
+const cities = [['CAI', 30.04, 31.24], ['FRA', 50.11, 8.68], ['LHR', 51.5, -0.12], ['NYC', 40.7, -74], ['SFO', 37.77, -122.4], ['GRU', -23.5, -46.6], ['NRT', 35.7, 139.7], ['SIN', 1.35, 103.8], ['SYD', -33.9, 151.2], ['BOM', 19.07, 72.88], ['DXB', 25.2, 55.27], ['RUH', 24.7, 46.7], ['JNB', -26.2, 28.04], ['YYZ', 43.65, -79.38], ['CDG', 48.85, 2.35], ['ICN', 37.56, 126.97]];
+const D = Math.PI / 180;
+const v3 = (lat, lon) => [Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D), Math.cos(lat * D) * Math.cos(lon * D)];
+const dots = [];
+const M = 5200;
+for (let i = 0; i < M; i++) {
+  const y = 1 - 2 * (i + .5) / M, r = Math.sqrt(1 - y * y), t = i * 2.39996;
+  const p = [r * Math.sin(t), y, r * Math.cos(t)];
+  const lat = Math.asin(y), lon = Math.atan2(p[0], p[2]);
+  const n = Math.sin(lat * 3.1 + 1.3) + Math.cos(lon * 2 + lat * 1.7) + .6 * Math.sin(lon * 5.3 - lat * 2) + .35 * Math.cos(lat * 9 + lon * 3);
+  dots.push({ p, land: n > .55 && Math.abs(lat) < 1.3 });
+}
+const stars = Array.from({ length: 260 }, () => [Math.random(), Math.random(), Math.random()]);
+const cv = document.getElementById('g');
+let rot = 0, tilt = .38, arcs = [], rings = [], count = 18_400_000;
+function proj(p, cx, cy, r) {
+  const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  let x = p[0] * cr + p[2] * sr, z = -p[0] * sr + p[2] * cr, y = p[1];
+  const y2 = y * ct - z * st, z2 = y * st + z * ct;
+  return [cx + x * r, cy - y2 * r, z2];
+}
+function slerp(a, b, t) {
+  const d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), s = Math.sin(d) || 1;
+  const k1 = Math.sin((1 - t) * d) / s, k2 = Math.sin(t * d) / s, lift = 1 + Math.sin(Math.PI * t) * d * .22;
+  return [(a[0] * k1 + b[0] * k2) * lift, (a[1] * k1 + b[1] * k2) * lift, (a[2] * k1 + b[2] * k2) * lift];
+}
+function spawn() {
+  const a = pick(cities), b = pick(cities.filter(c => c !== a));
+  arcs.push({ a: v3(a[1], a[2]), b: v3(b[1], b[2]), t: 0, sp: R(.006, .014), c: pick([C.cyan, C.cyan, C.pink, C.green, C.violet, C.amber]), to: b[0], from: a[0] });
+}
+function draw() {
+  const { x, w, h } = fit(cv);
+  x.fillStyle = '#04060c'; x.fillRect(0, 0, w, h);
+  stars.forEach(s => { x.fillStyle = `rgba(200,215,255,${.15 + s[2] * .5 * (0.7 + .3 * Math.sin(Date.now() / 600 + s[0] * 50))})`; x.fillRect(s[0] * w, s[1] * h, 1.2, 1.2); });
+  const r = Math.min(w, h) * .36, cx = w * .5, cy = h * .53;
+  const halo = x.createRadialGradient(cx, cy, r * .9, cx, cy, r * 1.35); halo.addColorStop(0, 'rgba(34,211,238,.18)'); halo.addColorStop(1, 'rgba(34,211,238,0)');
+  x.fillStyle = halo; x.beginPath(); x.arc(cx, cy, r * 1.35, 0, 7); x.fill();
+  const body = x.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r); body.addColorStop(0, '#0d1a33'); body.addColorStop(1, '#050913');
+  x.fillStyle = body; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+  for (const d of dots) {
+    const [px, py, z] = proj(d.p, cx, cy, r); if (z < 0) continue;
+    if (d.land) { x.fillStyle = `rgba(34,211,238,${.25 + z * .65})`; x.fillRect(px, py, 1.9, 1.9); }
+    else if (Math.random() < .5) { x.fillStyle = `rgba(90,110,160,${z * .18})`; x.fillRect(px, py, 1, 1); }
+  }
+  x.strokeStyle = 'rgba(34,211,238,.35)'; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
+  cities.forEach(c => { const [px, py, z] = proj(v3(c[1], c[2]), cx, cy, r); if (z < 0) return;
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, 2.4, 0, 7); x.fill();
+    x.fillStyle = 'rgba(200,215,255,.75)'; x.font = '10px Consolas'; x.fillText(c[0], px + 6, py - 5); });
+  arcs = arcs.filter(a => a.t < 1.35);
+  for (const a of arcs) {
+    a.t += a.sp; const head = Math.min(1, a.t), tail = Math.max(0, a.t - .35);
+    x.beginPath(); let started = false;
+    for (let t = tail; t <= head; t += .02) { const [px, py, z] = proj(slerp(a.a, a.b, t), cx, cy, r); if (z < -.15) { started = false; continue; } started ? x.lineTo(px, py) : x.moveTo(px, py); started = true; }
+    x.strokeStyle = a.c; x.lineWidth = 1.8; x.shadowColor = a.c; x.shadowBlur = 10; x.stroke();
+    const [hx, hy, hz] = proj(slerp(a.a, a.b, head), cx, cy, r);
+    if (hz > -.15 && a.t < 1) { x.fillStyle = '#fff'; x.beginPath(); x.arc(hx, hy, 2.6, 0, 7); x.fill(); }
+    x.shadowBlur = 0;
+    if (a.t >= 1 && !a.done) { a.done = true; rings.push({ p: a.b, r: 0, c: a.c }); logHit(a); }
+  }
+  rings = rings.filter(g => g.r < 1);
+  rings.forEach(g => { g.r += .03; const [px, py, z] = proj(g.p, cx, cy, r); if (z < 0) return; x.strokeStyle = rgba(g.c, 1 - g.r); x.lineWidth = 1.5; x.beginPath(); x.arc(px, py, 4 + g.r * 26, 0, 7); x.stroke(); });
+  x.save(); x.translate(cx, cy); x.scale(1, .28); x.rotate(Date.now() / 4000);
+  x.strokeStyle = 'rgba(167,139,250,.35)'; x.setLineDash([3, 9]); x.beginPath(); x.arc(0, 0, r * 1.25, 0, 7); x.stroke(); x.setLineDash([]);
+  x.fillStyle = C.violet; x.shadowColor = C.violet; x.shadowBlur = 12; x.beginPath(); x.arc(r * 1.25, 0, 5, 0, 7); x.fill(); x.restore();
+  rot += .0022;
+  if (Math.random() < .2) spawn();
+  requestAnimationFrame(draw);
+}
+draw();
+const cnt = document.getElementById('cnt');
+setInterval(() => { count += RI(300, 1800); cnt.textContent = fmt(count); document.getElementById('lat').textContent = RI(18, 31) + 'ms'; }, 60);
+const regs = document.getElementById('regs');
+regs.innerHTML = cities.slice(0, 10).map(c => `<div class="reg mono"><span>${c[0].toLowerCase()}-${RI(1, 4)}</span><span class="bar"><i></i></span><span class="lv" style="text-align:right">0ms</span></div>`).join('');
+setInterval(() => regs.querySelectorAll('.reg').forEach(e => { const v = RI(6, 90); e.querySelector('i').style.width = (100 - v) + '%'; const l = e.querySelector('.lv'); l.textContent = v + 'ms'; l.style.color = v > 70 ? 'var(--amber)' : 'var(--text)'; }), 900);
+const tk = document.getElementById('tick');
+function logHit(a) {
+  const s = document.createElement('span'); s.innerHTML = `<b>${a.from}</b> → <b>${a.to}</b> · ${RI(8, 90)}ms · ${pick(['200', '200', '200', '201', '304'])}`;
+  tk.prepend(s); while (tk.children.length > 14) tk.lastChild.remove();
+}
+</script>
+</body></html>
