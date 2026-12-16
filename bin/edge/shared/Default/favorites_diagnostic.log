@@ -290,3 +290,178 @@
 2026-12-16 08:08:10.603: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
 2026-12-16 08:08:10.603: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
 2026-12-16 08:08:10.603: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-16 08:15:12.969: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:15:12.969: [INFO] Profiles total count: 1
+2026-12-16 08:15:12.969: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:15:12.947Z
+2026-12-16 08:15:12.969: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:15:12.969: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:15:12.947Z
+2026-12-16 08:15:12.969: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:15:12.969: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:15:12.969: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:15:12.969: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:15:20.547: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:15:47.444: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:15:47.444: [INFO] Profiles total count: 1
+2026-12-16 08:15:47.444: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:15:47.412Z
+2026-12-16 08:15:47.444: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:15:47.444: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:15:47.412Z
+2026-12-16 08:15:47.444: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:15:47.444: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:15:47.444: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:15:47.444: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:16:58.617: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:16:58.617: [INFO] Profiles total count: 1
+2026-12-16 08:16:58.617: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:16:58.597Z
+2026-12-16 08:16:58.617: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:16:58.617: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:16:58.597Z
+2026-12-16 08:16:58.617: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:16:58.617: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:16:58.617: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:16:58.617: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:17:41.365: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:17:41.365: [INFO] Profiles total count: 1
+2026-12-16 08:17:41.365: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:17:41.343Z
+2026-12-16 08:17:41.365: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:17:41.365: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:17:41.343Z
+2026-12-16 08:17:41.365: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:17:41.365: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:17:41.365: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:17:41.365: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:19:00.513: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:19:00.513: [INFO] Profiles total count: 1
+2026-12-16 08:19:00.513: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:19:00.485Z
+2026-12-16 08:19:00.513: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:19:00.513: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:19:00.485Z
+2026-12-16 08:19:00.513: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:19:00.513: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:19:00.513: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:19:00.513: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:19:25.813: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:19:25.813: [INFO] Profiles total count: 1
+2026-12-16 08:19:25.813: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:19:25.784Z
+2026-12-16 08:19:25.813: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:19:25.813: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:19:25.784Z
+2026-12-16 08:19:25.813: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:19:25.813: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:19:25.813: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:19:25.813: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:19:46.060: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:19:46.060: [INFO] Profiles total count: 1
+2026-12-16 08:19:46.060: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:19:46.014Z
+2026-12-16 08:19:46.060: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:19:46.060: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:19:46.014Z
+2026-12-16 08:19:46.060: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:19:46.060: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:19:46.060: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:19:46.060: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:20:29.696: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:20:29.696: [INFO] Profiles total count: 1
+2026-12-16 08:20:29.696: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:20:29.673Z
+2026-12-16 08:20:29.696: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:20:29.696: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:20:29.673Z
+2026-12-16 08:20:29.696: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:20:29.696: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:20:29.696: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:20:29.696: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:20:49.803: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:20:56.235: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:20:56.235: [INFO] Profiles total count: 1
+2026-12-16 08:20:56.235: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:20:56.199Z
+2026-12-16 08:20:56.235: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:20:56.235: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:20:56.199Z
+2026-12-16 08:20:56.235: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:20:56.235: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:20:56.235: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:20:56.235: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:21:17.856: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:21:17.856: [INFO] Profiles total count: 1
+2026-12-16 08:21:17.856: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:21:17.815Z
+2026-12-16 08:21:17.856: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:21:17.856: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:21:17.815Z
+2026-12-16 08:21:17.856: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:21:17.856: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:21:17.856: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:21:17.856: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:21:30.633: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:22:16.238: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:22:16.238: [INFO] Profiles total count: 1
+2026-12-16 08:22:16.238: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:22:16.218Z
+2026-12-16 08:22:16.238: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 08:22:16.238: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T08:22:16.218Z
+2026-12-16 08:22:16.238: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:22:16.238: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:22:16.238: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:22:16.238: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:20:54.346: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:20:54.346: [INFO] Profiles total count: 1
+2026-12-16 09:20:54.346: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:20:54.326Z
+2026-12-16 09:20:54.346: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:20:54.346: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:20:54.326Z
+2026-12-16 09:20:54.346: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:20:54.346: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:20:54.346: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:20:54.346: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:21:38.918: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:21:38.918: [INFO] Profiles total count: 1
+2026-12-16 09:21:38.918: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:21:38.886Z
+2026-12-16 09:21:38.918: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:21:38.918: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:21:38.886Z
+2026-12-16 09:21:38.918: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:21:38.918: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:21:38.918: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:21:38.918: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:22:14.284: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:22:14.284: [INFO] Profiles total count: 1
+2026-12-16 09:22:14.284: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:22:14.248Z
+2026-12-16 09:22:14.284: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:22:14.284: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:22:14.248Z
+2026-12-16 09:22:14.284: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:22:14.284: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:22:14.284: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:22:14.284: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:23:26.500: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:23:26.500: [INFO] Profiles total count: 1
+2026-12-16 09:23:26.500: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:23:26.476Z
+2026-12-16 09:23:26.500: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:23:26.500: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:23:26.476Z
+2026-12-16 09:23:26.500: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:23:26.500: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:23:26.500: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:23:26.500: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:36:31.044: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:36:31.044: [INFO] Profiles total count: 1
+2026-12-16 09:36:31.044: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:36:31.019Z
+2026-12-16 09:36:31.044: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:36:31.044: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:36:31.019Z
+2026-12-16 09:36:31.044: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:36:31.044: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:36:31.044: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:36:31.044: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:37:15.424: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:37:15.424: [INFO] Profiles total count: 1
+2026-12-16 09:37:15.424: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:37:15.382Z
+2026-12-16 09:37:15.424: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:37:15.424: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:37:15.382Z
+2026-12-16 09:37:15.424: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:37:15.424: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:37:15.424: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:37:15.424: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:37:50.550: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:37:50.550: [INFO] Profiles total count: 1
+2026-12-16 09:37:50.550: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:37:50.503Z
+2026-12-16 09:37:50.550: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:37:50.550: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:37:50.503Z
+2026-12-16 09:37:50.550: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:37:50.550: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:37:50.550: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:37:50.550: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:38:12.389: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:41:45.686: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:41:45.686: [INFO] Profiles total count: 1
+2026-12-16 09:41:45.686: [INFO] Profile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:41:45.662Z
+2026-12-16 09:41:45.686: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\shared\Default
+2026-12-16 09:41:45.686: [INFO] MostRecentlyActiveProfile: name=Work path=D:\MyProjects\DevAction\bin\edge\shared\Default lastActive=2026-12-16T09:41:45.662Z
+2026-12-16 09:41:45.686: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 09:41:45.686: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 09:41:45.686: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 09:41:45.686: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

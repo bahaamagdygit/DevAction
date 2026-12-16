@@ -104,3 +104,64 @@
 {"logTime": "1216/080809", "session": "START"}
 {"logTime": "1216/080809", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": true,\r\n   \"type\": 0\r\n}\r\n"}
 {"logTime": "1216/080809", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081512", "session": "START"}
+{"logTime": "1216/081512", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081512", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081520", "session": "END"}
+{"logTime": "1216/081547", "session": "START"}
+{"logTime": "1216/081547", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081547", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081658", "session": "START"}
+{"logTime": "1216/081658", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081658", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081741", "session": "START"}
+{"logTime": "1216/081741", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081741", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081900", "session": "START"}
+{"logTime": "1216/081900", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081900", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081925", "session": "START"}
+{"logTime": "1216/081925", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081925", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/081945", "session": "START"}
+{"logTime": "1216/081945", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/081946", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/082029", "session": "START"}
+{"logTime": "1216/082029", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/082029", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/082049", "session": "END"}
+{"logTime": "1216/082056", "session": "START"}
+{"logTime": "1216/082056", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/082056", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/082117", "session": "START"}
+{"logTime": "1216/082117", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/082117", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/082130", "session": "END"}
+{"logTime": "1216/082216", "session": "START"}
+{"logTime": "1216/082216", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/082216", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/092054", "session": "START"}
+{"logTime": "1216/092054", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/092054", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/092138", "session": "START"}
+{"logTime": "1216/092138", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/092138", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/092214", "session": "START"}
+{"logTime": "1216/092214", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/092214", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/092326", "session": "START"}
+{"logTime": "1216/092326", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/092326", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/093630", "session": "START"}
+{"logTime": "1216/093630", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/093631", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/093715", "session": "START"}
+{"logTime": "1216/093715", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/093715", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/093750", "session": "START"}
+{"logTime": "1216/093750", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/093750", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1216/093812", "session": "END"}
+{"logTime": "1216/094145", "session": "START"}
+{"logTime": "1216/094145", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1216/094145", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}

@@ -12,6 +12,7 @@ REM        START.bat -NoPages                          (terminals only)
 REM        START.bat -KeepDesktop                      (don't minimize your other windows)
 REM        START.bat -NoIntro                          (skip the boot sequence at the start)
 REM        START.bat -NoFinale                         (skip the 3-2-1 countdown + banner at the end)
+REM        START.bat -NoSwarm                          (no AI-agent cursors flying over the 3 screens)
 REM
 REM Show: boot intro -> normal -> SCALING OUT (dense grid) -> OVERDRIVE -> 3-2-1 -> banner.
 REM The AI agent swarm page (pages\agents.html) always takes a big window when it is free.

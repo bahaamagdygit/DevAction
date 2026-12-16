@@ -18,7 +18,8 @@ param(
   [string]$Repos = '',          # only these repos, comma separated, wildcards ok: "NetWatch,Work*"
   [string]$Exclude = '',        # never show these repos, comma separated, wildcards ok
   [switch]$Build,               # allow REAL builds (dotnet build / ng build) - writes bin/obj/dist
-  [switch]$NoIntro              # skip the boot sequence
+  [switch]$NoIntro,             # skip the boot sequence
+  [switch]$NoSwarm              # no AI-agent cursors flying over the screens
 )
 $ErrorActionPreference = 'Stop'
 $root  = $PSScriptRoot
@@ -76,6 +77,22 @@ namespace DevAction {
 }
 '@
 Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+# AI-agent cursors over every monitor (click-through overlay, see swarm.cs)
+if (-not $NoSwarm) {
+  Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $root 'swarm.cs'))) -ReferencedAssemblies System.Windows.Forms, System.Drawing
+}
+$agentNames  = @('planner', 'api-agent', 'web-agent', 'ui-agent', 'test-agent', 'db-agent', 'devops-agent', 'review-agent', 'sec-agent', 'perf-agent', 'mobile-agent', 'docs-agent')
+$agentColors = @(0xFFA78BFA, 0xFF22D3EE, 0xFF60A5FA, 0xFFF472B6, 0xFF34D399, 0xFFFBBF24, 0xFFFB923C, 0xFFF87171, 0xFFE879F9, 0xFFA3E635, 0xFF38BDF8, 0xFF2DD4BF)
+# what the agent's tag says while it works on a window
+$jobLabel = @{ rgit = 'git history'; rdotnet = 'dotnet build graph'; rnode = 'npm / ng'; rflutter = 'flutter deps'; rsys = 'system probe'; rhex = 'binary inspect'
+               probe = 'probing endpoints'; rmonitor = 'watching CPU'; matrix = 'decrypting'; rcode = 'reading code'; rcommits = 'merging timelines'; rflash = 'quick check'
+               agents = 'orchestrating'; dashboard = 'prod overview'; globe = 'edge network'; code = 'pairing in IDE'; network = 'service mesh'; metrics = 'golden signals'; pipeline = 'shipping CI/CD' }
+function Swarm-Open($slot, [bool]$page, [double]$appear, [double]$life) {
+  if ($NoSwarm) { return }
+  $lbl = $jobLabel[$slot.Type]; if (-not $lbl) { $lbl = $slot.Type }
+  [DevAction.Swarm]::Open($slot.X, $slot.Y, $slot.W, $slot.H, $page, $lbl, $appear, $life)
+}
 
 $screens = @([System.Windows.Forms.Screen]::AllScreens | Sort-Object { $_.Bounds.X }, { $_.Bounds.Y })
 
@@ -102,7 +119,7 @@ function New-Slots([string]$mode) {
         X = [int]($wa.X + $f[0] * $wa.Width); Y = [int]($wa.Y + $f[1] * $wa.Height)
         W = [int]($f[2] * $wa.Width);         H = [int]($f[3] * $wa.Height)
         Big = (($f[2] * $f[3]) -ge .35); Proc = $null; Type = ''; Wait = $null
-        Id = $list.Count; Kind = 'term'; Until = [datetime]::MaxValue; Open = $false; Found = [datetime]::MinValue; Opened = [datetime]::MinValue; Hwnd = [IntPtr]::Zero; TermEnd = [datetime]::MaxValue
+        Id = $list.Count; Kind = 'term'; Until = [datetime]::MaxValue; Open = $false; Found = [datetime]::MinValue; Opened = [datetime]::MinValue; Hwnd = [IntPtr]::Zero; TermEnd = [datetime]::MaxValue; KillAt = [datetime]::MaxValue
       })
     }
   }
@@ -237,6 +254,7 @@ function Open-Slot($slot, [datetime]$deadline) {
       $slot.Until = (Get-Date).AddSeconds([Math]::Min((Get-Random -Minimum 11 -Maximum 20), $left))
       $slot.Proc = $null; $slot.Open = $true; $slot.Found = [datetime]::MinValue; $slot.Opened = Get-Date; $slot.Hwnd = [IntPtr]::Zero
       Start-Page $slot.Type $slot
+      Swarm-Open $slot $true 1.6 ($slot.Until - (Get-Date)).TotalSeconds
       Log "slot$($slot.Id) open page $($slot.Type)"
       return
     }
@@ -246,6 +264,9 @@ function Open-Slot($slot, [datetime]$deadline) {
   $slot.Type = Get-NextType $slot
   $repo = Get-RepoFor $slot.Type
   $slot.Proc = Start-Scene $slot.Type $slot.X $slot.Y $slot.W $slot.H $life $repo
+  # the terminal is closed exactly when its agent clicks the X
+  $slot.KillAt = (Get-Date).AddSeconds($life)
+  Swarm-Open $slot $false 0.7 $life
   Log "slot$($slot.Id) open term $($slot.Type) pid=$($slot.Proc.Id) life=$life repo=$repo"
 }
 
@@ -264,16 +285,20 @@ for ($c = $Countdown; $c -gt 0; $c--) { Write-Host "  $c..." -ForegroundColor Cy
 $shell = New-Object -ComObject Shell.Application
 if (-not $KeepDesktop) { $shell.MinimizeAll(); Start-Sleep -Milliseconds 400 }   # clean desktop for the recording
 [void][DevAction.Native]::ShowWindow($me, 6)   # minimize the director
+if (-not $NoSwarm) { [DevAction.Swarm]::LogPath = (Join-Path $root 'bin\swarm.log'); [DevAction.Swarm]::Start([string[]]$agentNames, [int[]]$agentColors) }
 
 # full-screen scene on every monitor (boot / glitch transition / finale); waits until they are done
 function Show-Fullscreen([string]$type, [int]$secs, [string]$label = '') {
   # every screen starts its animation at the same instant (windows take ~1 s to come up)
   $sync = (Get-Date).AddMilliseconds(2400).ToFileTimeUtc()
+  if (-not $NoSwarm) { [DevAction.Swarm]::Orbit([int[]]@($screens | ForEach-Object { $_.Bounds.X, $_.Bounds.Y, $_.Bounds.Width, $_.Bounds.Height })) }
   $ps = for ($i = 0; $i -lt $screens.Count; $i++) { $b = $screens[$i].WorkingArea; Start-Scene $type $b.X $b.Y $b.Width $b.Height ($secs + 3) '' $label $i $sync }
   foreach ($p in $ps) { if (-not $p.WaitForExit(($secs + 10) * 1000)) { try { $p.Kill() } catch {} } }
+  if (-not $NoSwarm) { [DevAction.Swarm]::Release() }
 }
 # slam: every window closes at the same moment
 function Close-Everything {
+  if (-not $NoSwarm) { [DevAction.Swarm]::ClearJobs() }
   foreach ($s in $slots) { if ($s.Open) { Close-Page $s }; $s.Open = $false }
   foreach ($p in $spawned) { if (-not $p.HasExited) { try { $p.Kill() } catch {} } }
   Start-Sleep -Milliseconds 250
@@ -305,6 +330,7 @@ function Run-Phase([string]$name, [string]$layout, [int]$secs, [int]$lifeMin, [i
         }
         if ($now -ge $s.Until) { Log "slot$($s.Id) close page $($s.Type) found=$($s.Hwnd -ne [IntPtr]::Zero)"; Close-Page $s }
       }
+      if ($s.Kind -eq 'term' -and $s.Proc -and -not $s.Proc.HasExited -and (Get-Date) -ge $s.KillAt -and -not $NoSwarm) { try { $s.Proc.Kill() } catch {} }
       # watchdog: a terminal that froze (e.g. low memory) is killed so its slot keeps moving
       if ($s.Kind -eq 'term' -and $s.Proc -and -not $s.Proc.HasExited -and (Get-Date) -gt $s.TermEnd) { Log "slot$($s.Id) WATCHDOG kill $($s.Type)"; try { $s.Proc.Kill() } catch {} }
       $free = if ($s.Kind -eq 'page') { -not $s.Open } else { $null -eq $s.Proc -or $s.Proc.HasExited }
@@ -322,6 +348,7 @@ function Run-Phase([string]$name, [string]$layout, [int]$secs, [int]$lifeMin, [i
         $x = $wa.X + (Get-Random -Minimum 0 -Maximum ([Math]::Max(1, $wa.Width - $w)))
         $y = $wa.Y + (Get-Random -Minimum 0 -Maximum ([Math]::Max(1, $wa.Height - $h)))
         [void](Start-Scene $flashType $x $y $w $h (Get-Random -Minimum 3 -Maximum 6))
+        if (-not $NoSwarm -and $k -lt 2) { [DevAction.Swarm]::Open($x, $y, $w, $h, $false, 'quick check', 0.5, 0) }
         Start-Sleep -Milliseconds 110
       }
       $nextBurst = (Get-Date).AddSeconds((Get-Random -Minimum $burstMin -Maximum $burstMax))
@@ -350,6 +377,7 @@ try {
   if (-not $NoFinale) { Start-Sleep -Milliseconds 300; Show-Fullscreen 'banner' 11 }
 }
 finally {
+  if (-not $NoSwarm) { try { [DevAction.Swarm]::Stop() } catch {} }
   Stop-AllEdge
   foreach ($p in $spawned) { if (-not $p.HasExited) { try { $p.Kill() } catch {} } }
   Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |

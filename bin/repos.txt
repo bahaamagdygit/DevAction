@@ -8,7 +8,7 @@ D:\MyProjects\BuffetPantryManagementSystem\web|54|194
 D:\MyProjects\CoursePlatform\CoursePlatform.Api|49|211
 D:\MyProjects\CoursePlatform\CoursePlatform.Web|83|173
 D:\MyProjects\Dawam\Dawam-Api|113|345
-D:\MyProjects\Dawam\Dawam-Mobile|44|178
+D:\MyProjects\Dawam\Dawam-Mobile|45|182
 D:\MyProjects\Dawam\Dawam-Web|118|157
 D:\MyProjects\Email|6|11
 D:\MyProjects\Front-Angular-interview|1|1
@@ -19,7 +19,7 @@ D:\MyProjects\LiveStream\ChurchCamFlutter|23|71
 D:\MyProjects\LiveStream\Live|172|67
 D:\MyProjects\LiveStream\newChurchCamFlutter|6|43
 D:\MyProjects\NahdaSchedule|8|1
-D:\MyProjects\NetWatch|8|13
+D:\MyProjects\NetWatch|9|15
 D:\MyProjects\portfolio\portfolio-frontend|143|112
 D:\MyProjects\portfolio\PortfolioAPI|32|127
 D:\MyProjects\quiz-angular|3|69
