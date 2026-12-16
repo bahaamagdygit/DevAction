@@ -1,3 +1,3 @@
-2026/12/16-12:07:29.594 ef0 Reusing MANIFEST D:\MyProjects\DevAction\bin\edge\studio\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/12/16-12:07:29.595 ef0 Recovering log #3
-2026/12/16-12:07:29.596 ef0 Reusing old log D:\MyProjects\DevAction\bin\edge\studio\Default\Sync Data\LevelDB/000003.log 
+2026/12/16-12:35:15.944 5c48 Reusing MANIFEST D:\MyProjects\DevAction\bin\edge\studio\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/12/16-12:35:15.944 5c48 Recovering log #3
+2026/12/16-12:35:15.944 5c48 Reusing old log D:\MyProjects\DevAction\bin\edge\studio\Default\Sync Data\LevelDB/000003.log 

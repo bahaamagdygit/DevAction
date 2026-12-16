@@ -40,3 +40,23 @@
 2026-12-16 10:07:29.994: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-16 10:07:29.994: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-16 10:08:07.647: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 10:33:50.094: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\studio\Default
+2026-12-16 10:33:50.095: [INFO] Profiles total count: 1
+2026-12-16 10:33:50.095: [INFO] Profile: name=Profile 1 path=D:\MyProjects\DevAction\bin\edge\studio\Default lastActive=2026-12-16T10:33:50.075Z
+2026-12-16 10:33:50.095: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\studio\Default
+2026-12-16 10:33:50.095: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\MyProjects\DevAction\bin\edge\studio\Default lastActive=2026-12-16T10:33:50.075Z
+2026-12-16 10:33:50.095: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 10:33:50.095: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 10:33:50.095: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 10:33:50.095: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 10:35:12.724: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 10:35:16.070: [INFO] CurrentProfilePath: D:\MyProjects\DevAction\bin\edge\studio\Default
+2026-12-16 10:35:16.070: [INFO] Profiles total count: 1
+2026-12-16 10:35:16.070: [INFO] Profile: name=Profile 1 path=D:\MyProjects\DevAction\bin\edge\studio\Default lastActive=2026-12-16T10:35:16.052Z
+2026-12-16 10:35:16.070: [INFO] LastUsedProfileDir: D:\MyProjects\DevAction\bin\edge\studio\Default
+2026-12-16 10:35:16.070: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\MyProjects\DevAction\bin\edge\studio\Default lastActive=2026-12-16T10:35:16.052Z
+2026-12-16 10:35:16.070: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 10:35:16.070: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 10:35:16.070: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 10:35:16.070: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 10:35:58.925: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

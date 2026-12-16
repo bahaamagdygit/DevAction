@@ -1,9 +1,9 @@
 <#
-  DevAction studio - a calm, realistic "AI team at work" on a fictional legal-CRM product (LexDesk).
+  DevAction studio - a calm, realistic "AI team at work" on the LawMax CRM module (Inva.Crm).
   One browser window spans every monitor; each monitor shows a different tool:
-    left  : Sprint board  (pm-agent moves tasks, lead-agent triages)
+    left  : Sprint board + PR + CI/CD (pm moves tasks, lead triages, reviewer merges, devops publishes, docs)
     middle: VS Code       (backend / frontend / db agents write code, build, test, push)
-    right : PR + CI/CD + staging app (reviewer merges, qa tests, devops approves & publishes, docs writes notes)
+    right : LawMax CRM (customers / requests) + DevTools (qa, ui-agent inspects, api-agent watches Network)
 
   .\studio.ps1 -Duration 180
 #>
@@ -31,6 +31,8 @@ namespace DevAction {
     [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool r);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint f);
+    public static void TopMost(IntPtr h) { SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); }
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
     public static void Close(IntPtr h) { PostMessage(h, 0x0010, IntPtr.Zero, IntPtr.Zero); }
     public static IntPtr Find(string part) {
@@ -99,7 +101,7 @@ try {
 
   # find the window, then stretch it over every monitor with its title bar pushed above the top edge
   $hw = [IntPtr]::Zero; $t0 = Get-Date
-  while ($hw -eq [IntPtr]::Zero -and ((Get-Date) - $t0).TotalSeconds -lt 20) { Start-Sleep -Milliseconds 200; $hw = [DevAction.StudioWin]::Find('LexDesk Studio') }
+  while ($hw -eq [IntPtr]::Zero -and ((Get-Date) - $t0).TotalSeconds -lt 20) { Start-Sleep -Milliseconds 200; $hw = [DevAction.StudioWin]::Find('LawMax Studio') }
   if ($hw -eq [IntPtr]::Zero) { throw 'The studio window did not open.' }
   $bar = 48; $edge = 8
   for ($k = 0; $k -lt 6; $k++) {
@@ -108,13 +110,14 @@ try {
     Start-Sleep -Milliseconds 300
   }
   [void][DevAction.StudioWin]::SetForegroundWindow($hw)
+  if (-not $KeepDesktop) { [DevAction.StudioWin]::TopMost($hw) }   # nothing covers it while recording (Alt+F4 still closes it)
 
   $end = if ($Duration -gt 0) { (Get-Date).AddSeconds($Duration) } else { [datetime]::MaxValue }
   while ((Get-Date) -lt $end) {
     Start-Sleep -Milliseconds 500
-    if ([DevAction.StudioWin]::Find('LexDesk Studio') -eq [IntPtr]::Zero) { break }   # closed by hand
+    if ([DevAction.StudioWin]::Find('LawMax Studio') -eq [IntPtr]::Zero) { break }   # closed by hand
   }
-  $hw = [DevAction.StudioWin]::Find('LexDesk Studio')
+  $hw = [DevAction.StudioWin]::Find('LawMax Studio')
   if ($hw -ne [IntPtr]::Zero) { [DevAction.StudioWin]::Close($hw); Start-Sleep 1 }
 }
 finally {

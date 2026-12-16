@@ -1,6 +1,6 @@
 @echo off
-REM Realistic mode: an AI team working on a (fictional) legal CRM product, one tool per monitor.
-REM   left: sprint board   middle: VS Code   right: pull request + CI/CD + staging app
+REM Realistic mode: 11 AI agents working on the LawMax CRM module, one tool per monitor.
+REM   left: sprint board + PR + CI/CD   middle: VS Code (backend top / frontend bottom)   right: LawMax CRM + DevTools
 REM Usage: STUDIO.bat                    (3 minutes)
 REM        STUDIO.bat -Duration 300
 REM        STUDIO.bat -Duration 0        (until you close the window or run STOP.bat)
